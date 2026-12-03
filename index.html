@@ -107,7 +107,7 @@ function connect(){
    show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');$('connection').textContent='CONNECTION ERROR';
  }
 }
-$('saveConfig').onclick=()=>{try{let u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k){msg('setupMsg','Enter a valid project URL and publishable key.','error');return}localStorage.setItem('chq_url',u);localStorage.setItem('chq_key',k);connect()}catch(e){msg('setupMsg','Setup error: '+(e.message||String(e)),'error')}};
+$('saveConfig').onclick=()=>{alert('Connect button is working');try{let u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k){msg('setupMsg','Enter a valid project URL and publishable key.','error');return}localStorage.setItem('chq_url',u);localStorage.setItem('chq_key',k);connect()}catch(e){msg('setupMsg','Setup error: '+(e.message||String(e)),'error')}};
 $('signIn').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Signed in. Loading dashboard...',error?'error':'success')};
 $('signUp').onclick=async()=>{const {error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Account request sent. Check your email if confirmation is enabled.',error?'error':'success')};
 $('signOut').onclick=()=>supabase.auth.signOut();
