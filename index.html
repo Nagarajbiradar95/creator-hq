@@ -27,7 +27,7 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 <p class="muted">Enter your Supabase project URL and publishable key. These are browser-safe settings. Never enter a secret key or database password.</p>
 <label>Supabase Project URL</label><input id="projectUrl" placeholder="https://your-project.supabase.co" autocomplete="url">
 <label>Supabase Publishable Key</label><input id="publishableKey" placeholder="sb_publishable_..." autocomplete="off">
-<button class="btn primary" id="saveConfig">Connect</button>
+<button class="btn primary" id="saveConfig" onclick="alert('Button click works')">Connect</button>
 <p class="note">The publishable key is designed for browser use. Database access is protected by your Row Level Security policies.</p>
 <div id="setupMsg" class="note"></div>
 </section>
