@@ -265,7 +265,7 @@ main{max-width:1880px;padding:14px 22px 34px}
 
       <section class="yt-panel" id="youtubeIntegration" aria-label="YouTube Studio integration">
         <div class="yt-head">
-          <div><div class="yt-eyebrow">YOUTUBE STUDIO BRIDGE / READ ONLY</div><h2>Live channel intelligence</h2><p>Connect the Google account managing your channels, sync channel details and load performance analytics.</p></div>
+          <div><div class="yt-eyebrow">YOUTUBE STUDIO BRIDGE / READ ONLY</div><h2>Live channel intelligence</h2><p>Connect each Google or YouTube Brand Account identity separately, then sync channel details and load performance analytics.</p></div>
           <span class="yt-pill" id="ytStatusPill"><i class="yt-led"></i><span id="ytStatusText">Not connected</span></span>
         </div>
         <div class="yt-toolbar">
@@ -501,7 +501,7 @@ function renderYouTube(){
  const connected=!!youtubeState.connected,ytChannels=youtubeState.channels||[];
  const pill=$('ytStatusPill');pill.className='yt-pill'+(connected?' connected':'');$('ytStatusText').textContent=connected?'CONNECTED':'NOT CONNECTED';
  $('ytGoogleAccount').textContent=youtubeState.google_email||'Not linked';
- $('ytConnect').classList.toggle('hidden',connected);$('ytSync').disabled=!connected;$('ytDisconnect').classList.toggle('hidden',!connected);
+ $('ytConnect').classList.remove('hidden');$('ytConnect').textContent=connected?'＋ Connect another channel':'Connect YouTube';$('ytSync').disabled=!connected;$('ytDisconnect').classList.toggle('hidden',!connected);$('ytDisconnect').textContent='Disconnect all';
  ['ytChannelSelect','ytStartDate','ytEndDate','ytLoadAnalytics'].forEach(id=>$(id).disabled=!connected);
  if(!connected){
   $('ytChannels').innerHTML='<div class="yt-empty">Your connected YouTube channels will appear here.</div>';
@@ -526,7 +526,7 @@ async function refreshYouTubeStatus(){
   if(error)throw error;
   youtubeState=data||{connected:false,channels:[]};
   renderYouTube();
-  if(youtubeState.connected)ytMessage('Connected to '+(youtubeState.google_email||'Google account')+'. '+(youtubeState.channels||[]).length+' YouTube channel(s) available.','success');
+  if(youtubeState.connected)ytMessage('Connected to '+(youtubeState.google_email||'Google account')+'. '+(youtubeState.channels||[]).length+' YouTube channel(s) available. Use Connect another channel to add a Brand Account.','success');
   else if(!$('ytMessage').classList.contains('success')&&!$('ytMessage').classList.contains('error'))ytMessage('No Google account connected yet. This integration requests read-only access only.');
  }catch(e){
   const details=e?.message||'Could not read connection status.';
@@ -551,9 +551,9 @@ $('ytSync').onclick=async()=>{
  finally{btn.disabled=!youtubeState.connected;}
 };
 $('ytDisconnect').onclick=async()=>{
- if(!confirm('Disconnect the Google account from Studio Nexus? This revokes the saved connection and removes synced YouTube channel data from this dashboard.'))return;
+ if(!confirm('Disconnect all YouTube channel identities from Studio Nexus? This revokes saved connections and removes synced YouTube channel data from this dashboard.'))return;
  const btn=$('ytDisconnect');btn.disabled=true;ytMessage('Disconnecting YouTube…');
- try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'disconnect'}});if(error)throw error;youtubeState={connected:false,channels:[],google_email:null};renderYouTube();ytAnalyticsRows=[];renderYouTubeAnalytics(null);ytMessage('Google account disconnected.','success');}
+ try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'disconnect'}});if(error)throw error;youtubeState={connected:false,channels:[],google_email:null,connection_count:0};renderYouTube();ytAnalyticsRows=[];renderYouTubeAnalytics(null);ytMessage('All YouTube connections disconnected.','success');}
  catch(e){ytMessage('Disconnect failed: '+(e.message||String(e)),'error');}
  finally{btn.disabled=false;}
 };
