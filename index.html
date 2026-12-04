@@ -44,6 +44,70 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
   opacity: 0.5 !important;
   cursor: not-allowed !important;
 }
+
+/* === STUDIO NEXUS | FUTURISTIC MISSION CONTROL === */
+:root{
+  --bg:#070b12;--panel:#0d1521;--panel2:#111d2b;--line:#203448;
+  --gold:#d9ad54;--gold-soft:#a98543;--cyan:#36c5df;--cyan-soft:#1d839d;
+  --muted:#8ea2b8;--text:#edf4fb;--green:#48d597;--red:#f07883;
+  --blue:#62a9ee;--violet:#a48af2;
+}
+body{background:radial-gradient(ellipse at 50% -10%,#12273a 0,#0a111c 34%,#070b12 72%);color:var(--text)}
+main{max-width:1500px;padding:18px 24px 64px}
+#app{display:block}
+.control-deck{position:relative;padding:20px 22px 16px;border:1px solid #254158;border-radius:18px;background:linear-gradient(135deg,#101c2b 0%,#0b1420 58%,#0a111b 100%);box-shadow:0 12px 35px #0008,inset 0 1px #ffffff0b;overflow:hidden}
+.control-deck:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--gold));box-shadow:0 0 18px #36c5df66}
+.control-deck:after{content:"";position:absolute;right:-85px;top:-125px;width:310px;height:240px;border:1px solid #36c5df18;border-radius:50%;box-shadow:0 0 0 18px #36c5df08,0 0 0 38px #36c5df05;pointer-events:none}
+.deck-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.eyebrow,.micro-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6fbdd0;font-weight:800}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan)}
+.deck-head h2{font-size:23px;letter-spacing:.01em;margin:5px 0 2px;font-weight:750}.deck-head p{color:var(--muted);font-size:12px;margin:0}
+.sync-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px;padding:9px 12px;border:1px solid #264459;border-radius:11px;background:#08111caa;color:#9bb2c7;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.live-led{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+#lastSync{font-size:11px;color:#a2b4c8;letter-spacing:0;text-transform:none;border-left:1px solid #294054;padding-left:10px}
+.toolbar{position:relative;z-index:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0;padding-top:14px;border-top:1px solid #263c50}
+.toolbar button,.btn{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.02em;background:#111e2c;border:1px solid #2a4054;color:#c5d3e1;padding:10px 15px;border-radius:9px;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.toolbar button:hover,.btn:hover{border-color:#4e91a8;background:#15283a;transform:translateY(-1px)}
+.toolbar button.active,.primary{background:linear-gradient(135deg,#16384a,#173043);border-color:#43b8d0;color:#e8fbff;box-shadow:inset 0 0 15px #36c5df12,0 0 12px #36c5df10}
+#refresh{border-color:#866b3b;color:#edcf91;background:#211b12}#signOut{background:#171c27;border-color:#39475a}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 25px}
+.stat{position:relative;min-height:125px;padding:16px 17px 14px;border:1px solid #233a4d;border-radius:14px;background:linear-gradient(145deg,#111e2c,#0c1420 78%);box-shadow:0 8px 20px #0004,inset 0 1px #ffffff08;overflow:hidden}
+.stat:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--cyan),transparent 78%);opacity:.8}
+.stat:nth-child(2):after{background:linear-gradient(90deg,var(--gold),transparent 78%)}.stat:nth-child(3):after{background:linear-gradient(90deg,var(--blue),transparent 78%)}.stat:nth-child(4):after{background:linear-gradient(90deg,var(--green),transparent 78%)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.stat small{color:#8fa8bd;font-size:10px;letter-spacing:.16em;font-weight:800}.stat-icon{width:31px;height:31px;display:grid;place-items:center;border:1px solid #285066;border-radius:9px;background:#122738;color:var(--cyan)}.stat:nth-child(2) .stat-icon{color:var(--gold);border-color:#65502e;background:#211c13}.stat:nth-child(3) .stat-icon{color:var(--blue)}.stat:nth-child(4) .stat-icon{color:var(--green);border-color:#245344;background:#10251e}
+.stat-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat strong{display:block;font-size:31px;line-height:1;margin-top:13px;font-weight:780;letter-spacing:.02em;color:#f1f6fb;font-variant-numeric:tabular-nums}.stat-foot{color:#71879d;font-size:10px;margin-top:7px;letter-spacing:.04em}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 12px}.sectionhead h2{font-size:13px;margin:0;letter-spacing:.14em;text-transform:uppercase;color:#d7e5f0}.sectionhead .note{color:#728da5;font-size:10px}
+.sectionhead h2:before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 2px 0;border-radius:2px;background:var(--gold);box-shadow:0 0 8px #d9ad5477;transform:rotate(45deg)}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0}
+.channel{position:relative;min-width:0;padding:17px 18px 15px;border:1px solid #23394c;border-radius:14px;background:linear-gradient(145deg,#111d2b,#0b1420);box-shadow:0 8px 22px #0004;overflow:hidden}
+.channel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--channel-accent,var(--cyan));box-shadow:0 0 12px var(--channel-accent,var(--cyan))}
+.channel:after{content:"";position:absolute;right:-33px;top:-48px;width:130px;height:130px;border:1px solid color-mix(in srgb,var(--channel-accent,var(--cyan)) 22%,transparent);border-radius:50%;box-shadow:0 0 0 12px #ffffff03,0 0 0 26px #ffffff02;pointer-events:none}
+.channel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.channel-kicker{font-size:9px;color:#7894aa;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.channel-status{font-size:9px;color:#a7e6d0;border:1px solid #28654f;background:#10241e;padding:4px 7px;border-radius:20px;letter-spacing:.07em}
+.channel-symbol{font-size:21px;line-height:1;margin-bottom:7px;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--channel-accent,var(--cyan)) 45%,transparent))}
+.channel h3{margin:0 0 5px;font-size:15px;letter-spacing:.01em;color:#edf5fb}.channel p{color:#91a5b8;margin:0;font-size:11px;line-height:1.55;max-width:95%}
+.channel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #24394b;margin-top:14px;padding-top:11px}.channel-foot span{color:#7e95a9;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.channel-foot strong{font-size:12px;color:#e9c879;font-variant-numeric:tabular-nums}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.project-card{min-width:0;padding:15px 16px 14px;border:1px solid #24394d;border-radius:13px;background:linear-gradient(145deg,#101b29,#0c1420);box-shadow:0 6px 18px #0003;transition:border-color .18s,transform .18s}
+.project-card:hover{border-color:#39647b;transform:translateY(-1px)}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.project-identity{min-width:0}.project-code{display:inline-block;color:#70c5d8;font-size:9px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}.project-card h4{font-size:13px;line-height:1.4;margin:0;color:#edf3fa;font-weight:700;overflow-wrap:anywhere}
+.project-tags{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;flex:0 0 auto}.tag{font-size:9px;padding:4px 7px;border:1px solid #31485d;border-radius:20px;color:#b4c5d5;background:#132031;white-space:nowrap}.tag.production{border-color:#4e633e;color:#d2e3a3;background:#182218}.tag.publishing{border-color:#66502d;color:#f0d08b;background:#211b12}.tag.published{border-color:#28654f;color:#8ee2bd;background:#10251e}.tag.warning-tag{border-color:#805d36;color:#ffc98d;background:#281b12}
+.project-warning{display:block;color:#f0bd78;font-size:10px;margin-top:6px}
+.project-track{margin:13px 0 12px}.track-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#7f95aa;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.track-meta strong{font-size:11px;color:#d9c18e;letter-spacing:0}.progress{height:5px;background:#1b2a3a;border-radius:10px;overflow:hidden;margin-top:7px;box-shadow:inset 0 1px 2px #0008}.progress span{display:block;height:100%;border-radius:10px;box-shadow:0 0 8px currentColor}
+.project-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-top:1px solid #22384b;padding-top:11px}.project-controls label{display:block;min-width:0}.project-controls label small{display:block;color:#7691a8;font-size:9px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:5px}.project-controls select{width:100%;background:#0a1420;border:1px solid #2b4358;color:#dce8f2;border-radius:7px;padding:8px 9px;font-size:11px;outline:none}.project-controls select:focus{border-color:#43b8d0;box-shadow:0 0 0 2px #36c5df18}
+#projectList{background:transparent;border:0;padding:0}
+.schedule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.schedule-item{display:grid;grid-template-columns:61px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 13px;border:1px solid #24394b;border-radius:11px;background:linear-gradient(115deg,#101b29,#0b1420)}
+.schedule-date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:51px;border:1px solid #66502d;border-radius:8px;background:#211b12;color:#eaca84}.schedule-date strong{font-size:18px;line-height:1.1}.schedule-date span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;margin-top:3px}
+.schedule-info{min-width:0}.schedule-info h4{margin:0;font-size:11px;color:#e9f1f8;line-height:1.4;overflow-wrap:anywhere}.schedule-info p{margin:4px 0 0;color:#8399ad;font-size:10px}.schedule-time{text-align:right;color:#a6bdd0;font-size:10px;white-space:nowrap}.schedule-time .tag{display:inline-block;margin-top:5px}
+.card{background:transparent;border:0;padding:0}
+.empty{padding:22px;border:1px dashed #2b4358;border-radius:12px;color:#7e95aa;font-size:12px;background:#0c1520}
+.auth{max-width:480px;margin:40px auto;background:linear-gradient(145deg,#111d2b,#0b1420);border:1px solid #52677a;border-radius:16px;padding:24px;box-shadow:0 12px 40px #0007}.auth h2{margin-top:0;color:#f0f6fb}.auth input{width:100%;margin:7px 0 12px;background:#09131e;border-color:#2b4358}.auth .btn{width:100%;margin:5px 0}.primary{background:linear-gradient(135deg,#174056,#173246);border-color:#3aaac2;color:#e7faff}
+#saveConfig{background:linear-gradient(135deg,#174056,#173246)!important;border:1px solid #3aaac2!important;color:#e7faff!important}
+@media(max-width:1000px){main{max-width:100%;padding:15px 18px 50px}.project-grid{grid-template-columns:1fr}.schedule-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.channels{grid-template-columns:1fr}.deck-head{flex-direction:column}.sync-meta{justify-content:flex-start}.sectionhead{align-items:flex-start;flex-direction:column}.project-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){main{padding:12px 11px 40px}.control-deck{padding:15px 13px 12px}.deck-head h2{font-size:19px}.grid{gap:8px}.stat{padding:12px;min-height:111px}.stat strong{font-size:26px}.stat small{font-size:9px}.stat-icon{width:27px;height:27px}.toolbar{gap:6px}.toolbar button{padding:9px 10px;font-size:10px}.project-card{padding:13px}.project-top{flex-direction:column}.project-tags{justify-content:flex-start}.schedule-item{grid-template-columns:54px minmax(0,1fr);gap:9px}.schedule-time{grid-column:2;text-align:left;display:flex;align-items:center;gap:7px}.schedule-time .tag{margin:0}}
+
 </style>
 </head>
 <body>
@@ -87,19 +151,41 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 <div id="recoveryMsg" class="note"></div>
 </section>
 <section id="app" class="hidden">
-<div class="toolbar"><button class="active" data-filter="All">All channels</button><button data-filter="Beyond Frame">Beyond Frame</button><button data-filter="Chinnu Kids World">Chinnu Kids World</button><button data-filter="KathaVerse Studios">KathaVerse Studios</button><span style="flex:1"></span><button id="refresh">Refresh</button><button id="signOut">Sign out</button></div>
-<div class="grid">
-<div class="stat"><small>CHANNELS</small><strong id="kChannels">3</strong></div>
-<div class="stat"><small>PROJECTS</small><strong id="kProjects">0</strong></div>
-<div class="stat"><small>SCHEDULED</small><strong id="kScheduled">0</strong></div>
-<div class="stat"><small>PUBLISHED</small><strong id="kPublished">0</strong></div>
-</div>
-<div class="sectionhead"><h2>MASTER CHANNEL COMMAND CENTRE</h2><span class="muted" id="lastSync">Cloud sync active</span></div>
-<div class="channels" id="channelCards"></div>
-<div class="sectionhead"><h2>PROJECT REGISTER</h2><span class="note">Change a status to save it to Supabase.</span></div>
-<div class="card" id="projectList"></div>
-<div class="sectionhead"><h2>PUBLISHING SCHEDULE</h2></div>
-<div class="card" id="scheduleList"></div>
+  <div class="control-deck">
+    <div class="deck-head">
+      <div>
+        <div class="eyebrow">NEXUS MISSION CONTROL / OVERVIEW</div>
+        <h2>Production intelligence</h2>
+        <p>Monitor your channels, production progress and upcoming releases from one command centre.</p>
+      </div>
+      <div class="sync-meta"><span class="live-led"></span><span>DATA STREAM</span><span id="lastSync">Awaiting first sync</span></div>
+    </div>
+    <div class="toolbar">
+      <button class="active" data-filter="All">All channels</button>
+      <button data-filter="Beyond Frame">Beyond Frame</button>
+      <button data-filter="Chinnu Kids World">Chinnu Kids World</button>
+      <button data-filter="KathaVerse Studios">KathaVerse Studios</button>
+      <span style="flex:1"></span>
+      <button id="refresh">↻ Refresh</button>
+      <button id="signOut">Sign out</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><div class="stat-top"><small>ACTIVE CHANNELS</small><span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M8 11h8M8 15h4"/></svg></span></div><strong id="kChannels">03</strong><div class="stat-foot">CONNECTED CREATIVE STUDIOS</div></div>
+    <div class="stat"><div class="stat-top"><small>REGISTERED PROJECTS</small><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/><path d="M8 3v4M16 3v4"/></svg></span></div><strong id="kProjects">00</strong><div class="stat-foot">ACROSS ALL CHANNELS</div></div>
+    <div class="stat"><div class="stat-top"><small>UPCOMING RELEASES</small><span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></span></div><strong id="kScheduled">00</strong><div class="stat-foot">PROJECTS MARKED SCHEDULED</div></div>
+    <div class="stat"><div class="stat-top"><small>PUBLISHED PROJECTS</small><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/><path d="M16 6h4v4"/></svg></span></div><strong id="kPublished">00</strong><div class="stat-foot">COMPLETED RELEASES</div></div>
+  </div>
+
+  <div class="sectionhead"><h2>Channel command nodes</h2><span class="note">SELECT A CHANNEL ABOVE TO FILTER ITS WORKSPACE</span></div>
+  <div class="channels" id="channelCards"></div>
+
+  <div class="sectionhead"><h2>Project production tracker</h2><span class="note">STATUS CHANGES SAVE DIRECTLY TO SUPABASE</span></div>
+  <div class="project-grid" id="projectList"></div>
+
+  <div class="sectionhead"><h2>Release flight plan</h2><span class="note">UPCOMING YOUTUBE PUBLICATIONS</span></div>
+  <div class="schedule-grid" id="scheduleList"></div>
 </section>
 </main>
 <script>
@@ -263,44 +349,59 @@ async function loadData(){
 }
 function render(){
  const selected=filter==='All'?projects:projects.filter(p=>channels.find(c=>c.id===p.channel_id)?.name===filter);
- $('kChannels').textContent=channels.length;$('kProjects').textContent=projects.length;$('kScheduled').textContent=projects.filter(p=>p.publishing_status==='Scheduled').length;$('kPublished').textContent=projects.filter(p=>p.publishing_status==='Published').length;
- $('channelCards').innerHTML=channels.filter(c=>filter==='All'||c.name===filter).map(c=>`<div class="channel"><div class="sub">♛ MASTER COMMAND CENTRE</div><h3>${esc(c.name)}</h3><p>${esc(c.desc||'')}</p><p>${projects.filter(p=>p.channel_id===c.id).length} registered projects</p></div>`).join('');
-$('projectList').innerHTML=selected.map(p=>`
-  <div class="project">
-    <div class="projectname">
-      <h4>${esc(p.project_code)} · ${esc(p.title)}</h4>
-      ${statusWarning(p)?`<small class="warning">${statusWarning(p)}</small>`:''}
-      <div class="progress">
-        <span style="
-          width:${progressFor(p)}%;
-          background:${
-            progressFor(p)===100?'#35B77A':
-            progressFor(p)>=76?'#3B9BD9':
-            progressFor(p)>=51?'#D8AD54':
-            progressFor(p)>=26?'#E9A23B':'#EF7777'
-          };
-        "></span>
-      </div>
-      <small>${progressFor(p)}% overall progress</small>
-    </div>
-    <label>
-      <small>Production</small><br>
-      <select data-prod="${p.id}">
-        ${['Not confirmed','Planned','In Production','Completed'].map(v=>`<option ${p.production_status===v?'selected':''}>${v}</option>`).join('')}
-      </select>
-    </label>
-    <label>
-      <small>Publishing</small><br>
-      <select data-pub="${p.id}">
-        ${['Pending','Scheduled','Published'].map(v=>`<option ${p.publishing_status===v?'selected':''}>${v}</option>`).join('')}
-      </select>
-    </label>
-  </div>
-`).join('')||'<div class="empty">No projects in this view.</div>';
- document.querySelectorAll('[data-prod]').forEach(s=>s.onchange=()=>{   const patch={production_status:s.value};    updateProject(s.dataset.prod,patch); });
+ $('kChannels').textContent=String(channels.length).padStart(2,'0');
+ $('kProjects').textContent=String(projects.length).padStart(2,'0');
+ $('kScheduled').textContent=String(projects.filter(p=>p.publishing_status==='Scheduled').length).padStart(2,'0');
+ $('kPublished').textContent=String(projects.filter(p=>p.publishing_status==='Published').length).padStart(2,'0');
+
+ const channelMeta={
+  'Beyond Frame':{symbol:'🎬',accent:'#55bfd8',kind:'DOCUMENTARY / STORYTELLING'},
+  'Chinnu Kids World':{symbol:'✦',accent:'#d9ad54',kind:'KIDS / ANIMATION'},
+  'KathaVerse Studios':{symbol:'♛',accent:'#9c8bf0',kind:'MYTHOLOGY / CINEMATIC'}
+ };
+ $('channelCards').innerHTML=channels.filter(c=>filter==='All'||c.name===filter).map((c,i)=>{
+   const meta=channelMeta[c.name]||{symbol:'◈',accent:'#55bfd8',kind:'CREATIVE CHANNEL'};
+   const count=projects.filter(p=>p.channel_id===c.id).length;
+   const completed=projects.filter(p=>p.channel_id===c.id&&p.production_status==='Completed').length;
+   return `<div class="channel" style="--channel-accent:${meta.accent}">
+     <div class="channel-top"><span class="channel-kicker">CHANNEL NODE 0${i+1} / ${esc(meta.kind)}</span><span class="channel-status">ACTIVE NODE</span></div>
+     <div class="channel-symbol">${meta.symbol}</div>
+     <h3>${esc(c.name)}</h3><p>${esc(c.desc||'')}</p>
+     <div class="channel-foot"><span>REGISTERED PROJECTS</span><strong>${String(count).padStart(2,'0')} &nbsp;·&nbsp; ${String(completed).padStart(2,'0')} COMPLETE</strong></div>
+   </div>`;
+ }).join('')||'<div class="empty">No channel nodes in this view.</div>';
+
+ $('projectList').innerHTML=selected.map(p=>{
+   const score=progressFor(p);
+   const barColor=score===100?'#48d597':score>=76?'#62a9ee':score>=51?'#d9ad54':score>=26?'#e9a23b':'#ef7777';
+   const warning=statusWarning(p);
+   const pubClass=p.publishing_status==='Published'?'published':p.publishing_status==='Scheduled'?'publishing':'';
+   return `<article class="project-card">
+     <div class="project-top">
+       <div class="project-identity"><span class="project-code">${esc(p.project_code)}</span><h4>${esc(p.title)}</h4>${warning?`<small class="project-warning">⚠ ${esc(warning)}</small>`:''}</div>
+       <div class="project-tags"><span class="tag production">${esc(p.production_status)}</span><span class="tag ${pubClass}">${esc(p.publishing_status)}</span></div>
+     </div>
+     <div class="project-track"><div class="track-meta"><span>WORKFLOW COMPLETION</span><strong>${score}%</strong></div><div class="progress"><span style="width:${score}%;background:${barColor};color:${barColor}"></span></div></div>
+     <div class="project-controls">
+       <label><small>PRODUCTION PHASE</small><select data-prod="${p.id}">${['Not confirmed','Planned','In Production','Completed'].map(v=>`<option ${p.production_status===v?'selected':''}>${v}</option>`).join('')}</select></label>
+       <label><small>PUBLISHING STATE</small><select data-pub="${p.id}">${['Pending','Scheduled','Published'].map(v=>`<option ${p.publishing_status===v?'selected':''}>${v}</option>`).join('')}</select></label>
+     </div>
+   </article>`;
+ }).join('')||'<div class="empty">No projects in this view.</div>';
+
+ document.querySelectorAll('[data-prod]').forEach(s=>s.onchange=()=>updateProject(s.dataset.prod,{production_status:s.value}));
  document.querySelectorAll('[data-pub]').forEach(s=>s.onchange=()=>updateProject(s.dataset.pub,{publishing_status:s.value}));
  const pubs=publications.filter(pub=>{const p=projects.find(x=>x.id===pub.project_id);return p&&(filter==='All'||channels.find(c=>c.id===p.channel_id)?.name===filter)});
- $('scheduleList').innerHTML=pubs.map(pub=>{const p=projects.find(x=>x.id===pub.project_id);return `<div class="project"><div class="projectname"><h4>${esc(p.project_code)} · ${esc(p.title)}</h4><small>${esc(pub.format)}</small></div><div>${pub.scheduled_at?new Date(pub.scheduled_at).toLocaleString():'Date not set'}</div><div><small>${esc(pub.status)}</small></div></div>`}).join('')||'<div class="empty">No publishing dates recorded.</div>';
+ $('scheduleList').innerHTML=pubs.map(pub=>{
+   const p=projects.find(x=>x.id===pub.project_id);
+   const d=pub.scheduled_at?new Date(pub.scheduled_at):null;
+   const day=d?d.toLocaleDateString('en-IN',{day:'2-digit'}):'--';
+   const month=d?d.toLocaleDateString('en-IN',{month:'short'}).toUpperCase():'TBD';
+   const time=d?d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):'Time not set';
+   const dateLabel=d?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Date not set';
+   const statusClass=pub.status==='Published'?'published':'publishing';
+   return `<div class="schedule-item"><div class="schedule-date"><strong>${day}</strong><span>${month}</span></div><div class="schedule-info"><h4>${esc(p.project_code)} · ${esc(p.title)}</h4><p>${esc(pub.format)} &nbsp; / &nbsp; ${dateLabel}</p></div><div class="schedule-time">${time}<br><span class="tag ${statusClass}">${esc(pub.status)}</span></div></div>`;
+ }).join('')||'<div class="empty">No upcoming releases recorded for this channel.</div>';
 }
 async function updateProject(id,patch){
   const current=projects.find(p=>p.id===id);
