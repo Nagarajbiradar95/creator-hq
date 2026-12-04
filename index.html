@@ -136,11 +136,13 @@ main{max-width:1880px;padding:14px 22px 34px}
 .health-row{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:7px 0;padding:9px 8px;border:1px solid #224356;border-radius:8px;background:#0b1b25;color:#a9bfd0;font-size:9px}.health-value{color:#f3c86b;font-size:9px;text-align:right}.health-value.good{color:#54e0a0}.health-value.bad{color:#ff8b91}.health-time{display:block;color:#6f879d;font-size:9px;margin:5px 4px 0}
 .quick-action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick-action-grid button{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 5px;border:1px solid #2c7793;border-radius:9px;background:linear-gradient(145deg,#0d2737,#0b1724);color:#d8e9f5;font:650 9px/1.2 system-ui,sans-serif;cursor:pointer;transition:.18s}.quick-action-grid button:hover{border-color:#55d8f0;box-shadow:0 0 13px #36c5df25;transform:translateY(-1px)}.action-symbol{font-size:22px;line-height:1}.action-symbol.cyan{color:#3ed7f1}.action-symbol.gold{color:#efc257}
 .account-bar{display:flex;align-items:center;gap:12px;margin:15px 0 0;padding:11px 14px;border:1px solid #287b91;border-radius:14px;background:linear-gradient(105deg,#101e2c,#0a1420 65%,#111b2a);box-shadow:0 8px 22px #0005,inset 0 1px #ffffff08;scroll-margin-top:16px}
-.account-avatar{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #edbc4c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#c58b26,#68430d 70%);color:#fff3ce;font-size:15px;font-weight:900;box-shadow:0 0 14px #d9ad5428}.account-info{display:grid;gap:2px;min-width:0}.account-info strong{color:#f2f6fa;font-size:13px}.account-info span{color:#a5b6c6;font-size:10px}.account-info small{color:#71899e;font-size:9px;overflow-wrap:anywhere}.account-spacer{flex:1}
+.account-bar.account-bar-top{margin:0 0 12px;padding:9px 13px;min-height:58px;}
+.account-avatar{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #edbc4c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#c58b26,#68430d 70%);color:#fff3ce;font-size:15px;font-weight:900;box-shadow:0 0 14px #d9ad5428}
+.account-bar-top .account-avatar{width:38px;height:38px;flex-basis:38px;font-size:12px}.account-info{display:grid;gap:2px;min-width:0}.account-info strong{color:#f2f6fa;font-size:13px}.account-info span{color:#a5b6c6;font-size:10px}.account-info small{color:#71899e;font-size:9px;overflow-wrap:anywhere}.account-spacer{flex:1}
 .signout-button{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d84e5b;border-radius:9px;background:linear-gradient(145deg,#451a24,#1d1018);color:#ffe4e7;font:750 11px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 0 14px #f0788315}.signout-button:hover{border-color:#ff8290;background:#5a202b}.signout-button span{font-size:17px}
 @media(max-width:1420px){.mission-shell{grid-template-columns:205px minmax(0,1fr) 245px;gap:11px}.mission-rail{padding:13px 10px}.quick-logo{width:37px;height:37px;flex-basis:37px}.quick-channel-text strong{font-size:9px}.channel-visual{height:92px}}
 @media(max-width:1120px){.mission-shell{grid-template-columns:190px minmax(0,1fr)}.right-ops{position:static;grid-column:2;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}.right-ops>.rail-heading,.right-ops>.rail-divider{grid-column:1/-1}.ops-stack{grid-column:1;grid-row:auto}.right-ops .rail-subhead:nth-of-type(1),.right-ops .health-row,.right-ops .health-time{grid-column:2}.right-ops .quick-action-grid{grid-column:2}.right-ops .rail-divider:nth-of-type(2){display:none}}
-@media(max-width:760px){header{padding:12px 10px 8px}.mission-shell{grid-template-columns:1fr;gap:10px}.mission-rail{position:static;max-height:none}.left-rail{padding:11px}.left-rail .rail-heading{padding-bottom:8px}.rail-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.rail-link{justify-content:center;flex-direction:column;gap:4px;padding:8px 4px;font-size:9px;text-align:center}.rail-icon{font-size:17px}.rail-divider{margin:8px 0}.rail-subhead{margin-bottom:7px}.quick-channel-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quick-channel{padding:6px;flex-direction:column;align-items:flex-start;gap:5px}.quick-logo{width:33px;height:33px;flex-basis:33px}.quick-channel-text strong{font-size:9px}.quick-chevron{display:none}.right-ops{grid-column:1;grid-template-columns:1fr;gap:0}.right-ops>.rail-heading,.right-ops>.rail-divider,.right-ops .rail-subhead,.right-ops .health-row,.right-ops .health-time,.right-ops .quick-action-grid,.ops-stack{grid-column:1}.right-ops>.rail-divider:nth-of-type(2){display:block}.account-bar{margin-top:10px}.account-avatar{width:42px;height:42px;flex-basis:42px}}
+@media(max-width:760px){.account-bar.account-bar-top{margin:0 0 10px}header{padding:12px 10px 8px}.mission-shell{grid-template-columns:1fr;gap:10px}.mission-rail{position:static;max-height:none}.left-rail{padding:11px}.left-rail .rail-heading{padding-bottom:8px}.rail-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.rail-link{justify-content:center;flex-direction:column;gap:4px;padding:8px 4px;font-size:9px;text-align:center}.rail-icon{font-size:17px}.rail-divider{margin:8px 0}.rail-subhead{margin-bottom:7px}.quick-channel-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quick-channel{padding:6px;flex-direction:column;align-items:flex-start;gap:5px}.quick-logo{width:33px;height:33px;flex-basis:33px}.quick-channel-text strong{font-size:9px}.quick-chevron{display:none}.right-ops{grid-column:1;grid-template-columns:1fr;gap:0}.right-ops>.rail-heading,.right-ops>.rail-divider,.right-ops .rail-subhead,.right-ops .health-row,.right-ops .health-time,.right-ops .quick-action-grid,.ops-stack{grid-column:1}.right-ops>.rail-divider:nth-of-type(2){display:block}.account-bar{margin-top:10px}.account-avatar{width:42px;height:42px;flex-basis:42px}}
 @media(max-width:480px){main{padding:10px 9px 24px}.mission-rail{border-radius:12px}.rail-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.rail-link{font-size:8px}.quick-channel-list{grid-template-columns:repeat(3,minmax(0,1fr))}.account-bar{gap:8px;padding:9px}.account-avatar{height:38px;width:38px;flex-basis:38px;font-size:12px}.account-info strong{font-size:11px}.signout-button{padding:9px 10px;font-size:9px}}
 
 
@@ -198,6 +200,12 @@ main{max-width:1880px;padding:14px 22px 34px}
 <div id="recoveryMsg" class="note"></div>
 </section>
 <section id="app" class="hidden">
+  <div class="account-bar account-bar-top" id="accountBar">
+    <div class="account-avatar" aria-hidden="true">NP</div>
+    <div class="account-info"><strong>Nagaraj Patil</strong><span>Creator • Admin</span><small id="accountEmail"></small></div>
+    <div class="account-spacer"></div>
+    <button id="signOut" class="signout-button"><span aria-hidden="true">⇥</span> Sign Out</button>
+  </div>
   <div class="mission-shell">
     <aside class="mission-rail left-rail" aria-label="Mission navigation">
       <div class="rail-heading"><span class="rail-heading-icon">◎</span><span>MISSION CONTROL</span></div>
@@ -275,12 +283,6 @@ main{max-width:1880px;padding:14px 22px 34px}
     </aside>
   </div>
 
-  <footer class="account-bar" id="accountBar">
-    <div class="account-avatar" aria-hidden="true">NP</div>
-    <div class="account-info"><strong>Nagaraj Patil</strong><span>Creator • Admin</span><small id="accountEmail"></small></div>
-    <div class="account-spacer"></div>
-    <button id="signOut" class="signout-button"><span aria-hidden="true">⇥</span> Sign Out</button>
-  </footer>
 </section>
 </main>
 <script>
