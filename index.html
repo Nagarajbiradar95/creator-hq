@@ -3,14 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator HQ</title>
+<title>Studio Nexus</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
  onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';s.onerror=function(){window.__supabaseLoadError=true;};document.head.appendChild(s);})()"></script>
 <style>
 :root{--bg:#0b0d12;--panel:#141821;--panel2:#1a202b;--line:#343b49;--gold:#d8ad54;--muted:#9ba5b5;--text:#f4f5f7;--green:#54c69a;--red:#ef7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b1b1c 0,#0b0d12 42%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{max-width:1200px;margin:auto;padding:24px 20px 12px}.brand{border:1px solid var(--gold);border-radius:16px;padding:18px 20px;background:linear-gradient(120deg,#1b1b1a,#11151d);box-shadow:0 0 24px #d8ad5415}
-.brandtop{display:flex;align-items:center;gap:12px}.crown{font-size:25px}.brand h1{font-size:22px;margin:0;letter-spacing:.08em}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em}.status{margin-left:auto;border:1px solid #4b8f75;color:#8ee0b9;padding:4px 10px;border-radius:20px;font-size:12px}
+header{max-width:1400px;margin:auto;padding:20px 20px 12px}
+.brand{position:relative;width:100%;border:1px solid #d8ad54;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 58% 0%,#101a2b 0%,#070a11 54%,#030508 100%);box-shadow:0 0 24px #d8ad5422,inset 0 0 22px #d8ad5408}
+.brand-banner{position:relative;display:grid;grid-template-columns:76px minmax(330px,1.22fr) 1px minmax(330px,1fr) 1px 190px;align-items:center;gap:16px;min-height:128px;padding:13px 18px}
+.brand-logo-wrap{width:76px;height:76px;padding:3px;border:1px solid #b88e42;border-radius:17px;background:#11091a;box-shadow:0 0 14px #8a32bd44,inset 0 0 12px #d8ad5422;overflow:hidden}
+.brand-logo{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
+.brand-copy{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.brand h1{margin:0;text-align:center;font-size:clamp(25px,2.65vw,36px);line-height:1.05;font-weight:850;letter-spacing:.045em;white-space:nowrap;color:#f5f1e8;text-shadow:0 1px 10px #ffffff18}
+.brand h1 .nexus{color:#e8b84f;text-shadow:0 0 13px #d8ad5455}
+.brand-subtitle{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;color:#f0e6ce;font-size:clamp(9px,.93vw,12px);font-weight:650;letter-spacing:.16em;white-space:nowrap}
+.subtitle-rule{height:1px;min-width:20px;flex:1;background:linear-gradient(90deg,transparent,#d8ad54 35%,#f1d38c 100%);box-shadow:0 0 5px #d8ad5466}
+.subtitle-rule:last-child{transform:scaleX(-1)}
+.subtitle-diamond{color:#d8ad54;font-size:7px;text-shadow:0 0 6px #d8ad54}
+.owner-plaque{align-self:center;display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;min-width:0;padding:4px 12px;border:1px solid #b88e42;border-radius:9px;background:linear-gradient(180deg,#211a0d99,#0d0d10dd);box-shadow:inset 0 0 0 1px #d8ad5418,0 0 10px #d8ad5416;color:#f1cf7d;font-size:clamp(9px,.94vw,12px);font-weight:800;letter-spacing:.035em;white-space:nowrap}
+.owner-crown{font-size:16px;line-height:1;color:#e9ba50;text-shadow:0 0 8px #d8ad5477}
+.brand-divider{width:1px;height:88px;background:linear-gradient(180deg,transparent,#a77d32 15%,#f0cf83 50%,#a77d32 85%,transparent);box-shadow:0 0 7px #d8ad5433}
+.workflow-group{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:7px 2px;overflow:hidden}
+.workflow-film{position:absolute;inset:-8px 0 16px;width:100%;height:72px;opacity:.2;pointer-events:none}
+.workflow-film path{fill:none;stroke:#3977b5;stroke-width:2;stroke-dasharray:5 5}
+.workflow-icons{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(26px,3.6vw,52px);width:100%}
+.workflow-icons svg{width:32px;height:32px;stroke:#e8b84f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #d8ad5444)}
+.workflow-icons .fill{fill:#e8b84f;stroke:none}
+.workflow-labels{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:clamp(6px,.8vw,12px);color:#f4f0e6;font-size:clamp(8px,.88vw,11px);font-weight:750;letter-spacing:.105em;white-space:nowrap}
+.workflow-labels .dot{color:#d8ad54;font-size:13px;line-height:1}
+.status{justify-self:end;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:43px;padding:7px 10px;border:2px solid #35d77a;border-radius:999px;background:linear-gradient(180deg,#03120b 0%,#04180d 100%);box-shadow:0 0 9px #35d77a,inset 0 0 8px #35d77a22;color:#e2ffec;font-size:clamp(9px,.95vw,13px);font-weight:850;letter-spacing:.035em;white-space:nowrap;line-height:1.1;z-index:2}
+.status svg{width:22px;height:22px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.status .signal-dot{width:9px;height:9px;border-radius:50%;background:#35ef79;box-shadow:0 0 9px #35ef79;flex:0 0 auto}
+.status.online{border-color:#35d77a;color:#e2ffec}
+.status.syncing{border-color:#e9b64d;color:#ffe1a2;background:#201707;box-shadow:0 0 9px #e9b64d}
+.status.syncing .signal-dot{background:#f5bb4e;box-shadow:0 0 9px #f5bb4e;animation:pulse 1s infinite}
+.status.offline{border-color:#dc6262;color:#ffdede;background:#1c0809;box-shadow:0 0 9px #dc6262}
+.status.offline .signal-dot{background:#ff6868;box-shadow:0 0 9px #ff6868}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+@media(max-width:1050px){.brand-banner{grid-template-columns:66px minmax(250px,1fr) 1px minmax(260px,1fr) 1px 164px;gap:11px;padding:12px}.brand-logo-wrap{width:66px;height:66px}.brand h1{font-size:clamp(22px,2.55vw,29px)}.owner-plaque{font-size:9px;padding:4px 7px}.workflow-icons{gap:24px}.workflow-icons svg{width:28px;height:28px}.status{font-size:10px;gap:5px;padding:6px 7px}}
+@media(max-width:850px){header{padding:14px 12px 10px}.brand-banner{grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:'logo copy status' 'workflow workflow workflow';gap:8px 12px;min-height:0;padding:12px}.brand-logo-wrap{grid-area:logo;width:62px;height:62px}.brand-copy{grid-area:copy}.brand h1{font-size:clamp(20px,3.4vw,29px)}.brand-subtitle{font-size:clamp(8px,1.3vw,10px);letter-spacing:.12em;gap:5px}.owner-plaque{font-size:clamp(8px,1.15vw,10px);padding:3px 6px;gap:5px}.owner-crown{font-size:13px}.brand-banner>.brand-divider{display:none}.workflow-group{grid-area:workflow;border-top:1px solid #a77d3266;padding:10px 0 2px;gap:5px}.workflow-film{inset:0 0 8px;height:58px}.workflow-icons{gap:clamp(26px,7vw,56px)}.workflow-icons svg{width:26px;height:26px}.workflow-labels{font-size:clamp(8px,1.3vw,10px);gap:clamp(5px,1.3vw,10px)}.status{grid-area:status;justify-self:end;width:auto;min-width:132px;min-height:37px;font-size:9px;padding:5px 8px}.status svg{width:16px;height:16px}.status .signal-dot{width:7px;height:7px}}
+@media(max-width:520px){.brand-banner{grid-template-columns:52px minmax(0,1fr);grid-template-areas:'logo copy' 'status status' 'workflow workflow';gap:8px 10px;padding:11px}.brand-logo-wrap{width:52px;height:52px;border-radius:13px}.brand-logo{border-radius:10px}.brand h1{font-size:clamp(19px,5.5vw,24px);text-align:left}.brand-subtitle{justify-content:flex-start;font-size:8px;letter-spacing:.08em}.subtitle-rule{min-width:8px}.owner-plaque{align-self:flex-start;font-size:8px;white-space:normal;justify-content:flex-start;padding:3px 7px}.owner-crown{font-size:12px}.status{justify-self:center;min-width:145px;min-height:34px}.workflow-group{padding-top:8px}.workflow-icons{gap:clamp(24px,9vw,42px)}.workflow-icons svg{width:23px;height:23px}.workflow-labels{font-size:7px;letter-spacing:.06em;gap:5px}.workflow-labels .dot{font-size:10px}}
+
 main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 20px}.toolbar button,.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer}.toolbar button.active,.primary{background:#6b5123;border-color:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}
 .channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.channel{border:1px solid var(--gold);background:linear-gradient(150deg,#1b1d20,#121720);border-radius:14px;padding:16px}.channel h3{margin:0 0 4px}.channel p{color:var(--muted);margin:0;font-size:13px}
@@ -32,10 +66,36 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="brandtop"><span class="crown">♛</span><div><h1>CREATOR HQ</h1><div class="sub">MASTER PRODUCTION COMMAND CENTRE</div></div><span class="status" id="connection">NOT CONNECTED</span></div></div></header>
+<header>
+  <div class="brand">
+    <div class="brand-banner">
+      <div class="brand-logo-wrap"><img class="brand-logo" src="studio-nexus-logo.png" alt="Studio Nexus purple and gold clapperboard logo"></div>
+      <div class="brand-copy">
+        <h1><span>STUDIO</span> <span class="nexus">NEXUS</span></h1>
+        <div class="brand-subtitle"><span class="subtitle-rule"></span><span class="subtitle-diamond">◆</span><span>THE CREATOR COMMAND CENTRE</span><span class="subtitle-diamond">◆</span><span class="subtitle-rule"></span></div>
+        <div class="owner-plaque"><span class="owner-crown" aria-hidden="true">♛</span><span>OWNED &amp; MANAGED BY NAGARAJ PATIL</span><span class="owner-crown" aria-hidden="true">♛</span></div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <div class="workflow-group" aria-label="Plan, create, produce and publish">
+        <svg class="workflow-film" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 65 C55 8 90 12 150 42 S245 80 370 8 M-10 78 C55 21 90 25 150 55 S245 93 370 21"/></svg>
+        <div class="workflow-icons" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="26" rx="5"/><path class="fill" d="M16 13 L27 20 L16 27 Z"/></svg>
+          <svg viewBox="0 0 40 40"><path d="M4 14 L36 7 L38 16 L6 23 Z"/><path d="M4 23 H36 V34 H4 Z"/><path d="M12 12 L16 20 M23 10 L27 18"/></svg>
+          <svg viewBox="0 0 40 40"><path d="M4 35 H37 M7 32 V25 H13 V32 Z M18 32 V18 H24 V32 Z M29 32 V9 H35 V32 Z"/><path d="M6 17 L17 10 L24 14 L35 3"/><path d="M29 3 H35 V9"/></svg>
+        </div>
+        <div class="workflow-labels"><span>PLAN</span><span class="dot">•</span><span>CREATE</span><span class="dot">•</span><span>PRODUCE</span><span class="dot">•</span><span>PUBLISH</span></div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="status offline" id="connection" role="status" aria-live="polite">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M10 23h8M10 23l4-18 4 18M7 10a10 10 0 0 0 0 9M21 10a10 10 0 0 1 0 9M3.5 6.5a15 15 0 0 0 0 16M24.5 6.5a15 15 0 0 1 0 16"/></svg>
+        <span class="status-label">NEXUS OFFLINE</span><span class="signal-dot"></span>
+      </span>
+    </div>
+  </div>
+</header>
 <main>
 <section id="setup" class="auth">
-<h2>Connect your Creator HQ</h2>
+<h2>Connect your Studio Nexus</h2>
 <p class="muted">Enter your Supabase project URL and publishable key. These are browser-safe settings. Never enter a secret key or database password.</p>
 <label>Supabase Project URL</label><input id="projectUrl" placeholder="https://your-project.supabase.co" autocomplete="url">
 <label>Supabase Publishable Key</label><input id="publishableKey" placeholder="sb_publishable_..." autocomplete="off">
@@ -44,7 +104,7 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 <div id="setupMsg" class="note"></div>
 </section>
 <section id="auth" class="auth hidden">
-<h2>Sign in to Creator HQ</h2>
+<h2>Sign in to Studio Nexus</h2>
 <p class="muted">Sign in with your email and password. Only authenticated users can open the dashboard and load cloud records.</p>
 <label>Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email">
 <label>Password</label><input id="password" type="password" placeholder="At least 8 characters" autocomplete="current-password">
@@ -53,7 +113,7 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 </section>
 <section id="recovery" class="auth hidden">
 <h2>Set a new password</h2>
-<p class="muted">Enter a new password for your Creator HQ account.</p>
+<p class="muted">Enter a new password for your Studio Nexus account.</p>
 <label>New password</label><input id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
 <label>Confirm new password</label><input id="confirmPassword" type="password" placeholder="Enter the password again" autocomplete="new-password">
 <button class="btn primary" id="saveNewPassword">Save new password</button>
@@ -77,9 +137,10 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 </main>
 <script>
 const $=id=>document.getElementById(id);
+function setConnectionStatus(state,label){const el=$('connection');if(!el)return;el.className='status '+state;const text=el.querySelector('.status-label');if(text)text.textContent=label;else el.textContent=label;}
 const DEFAULT_SUPABASE_URL='https://dxqqbraigyljhdcsorof.supabase.co';
 const DEFAULT_SUPABASE_KEY='sb_publishable_v2obGSyol-XxCOYa3zu1Bg_5t5A6EfT';
-let chqClient=null,user=null,channels=[],projects=[],publications=[],filter='All';
+let chqClient=null,user=null,channels=[],projects=[],publications=[],filter='All',loadPromise=null;
 const defaults=[
  {name:'Beyond Frame',slug:'beyond-frame',handle:'@BeyondFrameUncovered',desc:'English documentaries, history, science and motivational stories'},
  {name:'Chinnu Kids World',slug:'chinnu-kids-world',handle:'',desc:'Kannada kids animation with Mittu and Chukki'},
@@ -118,10 +179,10 @@ function connect(){
  $('projectUrl').value=url;$('publishableKey').value=key;
  if(!url||!key){show('setup');return}
  if(!window.supabase || !window.supabase.createClient){
-   show('setup');msg('setupMsg','Supabase library did not load. Refresh this page or try another browser/network. No settings were lost.','error');$('connection').textContent='LIBRARY NOT LOADED';return;
+   show('setup');msg('setupMsg','Supabase library did not load. Refresh this page or try another browser/network. No settings were lost.','error');setConnectionStatus('offline','NEXUS OFFLINE');return;
  }
  try {
-   chqClient=window.supabase.createClient(url,key);$('connection').textContent='CONNECTING';
+   chqClient=window.supabase.createClient(url,key);setConnectionStatus('syncing','NEXUS SYNCING');
    const recoveryRequested =
      new URLSearchParams(window.location.search).get('recovery')==='1' ||
      new URLSearchParams(window.location.search).get('type')==='recovery' ||
@@ -129,16 +190,16 @@ function connect(){
    chqClient.auth.onAuthStateChange((event,session)=>{
      user=session?.user||null;
      if(event==='PASSWORD_RECOVERY' || (recoveryRequested && session)){show('recovery');return}
-     if(user)loadData();else show('auth');
+     if(user)loadData();else{setConnectionStatus('offline','NEXUS OFFLINE');show('auth');}
    });
    chqClient.auth.getUser().then(({data,error})=>{
-     if(error && error.name!=='AuthSessionMissingError'){msg('setupMsg','Supabase connection error: '+error.message,'error');show('setup');$('connection').textContent='CONNECTION ERROR';return}
+     if(error && error.name!=='AuthSessionMissingError'){msg('setupMsg','Supabase connection error: '+error.message,'error');show('setup');setConnectionStatus('offline','NEXUS OFFLINE');return}
      user=data?.user||null;
      if(recoveryRequested){if(user)show('recovery');else{show('auth');msg('authMsg','Recovery link was not accepted. Request a fresh password reset email.','error')}}
-     else if(user)loadData();else show('auth');
-   }).catch(e=>{msg('setupMsg','Connection error: '+(e.message||String(e)),'error');show('setup');$('connection').textContent='CONNECTION ERROR'});
+     else if(user)loadData();else{setConnectionStatus('offline','NEXUS OFFLINE');show('auth');}
+   }).catch(e=>{msg('setupMsg','Connection error: '+(e.message||String(e)),'error');show('setup');setConnectionStatus('offline','NEXUS OFFLINE')});
  } catch(e) {
-   show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');$('connection').textContent='CONNECTION ERROR';
+   show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');setConnectionStatus('offline','NEXUS OFFLINE');
  }
 }
 $('saveConfig').onclick=()=>{try{let u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k){msg('setupMsg','Enter a valid project URL and publishable key.','error');return}localStorage.setItem('chq_url',u);localStorage.setItem('chq_key',k);connect()}catch(e){msg('setupMsg','Setup error: '+(e.message||String(e)),'error')}};
@@ -179,7 +240,9 @@ $('refresh').onclick=loadData;
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
 async function loadData(){
  if(!user){show('auth');return}
- $('connection').textContent='SYNCING';
+ if(loadPromise)return loadPromise;
+ loadPromise=(async()=>{
+ setConnectionStatus('syncing','NEXUS SYNCING');
  try{
   let r=await chqClient.from('channels').select('*').order('name');if(r.error)throw r.error;channels=r.data||[];
   if(!channels.length){
@@ -196,8 +259,10 @@ async function loadData(){
    const rows=schedules.map(s=>{const p=projects.find(p=>p.project_code===s[0]);return {project_id:p.id,format:s[1],scheduled_at:s[2],status:'Scheduled'}});
    r=await chqClient.from('project_publications').insert(rows).select();if(r.error)throw r.error;publications=r.data||[];
   }
-  $('connection').textContent='CLOUD SYNC ON';$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();show('app');
- }catch(e){$('connection').textContent='SYNC ERROR';alert('Could not load cloud data: '+e.message+'\nCheck that the SQL setup completed and you are signed in.') }
+  setConnectionStatus('online','NEXUS ONLINE');$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();show('app');
+ }catch(e){setConnectionStatus('offline','NEXUS OFFLINE');alert('Could not load cloud data: '+e.message+'\nCheck that the SQL setup completed and you are signed in.') }
+ })();
+ try{return await loadPromise}finally{loadPromise=null}
 }
  function progressFor(p){
   const production={
