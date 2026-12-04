@@ -69,7 +69,7 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let supabase=null,user=null,channels=[],projects=[],publications=[],filter='All';
+let chqClient=null,user=null,channels=[],projects=[],publications=[],filter='All';
 const defaults=[
  {name:'Beyond Frame',slug:'beyond-frame',handle:'@BeyondFrameUncovered',desc:'English documentaries, history, science and motivational stories'},
  {name:'Chinnu Kids World',slug:'chinnu-kids-world',handle:'',desc:'Kannada kids animation with Mittu and Chukki'},
@@ -109,39 +109,39 @@ function connect(){
    show('setup');msg('setupMsg','Supabase library did not load. Refresh this page or try another browser/network. No settings were lost.','error');$('connection').textContent='LIBRARY NOT LOADED';return;
  }
  try {
-   supabase=window.supabase.createClient(url,key);$('connection').textContent='CONNECTING';
-   supabase.auth.getSession().then(({data,error})=>{
+   chqClient=window.supabase.createClient(url,key);$('connection').textContent='CONNECTING';
+   chqClient.auth.getSession().then(({data,error})=>{
      if(error){msg('setupMsg','Supabase connection error: '+error.message,'error');show('setup');$('connection').textContent='CONNECTION ERROR';return}
      user=data.session?.user||null;user?loadData():show('auth');
    }).catch(e=>{msg('setupMsg','Connection error: '+(e.message||String(e)),'error');show('setup');$('connection').textContent='CONNECTION ERROR'});
-   supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)loadData();else show('auth')});
+   chqClient.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)loadData();else show('auth')});
  } catch(e) {
    show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');$('connection').textContent='CONNECTION ERROR';
  }
 }
 $('saveConfig').onclick=()=>{try{let u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k){msg('setupMsg','Enter a valid project URL and publishable key.','error');return}localStorage.setItem('chq_url',u);localStorage.setItem('chq_key',k);connect()}catch(e){msg('setupMsg','Setup error: '+(e.message||String(e)),'error')}};
-$('signIn').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Signed in. Loading dashboard...',error?'error':'success')};
-$('signUp').onclick=async()=>{const {error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Account request sent. Check your email if confirmation is enabled.',error?'error':'success')};
-$('signOut').onclick=()=>supabase.auth.signOut();
+$('signIn').onclick=async()=>{const {error}=await chqClient.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Signed in. Loading dashboard...',error?'error':'success')};
+$('signUp').onclick=async()=>{const {error}=await chqClient.auth.signUp({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Account request sent. Check your email if confirmation is enabled.',error?'error':'success')};
+$('signOut').onclick=()=>chqClient.auth.signOut();
 $('refresh').onclick=loadData;
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
 async function loadData(){
  show('app');$('connection').textContent='SYNCING';
  try{
-  let r=await supabase.from('channels').select('*').order('name');if(r.error)throw r.error;channels=r.data||[];
+  let r=await chqClient.from('channels').select('*').order('name');if(r.error)throw r.error;channels=r.data||[];
   if(!channels.length){
    const rows=defaults.map(c=>({...c,user_id:user.id}));
-   r=await supabase.from('channels').insert(rows).select();if(r.error)throw r.error;channels=r.data||[];
+   r=await chqClient.from('channels').insert(rows).select();if(r.error)throw r.error;channels=r.data||[];
   }
-  r=await supabase.from('projects').select('*').order('project_code');if(r.error)throw r.error;projects=r.data||[];
+  r=await chqClient.from('projects').select('*').order('project_code');if(r.error)throw r.error;projects=r.data||[];
   if(!projects.length){
    const rows=seed.map(s=>({channel_id:channels.find(c=>c.slug===s[0]).id,project_code:s[1],title:s[2],production_status:s[3],publishing_status:s[4],progress:s[5],metadata:{initial_status:s[6]}}));
-   r=await supabase.from('projects').insert(rows).select();if(r.error)throw r.error;projects=r.data||[];
+   r=await chqClient.from('projects').insert(rows).select();if(r.error)throw r.error;projects=r.data||[];
   }
-  r=await supabase.from('project_publications').select('*').order('scheduled_at');if(r.error)throw r.error;publications=r.data||[];
+  r=await chqClient.from('project_publications').select('*').order('scheduled_at');if(r.error)throw r.error;publications=r.data||[];
   if(!publications.length){
    const rows=schedules.map(s=>{const p=projects.find(p=>p.project_code===s[0]);return {project_id:p.id,format:s[1],scheduled_at:s[2],status:'Scheduled'}});
-   r=await supabase.from('project_publications').insert(rows).select();if(r.error)throw r.error;publications=r.data||[];
+   r=await chqClient.from('project_publications').insert(rows).select();if(r.error)throw r.error;publications=r.data||[];
   }
   $('connection').textContent='CLOUD SYNC ON';$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();
  }catch(e){$('connection').textContent='SYNC ERROR';alert('Could not load cloud data: '+e.message+'\nCheck that the SQL setup completed and you are signed in.') }
@@ -156,7 +156,7 @@ function render(){
  const pubs=publications.filter(pub=>{const p=projects.find(x=>x.id===pub.project_id);return p&&(filter==='All'||channels.find(c=>c.id===p.channel_id)?.name===filter)});
  $('scheduleList').innerHTML=pubs.map(pub=>{const p=projects.find(x=>x.id===pub.project_id);return `<div class="project"><div class="projectname"><h4>${esc(p.project_code)} · ${esc(p.title)}</h4><small>${esc(pub.format)}</small></div><div>${pub.scheduled_at?new Date(pub.scheduled_at).toLocaleString():'Date not set'}</div><div><small>${esc(pub.status)}</small></div></div>`}).join('')||'<div class="empty">No publishing dates recorded.</div>';
 }
-async function updateProject(id,patch){const {error}=await supabase.from('projects').update(patch).eq('id',id);if(error){alert('Save failed: '+error.message);loadData();return}projects=projects.map(p=>p.id===id?{...p,...patch}:p);$('lastSync').textContent='Saved to cloud '+new Date().toLocaleTimeString();render()}
+async function updateProject(id,patch){const {error}=await chqClient.from('projects').update(patch).eq('id',id);if(error){alert('Save failed: '+error.message);loadData();return}projects=projects.map(p=>p.id===id?{...p,...patch}:p);$('lastSync').textContent='Saved to cloud '+new Date().toLocaleTimeString();render()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 connect();
 </script>
