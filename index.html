@@ -159,6 +159,34 @@ main{max-width:1880px;padding:14px 22px 34px}
 }
 
 
+/* === PROJECT DETAILS + GLOBAL YOUTUBE STUDIO === */
+.project-open-row{display:flex;justify-content:flex-end;margin-top:11px;padding-top:10px;border-top:1px solid #203648}
+.project-open-btn{border:1px solid #2f7890;border-radius:8px;background:#102a3a;color:#c9eff8;padding:8px 12px;font-size:10px;font-weight:800;cursor:pointer}
+.project-open-btn:hover{border-color:#52c8df;background:#14394b}
+.project-detail-head{align-items:flex-start}.project-detail-head .back-link{margin-bottom:9px}
+.project-detail-status{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.project-detail-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.project-detail-fact{padding:12px;border:1px solid #2a4358;border-radius:10px;background:linear-gradient(140deg,#111f2e,#0c1622)}
+.project-detail-fact small{display:block;color:#7995aa;font-size:9px;font-weight:800;letter-spacing:.12em;margin-bottom:5px}
+.project-detail-fact strong{color:#e8f1f7;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.project-video-link-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;padding:12px;border:1px solid #2a4458;border-radius:10px;background:#0b1723;margin-bottom:11px}
+.project-video-link-row label,.yt-global-toolbar label{min-width:0;display:block}
+.project-video-link-row label small,.yt-global-toolbar label small{display:block;color:#85a1b6;font-size:10px;font-weight:850;letter-spacing:.11em;margin-bottom:6px}
+.project-video-link-row select,.yt-global-toolbar select{width:100%;min-width:0;padding:10px;border:1px solid #30485e;border-radius:8px;background:#0c1723;color:#e7f1f8;font-size:12px}
+.project-video-link-row button{min-height:38px}
+.project-video-links{display:grid;gap:7px;margin:10px 0 16px}
+.project-video-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #233c51;border-radius:9px;background:#0b1723}
+.project-video-link a{display:block;color:#cceef5;font-size:12px;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+.project-video-link small{display:block;color:#88a1b4;font-size:10px;margin-top:4px}
+.project-video-link button{border:1px solid #6b4149;border-radius:7px;padding:7px 9px;background:#27161a;color:#ffc5ca;font-size:10px;font-weight:750;cursor:pointer}
+.project-analytics{margin-top:14px}
+.yt-global-toolbar{display:grid;grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:14px;align-items:end;padding:12px 13px;border:1px solid #29445a;border-radius:11px;background:#091521;margin-bottom:14px}
+.yt-global-channel-note{font-size:11px;color:#9bb2c4;padding:10px 0}
+.summary-project-button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.summary-project-button:hover strong{color:#75d9ea}
+@media(max-width:760px){.project-detail-overview{grid-template-columns:1fr 1fr}.project-detail-status{justify-content:flex-start}.project-video-link-row{grid-template-columns:1fr}.yt-global-toolbar{grid-template-columns:1fr}}
+@media(max-width:480px){.project-detail-overview{grid-template-columns:1fr 1fr}.project-video-link{grid-template-columns:1fr}}
+
 /* === YOUTUBE STUDIO BRIDGE | READ-ONLY ANALYTICS === */
 .yt-panel{margin:16px 0 22px;padding:18px 19px;border:1px solid #24536a;border-radius:16px;background:linear-gradient(145deg,#101f2d,#0b1521 72%);box-shadow:0 9px 25px #0004}
 .yt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
@@ -250,7 +278,7 @@ main{max-width:1880px;padding:14px 22px 34px}
 .channel-yt-panel{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .connection-help{margin:4px 2px 9px;color:#91a9bd;font-size:11px}
 .yt-channel-grid{margin-top:9px}
-#ytChannelSelect{display:none!important}
+#ytChannelSelect{display:block!important}
 .yt-form{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto}
 .yt-form button{min-height:38px}
 .yt-content{margin-top:19px}
@@ -316,6 +344,7 @@ main{max-width:1880px;padding:14px 22px 34px}
         <button class="rail-link active" data-view="overviewView"><span class="rail-icon">⌂</span>Overview</button>
         <button class="rail-link" data-view="projectsView"><span class="rail-icon">▣</span>Projects</button>
         <button class="rail-link" data-view="releasesView"><span class="rail-icon">▦</span>Releases</button>
+        <button class="rail-link" data-view="youtubeStudioView"><span class="rail-icon">▶</span>YouTube Studio</button>
       </nav>
       <div class="rail-divider"></div>
       <div class="rail-subhead"><span>◈</span> CHANNEL WORKSPACES</div>
@@ -371,6 +400,52 @@ main{max-width:1880px;padding:14px 22px 34px}
         <div class="project-grid" id="projectList"></div>
       </section>
 
+      <!-- PROJECT DETAIL / YOUTUBE PERFORMANCE -->
+      <section class="app-view" id="projectDetailView">
+        <div class="page-head project-detail-head">
+          <div>
+            <button class="back-link" data-view="projectsView">← Back to projects</button>
+            <div class="eyebrow">PROJECT DETAILS</div>
+            <h2 id="projectDetailTitle">Project</h2>
+            <p id="projectDetailSubtitle"></p>
+          </div>
+          <div id="projectDetailStatus" class="project-detail-status"></div>
+        </div>
+        <div class="project-detail-overview" id="projectDetailOverview"></div>
+        <section class="yt-panel project-youtube-panel">
+          <div class="yt-head">
+            <div><div class="yt-eyebrow">YOUTUBE STUDIO / PROJECT VIEW</div><h2>YouTube performance</h2><p>Link the YouTube video or Short published for this project to see project-only results.</p></div>
+            <span class="yt-pill connected"><i class="yt-led"></i><span>READ-ONLY</span></span>
+          </div>
+          <div id="projectYoutubeUnavailable" class="channel-youtube-unlinked hidden">
+            <strong>This project’s channel is not connected to YouTube yet.</strong>
+            <p>Open YouTube Connections and map the matching YouTube channel to this Studio Nexus channel.</p>
+            <button class="primary-yt" data-view="youtubeConnectionsView">Open YouTube Connections</button>
+          </div>
+          <div id="projectYoutubeTools">
+            <div class="project-video-link-row">
+              <label><small>ADD A YOUTUBE VIDEO TO THIS PROJECT</small><select id="projectVideoSelect" disabled><option value="">Load channel videos first</option></select></label>
+              <button id="projectVideoLink" class="primary-yt" disabled>＋ Link video</button>
+            </div>
+            <div id="projectVideoLinks" class="project-video-links"><div class="yt-empty">No YouTube videos linked to this project yet.</div></div>
+            <div class="yt-analytics project-analytics">
+              <div class="yt-analytics-head"><h3>PROJECT ANALYTICS</h3><span class="tag">LINKED VIDEOS ONLY</span></div>
+              <div class="yt-form">
+                <label><small>START DATE</small><input id="projectAnalyticsStart" type="date"></label>
+                <label><small>END DATE</small><input id="projectAnalyticsEnd" type="date"></label>
+                <button id="projectAnalyticsLoad">Load project analytics</button>
+              </div>
+              <div class="yt-message" id="projectAnalyticsMessage">Link at least one YouTube video to load this project’s analytics.</div>
+              <div class="yt-kpis" id="projectAnalyticsKpis">
+                <div class="yt-kpi"><small>VIEWS</small><strong>—</strong></div><div class="yt-kpi"><small>WATCH TIME</small><strong>—</strong></div><div class="yt-kpi"><small>SUBSCRIBERS GAINED</small><strong>—</strong></div><div class="yt-kpi"><small>ENGAGEMENT</small><strong>—</strong></div>
+              </div>
+              <div class="yt-table-wrap" id="projectAnalyticsTable"><div class="yt-empty">Project analytics will appear here after videos are linked.</div></div>
+              <div class="yt-content-note">YouTube Analytics is delayed and may not include the current day yet. Change the date range to view processed results.</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
       <!-- RELEASES -->
       <section class="app-view" id="releasesView">
         <div class="page-head">
@@ -378,6 +453,46 @@ main{max-width:1880px;padding:14px 22px 34px}
           
         </div>
         <div class="schedule-grid" id="scheduleList"></div>
+      </section>
+
+      <!-- YOUTUBE STUDIO / CHANNEL ANALYTICS AND LIBRARY -->
+      <section class="app-view" id="youtubeStudioView">
+        <div class="page-head">
+          <div><div class="eyebrow">YOUTUBE STUDIO</div><h2>Channel performance &amp; content</h2><p>View analytics, uploads, scheduled videos and playlists from your connected YouTube channels.</p></div>
+          <button class="text-action" data-view="youtubeConnectionsView">Manage connections ›</button>
+        </div>
+        <section class="yt-panel" id="globalYouTubeStudio">
+          <div class="yt-global-toolbar">
+            <label><small>YOUTUBE CHANNEL</small><select id="ytChannelSelect" disabled><option value="">Connect YouTube first</option></select></label>
+            <div class="yt-global-channel-note" id="ytGlobalChannelNote">Choose a connected YouTube channel.</div>
+          </div>
+          <div class="yt-analytics">
+            <div class="yt-analytics-head"><h3>CHANNEL ANALYTICS</h3><span class="tag">READ-ONLY</span></div>
+            <div class="yt-form">
+              <label><small>START DATE</small><input id="ytStartDate" type="date" disabled></label>
+              <label><small>END DATE</small><input id="ytEndDate" type="date" disabled></label>
+              <button id="ytLoadAnalytics" disabled>Load analytics</button>
+            </div>
+            <div class="yt-message" id="ytAnalyticsMessage">Select a connected channel. Today is selected by default.</div>
+            <div class="yt-kpis" id="ytAnalyticsKpis">
+              <div class="yt-kpi"><small>VIEWS</small><strong>—</strong></div><div class="yt-kpi"><small>WATCH TIME</small><strong>—</strong></div><div class="yt-kpi"><small>SUBSCRIBERS GAINED</small><strong>—</strong></div><div class="yt-kpi"><small>ENGAGEMENT</small><strong>—</strong></div>
+            </div>
+            <div class="yt-table-wrap" id="ytAnalyticsTable"><div class="yt-empty">Channel analytics will appear here after the first report.</div></div>
+            <div class="yt-content-note">YouTube Analytics is delayed. The latest 48–72 hours may be incomplete; an empty report for today does not mean the channel has no views.</div>
+          </div>
+          <div class="yt-content" id="ytContentSection">
+            <div class="yt-content-head"><div><h3>VIDEOS &amp; PLAYLISTS</h3><p id="ytContentChannelLabel">Load channel content to view uploads, scheduled videos and playlists.</p></div><button id="ytLoadContent" disabled>Load channel content</button></div>
+            <div class="yt-content-kpis" id="ytContentKpis">
+              <div class="yt-kpi"><small>TOTAL UPLOADS</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED</small><strong>—</strong></div><div class="yt-kpi"><small>PRIVATE / UNLISTED</small><strong>—</strong></div>
+            </div>
+            <div class="yt-content-grid">
+              <div class="yt-library-card"><h4>UPLOADED VIDEOS</h4><div class="yt-library-scroll" id="ytUploadedList"><div class="yt-empty">Load channel content to view uploaded videos and dates.</div></div></div>
+              <div class="yt-library-card"><h4>SCHEDULED VIDEOS</h4><div class="yt-library-scroll" id="ytScheduledList"><div class="yt-empty">Scheduled videos will appear here.</div></div></div>
+              <div class="yt-library-card" style="grid-column:1/-1"><h4>PLAYLISTS</h4><div id="ytPlaylistList"><div class="yt-empty">Your channel playlists will appear here.</div></div></div>
+            </div>
+            <div class="yt-content-note hidden" id="ytContentMore"></div>
+          </div>
+        </section>
       </section>
 
       <!-- YOUTUBE CONNECTION MANAGEMENT (GLOBAL, SHOWN ONCE) -->
@@ -414,51 +529,10 @@ main{max-width:1880px;padding:14px 22px 34px}
         <div class="channel-summary-kpis" id="channelSummaryKpis">
           <div class="yt-kpi"><small>PROJECTS</small><strong>—</strong></div><div class="yt-kpi"><small>IN PRODUCTION</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED RELEASES</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div>
         </div>
-        <nav class="channel-tabs" aria-label="Channel sections">
-          <button class="channel-tab active" data-channel-tab="overview">Overview</button>
-          
-          <button class="channel-tab" data-channel-tab="youtube">YouTube Studio</button>
-        </nav>
         <section class="channel-tab-panel active" id="channelSummaryTab">
           <div class="overview-columns">
             <section class="summary-panel"><div class="sectionhead"><h2>Recent projects</h2><button class="text-action" data-channel-projects>View projects ›</button></div><div id="channelOverviewProjects" class="summary-list"><div class="empty">Choose a channel.</div></div></section>
             <section class="summary-panel"><div class="sectionhead"><h2>Upcoming releases</h2></div><div id="channelOverviewReleases" class="summary-list"><div class="empty">No upcoming releases.</div></div></section>
-          </div>
-        </section>
-        <section class="channel-tab-panel" id="channelYouTubeTab">
-          <div class="channel-youtube-unlinked hidden" id="channelYtUnavailable">
-            <strong>This YouTube channel is not mapped yet.</strong>
-            <p>Open YouTube Connections and match this channel to its YouTube identity before viewing analytics and content.</p>
-            <button class="primary-yt" data-view="youtubeConnectionsView">Open YouTube Connections</button>
-          </div>
-          <div class="yt-panel channel-yt-panel" id="channelYtPanel">
-            <label class="hidden"><span>YouTube channel</span><select id="ytChannelSelect" disabled><option value="">Connect YouTube first</option></select></label>
-            <div class="yt-analytics">
-              <div class="yt-analytics-head"><h3>CHANNEL ANALYTICS</h3><span class="tag">READ-ONLY</span></div>
-              <div class="yt-form">
-                <label><small>START DATE</small><input id="ytStartDate" type="date" disabled></label>
-                <label><small>END DATE</small><input id="ytEndDate" type="date" disabled></label>
-                <button id="ytLoadAnalytics" disabled>Load analytics</button>
-              </div>
-              <div class="yt-message" id="ytAnalyticsMessage">Analytics will load when you open this tab. Today is selected by default.</div>
-              <div class="yt-kpis" id="ytAnalyticsKpis">
-                <div class="yt-kpi"><small>VIEWS</small><strong>—</strong></div><div class="yt-kpi"><small>WATCH TIME</small><strong>—</strong></div><div class="yt-kpi"><small>SUBSCRIBERS GAINED</small><strong>—</strong></div><div class="yt-kpi"><small>ENGAGEMENT</small><strong>—</strong></div>
-              </div>
-              <div class="yt-table-wrap" id="ytAnalyticsTable"><div class="yt-empty">Analytics will appear here after the first report.</div></div>
-              <div class="yt-content-note">YouTube Analytics is delayed, usually by 48–72 hours. Today's figures may not be available yet. Choose an earlier date range for processed data.</div>
-            </div>
-            <div class="yt-content" id="ytContentSection">
-              <div class="yt-content-head"><div><h3>VIDEOS &amp; PLAYLISTS</h3><p id="ytContentChannelLabel">Load channel content to view uploads, scheduled videos and playlists.</p></div><button id="ytLoadContent" disabled>Load channel content</button></div>
-              <div class="yt-content-kpis" id="ytContentKpis">
-                <div class="yt-kpi"><small>TOTAL UPLOADS</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED</small><strong>—</strong></div><div class="yt-kpi"><small>PRIVATE / UNLISTED</small><strong>—</strong></div>
-              </div>
-              <div class="yt-content-grid">
-                <div class="yt-library-card"><h4>UPLOADED VIDEOS</h4><div class="yt-library-scroll" id="ytUploadedList"><div class="yt-empty">Load channel content to view uploaded videos and dates.</div></div></div>
-                <div class="yt-library-card"><h4>SCHEDULED VIDEOS</h4><div class="yt-library-scroll" id="ytScheduledList"><div class="yt-empty">Scheduled videos will appear here.</div></div></div>
-                <div class="yt-library-card" style="grid-column:1/-1"><h4>PLAYLISTS</h4><div id="ytPlaylistList"><div class="yt-empty">Your channel playlists will appear here.</div></div></div>
-              </div>
-              <div class="yt-content-note hidden" id="ytContentMore"></div>
-            </div>
           </div>
         </section>
       </section>
@@ -592,11 +666,13 @@ function setChannelTab(tab){
  activeChannelTab=tab;
  document.querySelectorAll('[data-channel-tab]').forEach(button=>button.classList.toggle('active',button.dataset.channelTab===tab));
  document.querySelectorAll('.channel-tab-panel').forEach(panel=>panel.classList.toggle('active',panel.id===(tab==='overview'?'channelSummaryTab':'channelYouTubeTab')));
- if(tab==='youtube')openActiveChannelYouTube();
+ 
 }
 document.addEventListener('click',event=>{
+ const projectButton=event.target.closest('[data-project-open]');
+ if(projectButton){openProjectDetail(projectButton.dataset.projectOpen);return;}
  const viewButton=event.target.closest('[data-view]');
- if(viewButton){setAppView(viewButton.dataset.view);return;}
+ if(viewButton){setAppView(viewButton.dataset.view);if(viewButton.dataset.view==='youtubeStudioView')openYouTubeStudio();return;}
  const channelButton=event.target.closest('[data-channel-open]');
  if(channelButton){openChannelWorkspace(channelButton.dataset.channelOpen);return;}
  const tabButton=event.target.closest('[data-channel-tab]');
@@ -661,7 +737,7 @@ function renderYouTube(){
  const oldSelection=$('ytChannelSelect').value;
  $('ytChannelSelect').innerHTML=ytChannels.map(c=>`<option value="${esc(c.channel_id)}">${esc(c.channel_title)}</option>`).join('')||'<option value="">No channels found</option>';
  if(ytChannels.some(c=>c.channel_id===oldSelection))$('ytChannelSelect').value=oldSelection;
- else if(ytChannels.length)$('ytChannelSelect').value='';
+ else if(ytChannels.length){const mapped=ytChannels.find(c=>c.studio_channel_id);$('ytChannelSelect').value=(mapped||ytChannels[0]).channel_id;}
  $('ytChannels').innerHTML=ytChannels.map(c=>{
   const selectOptions='<option value="">Not mapped</option>'+channels.map(sc=>`<option value="${esc(sc.id)}" ${c.studio_channel_id===sc.id?'selected':''}>${esc(sc.name)}</option>`).join('');
   const image=c.thumbnail_url?`<img class="yt-avatar" src="${esc(c.thumbnail_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="yt-avatar yt-avatar-fallback">▶</div>';
@@ -678,7 +754,7 @@ async function refreshYouTubeStatus(){
   renderYouTube();
   if(youtubeState.connected)ytMessage('Connected to '+(youtubeState.google_email||'Google account')+'. '+(youtubeState.channels||[]).length+' YouTube channel(s) available. Use Connect another channel to add a Brand Account.','success');
   else if(!$('ytMessage').classList.contains('success')&&!$('ytMessage').classList.contains('error'))ytMessage('No Google account connected yet. This integration requests read-only access only.');
-  if(youtubeState.connected && activeView==='channelWorkspaceView' && activeChannelTab==='youtube'){initYouTubeDates();openActiveChannelYouTube();}
+  if(youtubeState.connected && activeView==='youtubeStudioView'){initYouTubeDates();openYouTubeStudio();}
  }catch(e){
   const details=e?.message||'Could not read connection status.';
   youtubeState={connected:false,channels:[],google_email:null};renderYouTube();ytMessage('YouTube status could not be loaded. '+details,'error');
@@ -713,7 +789,7 @@ document.addEventListener('click',async event=>{
  const channelId=mapButton.dataset.ytMapSave,select=document.querySelector(`[data-yt-map="${CSS.escape(channelId)}"]`);
  if(!select)return;mapButton.disabled=true;
  try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'map',channel_id:channelId,studio_channel_id:select.value||null}});if(error)throw error;
-  youtubeState.channels=(youtubeState.channels||[]).map(c=>c.channel_id===channelId?{...c,studio_channel_id:data.channel.studio_channel_id}:c);renderYouTube();ytMessage('Channel mapping saved.','success');if(activeView==='channelWorkspaceView'&&activeChannelTab==='youtube')openActiveChannelYouTube();
+  youtubeState.channels=(youtubeState.channels||[]).map(c=>c.channel_id===channelId?{...c,studio_channel_id:data.channel.studio_channel_id}:c);renderYouTube();ytMessage('Channel mapping saved.','success');if(activeView==='youtubeStudioView')openYouTubeStudio();
  }catch(e){ytMessage('Could not save channel mapping: '+(e.message||String(e)),'error');}finally{mapButton.disabled=false;}
 });
 function renderYouTubeAnalytics(data){
@@ -764,31 +840,33 @@ function renderYouTubeContent(data){
  $('ytContentChannelLabel').textContent=(data.channel_title||'Selected channel')+' · Updated '+ytWhen(data.fetched_at);
 }
 function linkedYouTubeChannelForStudio(studioChannelId){return (youtubeState.channels||[]).find(c=>c.studio_channel_id===studioChannelId)||null;}
-async function openActiveChannelYouTube(){
- const studioChannel=channels.find(c=>c.id===activeChannelId);
- const linked=linkedYouTubeChannelForStudio(activeChannelId);
- const unavailable=$('channelYtUnavailable'),panel=$('channelYtPanel');
- if(!studioChannel||!linked){unavailable.classList.remove('hidden');panel.classList.add('hidden');renderYouTubeAnalytics(null);renderYouTubeContent(null);return;}
- unavailable.classList.add('hidden');panel.classList.remove('hidden');
- $('ytChannelSelect').value=linked.channel_id;
- $('ytContentChannelLabel').textContent=linked.channel_title+' · Loading channel library…';
+async function openYouTubeStudio(){
+ const channelId=$('ytChannelSelect')?.value;
+ const selected=(youtubeState.channels||[]).find(c=>c.channel_id===channelId);
+ if(!selected){ytAnalyticsMessage('Connect a YouTube channel in YouTube Connections to begin.','warning');renderYouTubeAnalytics(null);renderYouTubeContent(null);$('ytGlobalChannelNote').textContent='No connected YouTube channel selected.';return;}
+ $('ytGlobalChannelNote').textContent=(selected.studio_channel_id?'Mapped to '+(channels.find(c=>c.id===selected.studio_channel_id)?.name||'Studio Nexus channel'):'Not mapped to a Studio Nexus channel')+' · '+(selected.custom_url||selected.channel_id);
+ $('ytContentChannelLabel').textContent=selected.channel_title+' · Loading channel library…';
  initYouTubeDates();
  await loadYouTubeAnalytics(true);
- if(!ytContentCache[linked.channel_id])await loadYouTubeContent(true);else renderYouTubeContent(ytContentCache[linked.channel_id]);
+ await loadYouTubeContent(true);
+}
+async function fetchYouTubeContent(channelId){
+ if(ytContentCache[channelId])return ytContentCache[channelId];
+ const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'channel_content',channel_id:channelId}});
+ if(error)throw error;if(data?.error)throw new Error(data.error);
+ ytContentCache[channelId]=data;return data;
 }
 async function loadYouTubeContent(automatic=false){
  const channelId=$('ytChannelSelect').value;
- if(!channelId){if(!automatic)ytAnalyticsMessage('Map this Studio Nexus channel to a YouTube identity first.','warning');return;}
+ if(!channelId){if(!automatic)ytAnalyticsMessage('Select a connected YouTube channel first.','warning');return;}
  const btn=$('ytLoadContent');btn.disabled=true;btn.textContent='Loading channel content…';
  $('ytContentChannelLabel').textContent='Retrieving uploads, scheduled videos and playlists…';
- try{
-  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'channel_content',channel_id:channelId}});
-  if(error)throw error;if(data?.error)throw new Error(data.error);
-  ytContentCache[channelId]=data;renderYouTubeContent(data);
- }catch(e){$('ytContentChannelLabel').textContent='Could not load channel content.';const m=e?.message||String(e);$('ytUploadedList').innerHTML=`<div class="yt-empty">${esc(m)}</div>`;}
+ try{const data=await fetchYouTubeContent(channelId);renderYouTubeContent(data);}
+ catch(e){$('ytContentChannelLabel').textContent='Could not load channel content.';const m=e?.message||String(e);$('ytUploadedList').innerHTML=`<div class="yt-empty">${esc(m)}</div>`;}
  finally{btn.disabled=!youtubeState.connected;btn.textContent='Load channel content';}
 }
 $('ytLoadContent').onclick=()=>loadYouTubeContent(false);
+$('ytChannelSelect').onchange=()=>{ytLastAutoAnalyticsKey='';openYouTubeStudio();};
 initYouTubeDates();
 
  function progressFor(p){
@@ -850,7 +928,7 @@ function renderProjectCards(containerId,list){
   const barColor=score===100?'#48d597':score>=76?'#62a9ee':score>=51?'#d9ad54':score>=26?'#e9a23b':'#ef7777';
   const warning=statusWarning(p);
   const pubClass=p.publishing_status==='Published'?'published':p.publishing_status==='Scheduled'?'publishing':'';
-  return `<article class="project-card"><div class="project-top"><div class="project-identity"><span class="project-code">${esc(p.project_code)}</span><h4>${esc(p.title)}</h4>${warning?`<small class="project-warning">⚠ ${esc(warning)}</small>`:''}</div><div class="project-tags"><span class="tag production">${esc(p.production_status)}</span><span class="tag ${pubClass}">${esc(p.publishing_status)}</span></div></div><div class="project-track"><div class="track-meta"><span>WORKFLOW COMPLETION</span><strong>${score}%</strong></div><div class="progress"><span style="width:${score}%;background:${barColor};color:${barColor}"></span></div></div><div class="project-controls"><label><small>PRODUCTION PHASE</small><select data-prod="${p.id}">${['Not confirmed','Planned','In Production','Completed'].map(v=>`<option ${p.production_status===v?'selected':''}>${v}</option>`).join('')}</select></label><label><small>PUBLISHING STATE</small><select data-pub="${p.id}">${['Pending','Scheduled','Published'].map(v=>`<option ${p.publishing_status===v?'selected':''}>${v}</option>`).join('')}</select></label></div></article>`;
+  return `<article class="project-card"><div class="project-top"><div class="project-identity"><span class="project-code">${esc(p.project_code)}</span><h4>${esc(p.title)}</h4>${warning?`<small class="project-warning">⚠ ${esc(warning)}</small>`:''}</div><div class="project-tags"><span class="tag production">${esc(p.production_status)}</span><span class="tag ${pubClass}">${esc(p.publishing_status)}</span></div></div><div class="project-track"><div class="track-meta"><span>WORKFLOW COMPLETION</span><strong>${score}%</strong></div><div class="progress"><span style="width:${score}%;background:${barColor};color:${barColor}"></span></div></div><div class="project-controls"><label><small>PRODUCTION PHASE</small><select data-prod="${p.id}">${['Not confirmed','Planned','In Production','Completed'].map(v=>`<option ${p.production_status===v?'selected':''}>${v}</option>`).join('')}</select></label><label><small>PUBLISHING STATE</small><select data-pub="${p.id}">${['Pending','Scheduled','Published'].map(v=>`<option ${p.publishing_status===v?'selected':''}>${v}</option>`).join('')}</select></label></div><div class="project-open-row"><button class="project-open-btn" data-project-open="${p.id}">Open project &amp; YouTube analytics →</button></div></article>`;
  }).join('')||'<div class="empty">No projects found for this selection.</div>';
  target.querySelectorAll('[data-prod]').forEach(select=>select.onchange=()=>updateProject(select.dataset.prod,{production_status:select.value}));
  target.querySelectorAll('[data-pub]').forEach(select=>select.onchange=()=>updateProject(select.dataset.pub,{publishing_status:select.value}));
@@ -882,7 +960,7 @@ function renderChannelWorkspace(){
  const counts=[['PROJECTS',list.length],['IN PRODUCTION',list.filter(p=>p.production_status==='In Production').length],['UPCOMING RELEASES',upcoming.length],['PUBLISHED',list.filter(p=>p.publishing_status==='Published').length]];
  $('channelSummaryKpis').innerHTML=counts.map(([label,value])=>`<div class="yt-kpi"><small>${label}</small><strong>${ytFmt(value)}</strong></div>`).join('');
  const recent=[...list].sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||''))).slice(0,5);
- $('channelOverviewProjects').innerHTML=recent.length?recent.map(p=>`<div class="summary-row"><div class="summary-row-main"><strong>${esc(p.project_code)} · ${esc(p.title)}</strong><small>${esc(p.production_status)} · ${esc(p.publishing_status)}</small></div><span class="summary-meta">${Math.round(progressFor(p))}%</span></div>`).join(''):'<div class="empty">No projects are registered for this channel.</div>';
+ $('channelOverviewProjects').innerHTML=recent.length?recent.map(p=>`<div class="summary-row"><button class="summary-project-button" data-project-open="${p.id}"><span class="summary-row-main"><strong>${esc(p.project_code)} · ${esc(p.title)}</strong><small>${esc(p.production_status)} · ${esc(p.publishing_status)}</small></span><span class="summary-meta">${Math.round(progressFor(p))}% ›</span></button></div>`).join(''):'<div class="empty">No projects are registered for this channel.</div>';
  renderScheduleList('channelOverviewReleases',upcoming,5);
 }
 function render(){
@@ -924,7 +1002,121 @@ async function updateProject(id,patch){
   projects=projects.map(p=>p.id===id?updated:p);
   $('lastSync').textContent='Saved to cloud '+new Date().toLocaleTimeString();
   render();
-}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ }
+let activeProjectId=null,activeProjectVideoLinks=[];
+function projectDateDefaults(){const today=localDateValue(new Date());$('projectAnalyticsStart').value=today;$('projectAnalyticsEnd').value=today;$('projectAnalyticsStart').max=today;$('projectAnalyticsEnd').max=today;}
+function projectAnalyticsMessage(text,kind=''){const el=$('projectAnalyticsMessage');el.textContent=text;el.className='yt-message'+(kind?' '+kind:'');}
+function renderProjectOverview(project){
+ const channel=channels.find(c=>c.id===project.channel_id);
+ const pubs=publications.filter(x=>x.project_id===project.id);
+ const upcoming=pubs.filter(x=>x.status==='Scheduled').sort((a,b)=>new Date(a.scheduled_at||0)-new Date(b.scheduled_at||0));
+ const published=pubs.filter(x=>x.status==='Published');
+ $('projectDetailSubtitle').textContent=(channel?.name||'Channel')+' · '+project.project_code;
+ $('projectDetailStatus').innerHTML=`<span class="tag production">${esc(project.production_status)}</span><span class="tag ${project.publishing_status==='Published'?'published':project.publishing_status==='Scheduled'?'publishing':''}">${esc(project.publishing_status)}</span>`;
+ $('projectDetailOverview').innerHTML=[
+  ['CHANNEL',channel?.name||'Unknown channel'],
+  ['PRODUCTION',project.production_status||'Not confirmed'],
+  ['PUBLISHING',project.publishing_status||'Pending'],
+  ['WORKFLOW',Math.round(progressFor(project))+'%'],
+  ['SCHEDULED RELEASES',String(upcoming.length)],
+  ['PUBLISHED RECORDS',String(published.length)]
+ ].map(([label,value])=>`<div class="project-detail-fact"><small>${label}</small><strong>${esc(value)}</strong></div>`).join('');
+}
+async function getProjectVideoLinks(projectId){
+ const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'project_videos',project_id:projectId}});
+ if(error)throw error;if(data?.error)throw new Error(data.error);
+ return data.videos||[];
+}
+function renderProjectVideoLinks(){
+ const list=$('projectVideoLinks');
+ list.innerHTML=activeProjectVideoLinks.length?activeProjectVideoLinks.map(v=>`<div class="project-video-link"><div><a href="${esc(v.video_url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a><small>${esc(v.privacy_status||'YouTube video')}${v.published_at?' · Published '+esc(ytWhen(v.published_at)):''}${v.scheduled_at?' · Scheduled '+esc(ytWhen(v.scheduled_at)):''}</small></div><button data-project-unlink="${esc(v.id)}">Remove link</button></div>`).join(''):'<div class="yt-empty">No YouTube videos linked to this project yet. Select a video above to connect its performance to this project.</div>';
+}
+function renderProjectVideoOptions(data){
+ const select=$('projectVideoSelect');
+ const linkedIds=new Set(activeProjectVideoLinks.map(v=>v.youtube_video_id));
+ const videos=(data?.videos||[]).filter(v=>!linkedIds.has(v.video_id));
+ select.innerHTML='<option value="">Choose a video or Short…</option>'+videos.map(v=>`<option value="${esc(v.video_id)}">${esc(v.title)} · ${esc(v.state||'Uploaded')}</option>`).join('');
+ select.disabled=!videos.length;
+ $('projectVideoLink').disabled=!videos.length;
+ if(!videos.length)select.innerHTML='<option value="">All available channel videos are linked</option>';
+}
+function renderProjectAnalytics(data){
+ const kpi=$('projectAnalyticsKpis'),table=$('projectAnalyticsTable');
+ if(!data||!data.rows||!data.rows.length){
+  kpi.innerHTML=['VIEWS','WATCH TIME','SUBSCRIBERS GAINED','ENGAGEMENT'].map(label=>`<div class="yt-kpi"><small>${label}</small><strong>—</strong></div>`).join('');
+  table.innerHTML='<div class="yt-empty">No analytics rows were returned for the linked videos and selected date range.</div>';return;
+ }
+ const headers=(data.column_headers||[]).map(h=>h.name),idx=name=>headers.indexOf(name),sum=name=>data.rows.reduce((total,row)=>total+ytNumber(idx(name)>=0?row[idx(name)]:0),0);
+ const views=sum('views'),minutes=sum('estimatedMinutesWatched'),gained=sum('subscribersGained'),engagement=sum('likes')+sum('comments')+sum('shares');
+ kpi.innerHTML=[['VIEWS',ytFmt(views)],['WATCH TIME',ytFmt(minutes/60)+' hrs'],['SUBSCRIBERS GAINED','+'+ytFmt(gained)],['ENGAGEMENT',ytFmt(engagement)]].map(([label,value])=>`<div class="yt-kpi"><small>${label}</small><strong>${value}</strong></div>`).join('');
+ const columns=['day','views','estimatedMinutesWatched','averageViewDuration','likes','comments','shares','subscribersGained','subscribersLost'];
+ const names={day:'DATE',views:'VIEWS',estimatedMinutesWatched:'WATCH MINUTES',averageViewDuration:'AVG VIEW SEC',likes:'LIKES',comments:'COMMENTS',shares:'SHARES',subscribersGained:'SUBS +',subscribersLost:'SUBS −'};
+ const visible=columns.filter(h=>idx(h)>=0),rows=data.rows.slice(-14).reverse();
+ table.innerHTML=`<table class="yt-table"><thead><tr>${visible.map(h=>`<th>${names[h]}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+visible.map(h=>`<td>${h==='day'?esc(row[idx(h)]):ytFmt(row[idx(h)])}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+}
+async function loadProjectAnalytics(automatic=false){
+ if(!activeProjectId)return;
+ const start=$('projectAnalyticsStart').value,end=$('projectAnalyticsEnd').value;
+ if(!start||!end||start>end){projectAnalyticsMessage('Choose a valid date range.','error');return;}
+ const btn=$('projectAnalyticsLoad');btn.disabled=true;projectAnalyticsMessage(automatic?'Loading YouTube analytics for this project…':'Fetching project analytics…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'project_analytics',project_id:activeProjectId,start_date:start,end_date:end}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  renderProjectAnalytics(data);
+  if(data?.no_videos_linked){projectAnalyticsMessage('Link a YouTube video or Short to this project first.','warning');}
+  else if(data?.rows?.length){projectAnalyticsMessage(`Project analytics · ${data.linked_videos.length} linked video(s) · ${start} to ${end}.`,'success');}
+  else{projectAnalyticsMessage(`No daily rows returned for ${start} to ${end}. YouTube Analytics data is delayed; try a date range ending 2–3 days earlier.`,'warning');}
+ }catch(e){projectAnalyticsMessage('Project analytics request failed: '+(e.message||String(e)),'error');renderProjectAnalytics(null);}
+ finally{btn.disabled=false;}
+}
+async function loadProjectVideoLinks(){
+ const links=await getProjectVideoLinks(activeProjectId);activeProjectVideoLinks=links;renderProjectVideoLinks();
+ const project=projects.find(p=>p.id===activeProjectId),linked=project?linkedYouTubeChannelForStudio(project.channel_id):null;
+ if(!linked){$('projectYoutubeUnavailable').classList.remove('hidden');$('projectYoutubeTools').classList.add('hidden');return;}
+ $('projectYoutubeUnavailable').classList.add('hidden');$('projectYoutubeTools').classList.remove('hidden');
+ const content=await fetchYouTubeContent(linked.channel_id);renderProjectVideoOptions(content);
+}
+async function openProjectDetail(projectId){
+ const project=projects.find(p=>p.id===projectId);if(!project)return;
+ activeProjectId=projectId;activeProjectVideoLinks=[];
+ $('projectDetailTitle').textContent=project.title;
+ renderProjectOverview(project);projectDateDefaults();renderProjectAnalytics(null);
+ $('projectVideoLinks').innerHTML='<div class="yt-empty">Loading linked YouTube videos…</div>';
+ $('projectVideoSelect').innerHTML='<option value="">Loading channel videos…</option>';$('projectVideoSelect').disabled=true;$('projectVideoLink').disabled=true;
+ $('projectYoutubeUnavailable').classList.add('hidden');$('projectYoutubeTools').classList.remove('hidden');
+ setAppView('projectDetailView');
+ try{await loadProjectVideoLinks();await loadProjectAnalytics(true);}
+ catch(e){$('projectVideoLinks').innerHTML=`<div class="yt-empty">Could not load project video links: ${esc(e.message||String(e))}</div>`;projectAnalyticsMessage('Could not load project YouTube details: '+(e.message||String(e)),'error');}
+}
+$('projectVideoLink').onclick=async()=>{
+ const project=projects.find(p=>p.id===activeProjectId),linked=project?linkedYouTubeChannelForStudio(project.channel_id):null,videoId=$('projectVideoSelect').value;
+ if(!project||!linked||!videoId)return;
+ const btn=$('projectVideoLink');btn.disabled=true;btn.textContent='Linking…';
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'link_project_video',project_id:activeProjectId,channel_id:linked.channel_id,video_id:videoId}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  activeProjectVideoLinks=await getProjectVideoLinks(activeProjectId);renderProjectVideoLinks();
+  const content=await fetchYouTubeContent(linked.channel_id);renderProjectVideoOptions(content);
+  await loadProjectAnalytics(true);
+ }catch(e){projectAnalyticsMessage('Could not link YouTube video: '+(e.message||String(e)),'error');}
+ finally{btn.disabled=false;btn.textContent='＋ Link video';}
+};
+$('projectAnalyticsLoad').onclick=()=>loadProjectAnalytics(false);
+document.addEventListener('click',async event=>{
+ const remove=event.target.closest('[data-project-unlink]');if(!remove)return;
+ if(!activeProjectId)return;
+ remove.disabled=true;
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'unlink_project_video',project_id:activeProjectId,link_id:remove.dataset.projectUnlink}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  activeProjectVideoLinks=await getProjectVideoLinks(activeProjectId);renderProjectVideoLinks();
+  const project=projects.find(p=>p.id===activeProjectId),linked=project?linkedYouTubeChannelForStudio(project.channel_id):null;
+  if(linked)renderProjectVideoOptions(await fetchYouTubeContent(linked.channel_id));
+  await loadProjectAnalytics(true);
+ }catch(e){projectAnalyticsMessage('Could not remove video link: '+(e.message||String(e)),'error');remove.disabled=false;}
+});
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 connect();
 </script>
 </body></html>
