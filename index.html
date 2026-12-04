@@ -137,6 +137,7 @@ main{max-width:1880px;padding:14px 22px 34px}
 .quick-action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick-action-grid button{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 5px;border:1px solid #2c7793;border-radius:9px;background:linear-gradient(145deg,#0d2737,#0b1724);color:#d8e9f5;font:650 9px/1.2 system-ui,sans-serif;cursor:pointer;transition:.18s}.quick-action-grid button:hover{border-color:#55d8f0;box-shadow:0 0 13px #36c5df25;transform:translateY(-1px)}.action-symbol{font-size:22px;line-height:1}.action-symbol.cyan{color:#3ed7f1}.action-symbol.gold{color:#efc257}
 .account-bar{display:flex;align-items:center;gap:12px;margin:15px 0 0;padding:11px 14px;border:1px solid #287b91;border-radius:14px;background:linear-gradient(105deg,#101e2c,#0a1420 65%,#111b2a);box-shadow:0 8px 22px #0005,inset 0 1px #ffffff08;scroll-margin-top:16px}
 .account-bar.account-bar-top{margin:0 0 12px;padding:9px 13px;min-height:58px;}
+.refresh-button{border:1px solid #31556b;border-radius:9px;background:#102131;color:#c4e4f0;padding:9px 12px;font-size:11px;font-weight:750;cursor:pointer}.refresh-button:hover{border-color:#4cb9d0;background:#142c3d}
 .account-avatar{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #edbc4c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#c58b26,#68430d 70%);color:#fff3ce;font-size:15px;font-weight:900;box-shadow:0 0 14px #d9ad5428}
 .account-bar-top .account-avatar{width:38px;height:38px;flex-basis:38px;font-size:12px}.account-info{display:grid;gap:2px;min-width:0}.account-info strong{color:#f2f6fa;font-size:13px}.account-info span{color:#a5b6c6;font-size:10px}.account-info small{color:#71899e;font-size:9px;overflow-wrap:anywhere}.account-spacer{flex:1}
 .signout-button{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d84e5b;border-radius:9px;background:linear-gradient(145deg,#451a24,#1d1018);color:#ffe4e7;font:750 11px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 0 14px #f0788315}.signout-button:hover{border-color:#ff8290;background:#5a202b}.signout-button span{font-size:17px}
@@ -169,39 +170,94 @@ main{max-width:1880px;padding:14px 22px 34px}
 .yt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid #233d52;border-radius:11px;background:#09131e}
 .yt-account-label{display:block;color:#7694aa;font-size:9px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}.yt-account-value{display:block;color:#e3edf5;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
 .yt-actions{display:flex;gap:7px;flex-wrap:wrap}.yt-actions button,.yt-form button,.yt-map-button{border:1px solid #326176;background:#10283a;color:#dff8ff;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800;letter-spacing:.03em;cursor:pointer}.yt-actions button.primary-yt,.yt-form button{background:linear-gradient(135deg,#15516a,#12384e);border-color:#3aaec4}.yt-actions button.danger-yt{background:#29171a;border-color:#71424a;color:#ffc2c6}.yt-actions button:disabled,.yt-form button:disabled,.yt-map-button:disabled{opacity:.45;cursor:not-allowed}
-.yt-message{min-height:19px;margin:10px 2px;color:#8da7bc;font-size:10px}.yt-message.success{color:#8be0bb}.yt-message.error{color:#ff999f}.yt-channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px}
+.yt-message{min-height:19px;margin:10px 2px;color:#8da7bc;font-size:11px}.yt-message.warning{color:#f2d28c}
+.yt-message.success{color:#8be0bb}.yt-message.error{color:#ff999f}.yt-channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px}
 .yt-channel{min-width:0;padding:12px;border:1px solid #233c50;border-radius:11px;background:linear-gradient(145deg,#0e1b29,#0b1420)}.yt-channel-top{display:flex;align-items:center;gap:9px;min-width:0}.yt-avatar{width:36px;height:36px;border-radius:9px;object-fit:cover;background:#142a3b;border:1px solid #33566c;flex:0 0 auto}.yt-avatar-fallback{display:grid;place-items:center;color:#63d3e5;font-size:15px;font-weight:900}.yt-title{min-width:0}.yt-title strong{display:block;font-size:11px;color:#e8f2f8;overflow-wrap:anywhere}.yt-title small{display:block;font-size:9px;color:#7894a9;margin-top:3px;overflow-wrap:anywhere}.yt-stats{display:flex;gap:12px;flex-wrap:wrap;margin:11px 0 9px;color:#93aabd;font-size:9px}.yt-stats b{color:#d8e7f1;font-size:10px}.yt-map-row{display:flex;gap:6px;align-items:center;border-top:1px solid #243b4e;padding-top:9px}.yt-map-row select{width:100%;min-width:0;padding:7px 8px;font-size:10px}.yt-map-button{flex:0 0 auto;padding:7px 9px;font-size:9px}
-.yt-analytics{margin-top:15px;padding-top:13px;border-top:1px solid #254054}.yt-analytics-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.yt-analytics-head h3{margin:0;color:#dceaf4;font-size:11px;letter-spacing:.13em}.yt-form{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(130px,1fr) minmax(130px,1fr) auto;gap:8px;align-items:end}.yt-form label{display:block;min-width:0}.yt-form label small{display:block;margin:0 0 5px;color:#7894a9;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.yt-form select,.yt-form input{width:100%;min-width:0;padding:8px;font-size:10px}.yt-form button{min-height:35px;white-space:nowrap}
-.yt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.yt-kpi{border:1px solid #233b50;border-radius:9px;padding:10px;background:#0b1723}.yt-kpi small{display:block;color:#7893a8;font-size:8px;letter-spacing:.12em;font-weight:800}.yt-kpi strong{display:block;color:#eaf4fa;font-size:18px;margin-top:5px;font-variant-numeric:tabular-nums}.yt-table-wrap{overflow-x:auto;border:1px solid #223b50;border-radius:9px}.yt-table{width:100%;border-collapse:collapse;min-width:680px;font-size:9px}.yt-table th,.yt-table td{padding:8px 9px;text-align:right;border-bottom:1px solid #1e3446;color:#b8c8d5;white-space:nowrap}.yt-table th{color:#68cde0;background:#0c1c2a;font-size:8px;letter-spacing:.08em}.yt-table th:first-child,.yt-table td:first-child{text-align:left}.yt-table tr:last-child td{border-bottom:0}.yt-empty{padding:14px;border:1px dashed #2a465b;border-radius:9px;color:#829caf;font-size:10px;text-align:center}
+.yt-analytics{margin-top:15px;padding-top:13px;border-top:1px solid #254054}.yt-analytics-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.yt-analytics-head h3{margin:0;color:#dceaf4;font-size:11px;letter-spacing:.13em}.yt-form{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(130px,1fr) minmax(130px,1fr) auto;gap:8px;align-items:end}.yt-form label{display:block;min-width:0}.yt-form label small{display:block;margin:0 0 5px;color:#7894a9;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.yt-form select,.yt-form input{width:100%;min-width:0;padding:9px;font-size:11px}.yt-form button{min-height:35px;white-space:nowrap}
+.yt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.yt-kpi{border:1px solid #233b50;border-radius:9px;padding:11px;background:#0b1723}.yt-kpi small{display:block;color:#7893a8;font-size:9px;letter-spacing:.12em;font-weight:800}.yt-kpi strong{display:block;color:#eaf4fa;font-size:19px;margin-top:5px;font-variant-numeric:tabular-nums}.yt-table-wrap{overflow-x:auto;border:1px solid #223b50;border-radius:9px}.yt-table{width:100%;border-collapse:collapse;min-width:680px;font-size:10px}.yt-table th,.yt-table td{padding:9px 10px;text-align:right;border-bottom:1px solid #1e3446;color:#b8c8d5;white-space:nowrap;font-size:10px}.yt-table th{color:#68cde0;background:#0c1c2a;font-size:9px;letter-spacing:.08em}.yt-table th:first-child,.yt-table td:first-child{text-align:left}.yt-table tr:last-child td{border-bottom:0}.yt-empty{padding:14px;border:1px dashed #2a465b;border-radius:9px;color:#829caf;font-size:11px;text-align:center}
 
 .yt-content{margin-top:16px;padding-top:14px;border-top:1px solid #254054}
 .yt-content-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.yt-content-head h3{margin:0;color:#dceaf4;font-size:11px;letter-spacing:.13em}
-.yt-content-head p{margin:4px 0 0;color:#829caf;font-size:9px}
-.yt-content-head button{border:1px solid #326176;background:linear-gradient(135deg,#15516a,#12384e);color:#dff8ff;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.yt-content-head h3{margin:0;color:#dceaf4;font-size:12px;letter-spacing:.13em}
+.yt-content-head p{margin:4px 0 0;color:#829caf;font-size:10px}
+.yt-content-head button{border:1px solid #326176;background:linear-gradient(135deg,#15516a,#12384e);color:#dff8ff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .yt-content-head button:disabled{opacity:.45;cursor:not-allowed}
-.yt-content-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.yt-content-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
 .yt-content-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:9px}
 .yt-library-card{min-width:0;border:1px solid #233b50;border-radius:10px;background:#0b1723;padding:11px}
-.yt-library-card h4{font-size:9px;letter-spacing:.12em;color:#7fa6be;margin:0 0 9px}
+.yt-library-card h4{font-size:10px;letter-spacing:.12em;color:#7fa6be;margin:0 0 9px}
 .yt-library-scroll{max-height:340px;overflow:auto}
 .yt-video-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1d3447}
 .yt-video-row:last-child{border-bottom:0}
 .yt-video-row img{width:48px;height:30px;object-fit:cover;border-radius:4px;background:#132a3b}
-.yt-video-row a,.yt-playlist-row a{display:block;color:#dceaf4;font-size:10px;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+.yt-video-row a,.yt-playlist-row a{display:block;color:#dceaf4;font-size:11px;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
 .yt-video-row a:hover,.yt-playlist-row a:hover{color:#6dd8eb}
-.yt-video-row small,.yt-playlist-row small{display:block;color:#8199ac;font-size:8px;margin-top:3px;line-height:1.35}
-.yt-state{padding:3px 6px;border:1px solid #344b5e;border-radius:20px;color:#a9bfce;font-size:8px;white-space:nowrap}
+.yt-video-row small,.yt-playlist-row small{display:block;color:#8199ac;font-size:9px;margin-top:3px;line-height:1.35}
+.yt-state{padding:3px 6px;border:1px solid #344b5e;border-radius:20px;color:#a9bfce;font-size:9px;white-space:nowrap}
 .yt-state.published{border-color:#28654f;color:#91e2b9}.yt-state.scheduled{border-color:#8a6b31;color:#f2d28c}.yt-state.private{border-color:#59496d;color:#d1b8f1}
 .yt-playlist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1d3447}
 .yt-playlist-row:last-child{border-bottom:0}
-.yt-content-note{padding:9px 10px;margin-top:9px;border:1px dashed #405369;border-radius:8px;color:#a6b7c5;font-size:9px;line-height:1.5}
+.yt-content-note{padding:10px 11px;margin-top:9px;border:1px dashed #405369;border-radius:8px;color:#a6b7c5;font-size:10px;line-height:1.5}
 .yt-content-note strong{color:#e4eff7}
 @media(max-width:900px){.yt-content-kpis{grid-template-columns:1fr 1fr}.yt-content-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.yt-content-head{align-items:flex-start;flex-direction:column}.yt-content-head button{width:100%}}
 
 @media(max-width:900px){.yt-channel-grid{grid-template-columns:1fr 1fr}.yt-form{grid-template-columns:1fr 1fr}.yt-form button{grid-column:1/-1}}
 @media(max-width:600px){.yt-head,.yt-toolbar{align-items:flex-start;flex-direction:column}.yt-channel-grid{grid-template-columns:1fr}.yt-kpis{grid-template-columns:1fr 1fr}.yt-form{grid-template-columns:1fr 1fr}.yt-form label:first-child{grid-column:1/-1}.yt-actions{width:100%}.yt-actions button{flex:1}}
+
+
+/* === CLEAN WORKSPACE LAYOUT === */
+.app-view{display:none}.app-view.active{display:block}
+.mission-shell{grid-template-columns:226px minmax(0,1fr);gap:16px}
+.main-workspace{min-width:0;max-width:1460px}
+.left-rail{height:max-content;max-height:calc(100vh - 24px)}
+.rail-nav{gap:6px}.rail-link{min-height:42px}
+.quick-channel-list{gap:7px}
+.quick-channel{padding:10px 9px;border-color:#2d4a5e;background:#0d1a27}
+.quick-channel.active,.quick-channel:hover{border-color:var(--gold);background:linear-gradient(110deg,#282015,#101a27)}
+.quick-channel-text strong{font-size:11px}.quick-channel-text small{font-size:10px}
+.overview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #263c50;padding-top:13px}
+.overview-toolbar button,.secondary-action{border:1px solid #806638;border-radius:9px;padding:9px 13px;background:#211b12;color:#f0d49a;font-size:11px;font-weight:750;cursor:pointer}
+.overview-hint{color:#8199ad;font-size:11px}
+.overview-metrics{margin:16px 0 18px}
+.overview-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.summary-panel{min-width:0;padding:15px 16px;border:1px solid #243d52;border-radius:14px;background:linear-gradient(145deg,#101c2a,#0b1420);box-shadow:0 7px 20px #0003}
+.summary-panel .sectionhead{margin:0 0 11px;align-items:center}
+.summary-panel .sectionhead h2{font-size:13px;letter-spacing:.08em}
+.text-action{border:0;background:transparent;color:#65c9db;font-size:11px;font-weight:750;cursor:pointer;padding:5px}
+.summary-list{display:grid;gap:8px}
+.summary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border:1px solid #20384b;border-radius:9px;background:#0b1723}
+.summary-row-main{min-width:0}.summary-row-main strong{display:block;color:#e6f0f7;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.summary-row-main small{display:block;color:#8199ad;font-size:10px;line-height:1.4;margin-top:3px}
+.summary-row .summary-meta{color:#d9c18e;font-size:10px;white-space:nowrap;text-align:right}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:3px 0 16px;padding:19px 20px;border:1px solid #254158;border-radius:15px;background:linear-gradient(135deg,#101d2b,#0b1420 70%)}
+.page-head h2{margin:4px 0 3px;font-size:22px;color:#edf5fb}.page-head p{margin:0;color:#8fa8bd;font-size:12px}
+.page-head .eyebrow{font-size:9px}.compact-page-head{padding:0;margin:0 0 12px;border:0;background:none}.compact-page-head h3{font-size:16px;margin:0 0 3px}.compact-page-head p{font-size:11px}
+.filter-bar{display:flex;align-items:end;gap:10px;margin:0 0 15px;padding:12px;border:1px solid #213a4e;border-radius:11px;background:#0b1622}
+.filter-bar label{display:grid;gap:5px;min-width:190px;color:#7f9ab0;font-size:9px;font-weight:800;letter-spacing:.12em}
+.filter-bar select{min-width:180px;padding:9px 10px;border:1px solid #2b4358;border-radius:8px;background:#0a1420;color:#dce8f2;font-size:12px}
+.channel-page-head{display:flex;align-items:center;gap:15px;padding:18px 20px;border:1px solid #28536b;border-radius:15px;background:linear-gradient(135deg,#112131,#0b1521);box-shadow:0 8px 22px #0003}
+.back-link{flex:0 0 auto;border:1px solid #31536a;border-radius:8px;background:#0b1926;color:#b9d7e5;padding:8px 10px;font-size:11px;cursor:pointer}
+.channel-page-title{min-width:0;flex:1}.channel-page-title h2{margin:4px 0 2px;font-size:21px}.channel-page-title p{margin:0;color:#91a9bb;font-size:11px}.channel-page-sync{color:#7da0b4;font-size:10px;max-width:190px;overflow-wrap:anywhere;text-align:right}
+.channel-summary-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:13px 0}
+.channel-tabs{display:flex;gap:6px;padding:5px;border:1px solid #223b50;border-radius:11px;background:#0a1521;margin:13px 0}
+.channel-tab{padding:9px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9bb0c2;font-size:11px;font-weight:750;cursor:pointer}
+.channel-tab.active{background:linear-gradient(135deg,#16394b,#142839);border-color:#3a9db4;color:#e4f9fc}
+.channel-tab-panel{display:none}.channel-tab-panel.active{display:block}
+.channel-youtube-unlinked{padding:22px;border:1px dashed #3b5b70;border-radius:12px;background:#0d1a27;color:#dceaf4}
+.channel-youtube-unlinked p{color:#8fa8bd;font-size:12px}
+.channel-youtube-unlinked button{padding:9px 12px;border-radius:8px;cursor:pointer}
+.channel-yt-panel{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.connection-help{margin:4px 2px 9px;color:#91a9bd;font-size:11px}
+.yt-channel-grid{margin-top:9px}
+#ytChannelSelect{display:none!important}
+.yt-form{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto}
+.yt-form button{min-height:38px}
+.yt-content{margin-top:19px}
+@media(max-width:1420px){.mission-shell{grid-template-columns:205px minmax(0,1fr);gap:12px}}
+@media(max-width:1120px){.mission-shell{grid-template-columns:185px minmax(0,1fr);gap:11px}.overview-columns{grid-template-columns:1fr}}
+@media(max-width:760px){.mission-shell{grid-template-columns:1fr}.mission-rail{position:static;max-height:none}.rail-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.rail-link{justify-content:center;flex-direction:column;gap:4px;padding:8px 4px;font-size:10px;text-align:center}.rail-icon{font-size:17px}.quick-channel-list{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-channel{min-width:0;align-items:flex-start;padding:8px}.quick-channel-text strong{font-size:9px}.page-head,.channel-page-head{align-items:flex-start;flex-direction:column}.channel-page-sync{text-align:left;max-width:none}.channel-summary-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-bar{align-items:stretch;flex-direction:column}.filter-bar label,.filter-bar select{width:100%;min-width:0}}
+@media(max-width:480px){.quick-channel-list{grid-template-columns:1fr}.channel-tabs{overflow:auto}.channel-tab{white-space:nowrap;flex:1}.summary-panel{padding:12px}.overview-toolbar{align-items:flex-start;flex-direction:column}.overview-toolbar button{width:100%}}
 
 </style>
 </head>
@@ -249,135 +305,165 @@ main{max-width:1880px;padding:14px 22px 34px}
   <div class="account-bar account-bar-top" id="accountBar">
     <div class="account-avatar" aria-hidden="true">NP</div>
     <div class="account-info"><strong>Nagaraj Patil</strong><span>Creator • Admin</span><small id="accountEmail"></small></div>
+    <button id="refresh" class="refresh-button">↻ Refresh</button>
     <div class="account-spacer"></div>
     <button id="signOut" class="signout-button"><span aria-hidden="true">⇥</span> Sign Out</button>
   </div>
   <div class="mission-shell">
-    <aside class="mission-rail left-rail" aria-label="Mission navigation">
-      <div class="rail-heading"><span class="rail-heading-icon">◎</span><span>MISSION CONTROL</span></div>
+    <aside class="mission-rail left-rail" aria-label="Main navigation">
+      <div class="rail-heading"><span class="rail-heading-icon">◎</span><span>STUDIO NEXUS</span></div>
       <nav class="rail-nav">
-        <button class="rail-link active" data-scroll="#overview"><span class="rail-icon">⌂</span>Overview</button>
-        <button class="rail-link" data-scroll="#channels"><span class="rail-icon">▦</span>Channels</button>
-        <button class="rail-link" data-scroll="#projects"><span class="rail-icon">▣</span>Projects</button>
-        <button class="rail-link" data-scroll="#projects"><span class="rail-icon">◫</span>Production</button>
-        <button class="rail-link" data-scroll="#releases"><span class="rail-icon">▦</span>Releases</button>
-        <button class="rail-link" data-scroll="#youtubeIntegration"><span class="rail-icon">▶</span>YouTube Studio</button>
-        <button class="rail-link" data-scroll="#metrics"><span class="rail-icon">⌁</span>Production KPIs</button>
-        <button class="rail-link" data-scroll="#accountBar"><span class="rail-icon">⚙</span>Account</button>
+        <button class="rail-link active" data-view="overviewView"><span class="rail-icon">⌂</span>Overview</button>
+        <button class="rail-link" data-view="projectsView"><span class="rail-icon">▣</span>Projects</button>
+        <button class="rail-link" data-view="releasesView"><span class="rail-icon">▦</span>Releases</button>
       </nav>
       <div class="rail-divider"></div>
-      <div class="rail-subhead"><span>ϟ</span> QUICK ACCESS</div>
+      <div class="rail-subhead"><span>◈</span> CHANNEL WORKSPACES</div>
       <div id="quickChannels" class="quick-channel-list"></div>
+      <div class="rail-divider"></div>
+      <button class="rail-link" data-view="youtubeConnectionsView"><span class="rail-icon">▶</span>YouTube Connections</button>
     </aside>
 
     <div class="main-workspace">
-      <div class="control-deck" id="overview">
-        <div class="deck-head">
-          <div>
-            <div class="eyebrow">NEXUS MISSION CONTROL / OVERVIEW</div>
-            <h2>Production intelligence</h2>
-            <p>Monitor your channels, projects, production and publishing pipeline from one command centre.</p>
+      <!-- HOME / OVERVIEW -->
+      <section class="app-view active" id="overviewView">
+        <div class="control-deck" id="overview">
+          <div class="deck-head">
+            <div>
+              <div class="eyebrow">THE CREATOR COMMAND CENTRE</div>
+              <h2>Your studio at a glance</h2>
+              <p>See what is active, what is in production and what is coming next.</p>
+            </div>
+            <div class="sync-meta"><span class="live-led"></span><span>DATA SYNC</span><span id="lastSync">Awaiting first sync</span></div>
           </div>
-          <div class="sync-meta"><span class="live-led"></span><span>DATA STREAM</span><span id="lastSync">Awaiting first sync</span></div>
+          <div class="overview-toolbar"><span class="overview-hint">Your channel workspaces are listed in the left menu. Open one for its projects and YouTube details.</span></div>
         </div>
-        <div class="toolbar">
-          <button class="active" data-filter="All">All channels</button>
-          <button data-filter="Beyond Frame">Beyond Frame</button>
-          <button data-filter="Chinnu Kids World">Chinnu Kids World</button>
-          <button data-filter="KathaVerse Studios">KathaVerse Studios</button>
-          <span style="flex:1"></span>
-          <button id="refresh">↻ Refresh</button>
-        </div>
-      </div>
 
-      <section class="yt-panel" id="youtubeIntegration" aria-label="YouTube Studio integration">
-        <div class="yt-head">
-          <div><div class="yt-eyebrow">YOUTUBE STUDIO BRIDGE / READ ONLY</div><h2>Live channel intelligence</h2><p>Connect each Google or YouTube Brand Account identity separately, then sync channel details and load performance analytics.</p></div>
-          <span class="yt-pill" id="ytStatusPill"><i class="yt-led"></i><span id="ytStatusText">Not connected</span></span>
+        <div class="grid overview-metrics" id="metrics">
+          <div class="stat"><div class="stat-top"><small>CHANNELS</small><span class="stat-icon">▦</span></div><strong id="kChannels">03</strong><div class="stat-foot">YOUR CREATIVE STUDIOS</div></div>
+          <div class="stat"><div class="stat-top"><small>PROJECTS</small><span class="stat-icon">▣</span></div><strong id="kProjects">00</strong><div class="stat-foot">ACROSS ALL CHANNELS</div></div>
+          <div class="stat"><div class="stat-top"><small>IN PRODUCTION</small><span class="stat-icon">◷</span></div><strong id="kProduction">00</strong><div class="stat-foot">ACTIVE PROJECTS</div></div>
+          <div class="stat"><div class="stat-top"><small>UPCOMING RELEASES</small><span class="stat-icon">▤</span></div><strong id="kUpcoming">00</strong><div class="stat-foot">SCHEDULED PUBLICATIONS</div></div>
         </div>
-        <div class="yt-toolbar">
-          <div><span class="yt-account-label">GOOGLE ACCOUNT</span><strong class="yt-account-value" id="ytGoogleAccount">Not linked</strong></div>
-          <div class="yt-actions">
-            <button class="primary-yt" id="ytConnect">Connect YouTube</button>
-            <button id="ytSync" disabled>↻ Sync channels</button>
-            <button class="danger-yt hidden" id="ytDisconnect">Disconnect</button>
-          </div>
-        </div>
-        <div class="yt-message" id="ytMessage" role="status" aria-live="polite">No Google account connected yet. This integration requests read-only access only.</div>
-        <div class="yt-channel-grid" id="ytChannels"><div class="yt-empty">Your connected YouTube channels will appear here.</div></div>
-        <div class="yt-analytics">
-          <div class="yt-analytics-head"><h3>CHANNEL PERFORMANCE</h3><span class="tag">READ-ONLY ANALYTICS</span></div>
-          <div class="yt-form">
-            <label><small>YOUTUBE CHANNEL</small><select id="ytChannelSelect" disabled><option value="">Connect YouTube first</option></select></label>
-            <label><small>START DATE</small><input id="ytStartDate" type="date" disabled></label>
-            <label><small>END DATE</small><input id="ytEndDate" type="date" disabled></label>
-            <button id="ytLoadAnalytics" disabled>Load analytics</button>
-          </div>
-          <div class="yt-message" id="ytAnalyticsMessage">Choose a channel and date range to load daily metrics.</div>
-          <div class="yt-kpis" id="ytAnalyticsKpis">
-            <div class="yt-kpi"><small>VIEWS</small><strong>—</strong></div><div class="yt-kpi"><small>WATCH TIME</small><strong>—</strong></div><div class="yt-kpi"><small>SUBSCRIBERS GAINED</small><strong>—</strong></div><div class="yt-kpi"><small>ENGAGEMENT</small><strong>—</strong></div>
-          </div>
-          <div class="yt-table-wrap" id="ytAnalyticsTable"><div class="yt-empty">Analytics will appear here after your first report.</div></div>
-          <div class="yt-content-note">Analytics dates default to <strong>today</strong>. YouTube Analytics is not real-time: reports may lag by 48–72 hours, so today's figures can be incomplete or not yet available.</div>
-        </div>
-        <div class="yt-content" id="ytContentSection">
-          <div class="yt-content-head">
-            <div><h3>CHANNEL CONTENT &amp; PUBLISHING</h3><p id="ytContentChannelLabel">Choose a YouTube channel to inspect its uploads, scheduled videos and playlists.</p></div>
-            <button id="ytLoadContent" disabled>Load channel content</button>
-          </div>
-          <div class="yt-content-kpis" id="ytContentKpis">
-            <div class="yt-kpi"><small>TOTAL UPLOADS</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED</small><strong>—</strong></div><div class="yt-kpi"><small>PRIVATE / UNLISTED</small><strong>—</strong></div><div class="yt-kpi"><small>DRAFTS</small><strong>N/A</strong></div>
-          </div>
-          <div class="yt-content-grid">
-            <div class="yt-library-card"><h4>UPLOADED VIDEOS</h4><div class="yt-library-scroll" id="ytUploadedList"><div class="yt-empty">Load channel content to view uploaded videos and dates.</div></div></div>
-            <div class="yt-library-card"><h4>SCHEDULED VIDEOS</h4><div class="yt-library-scroll" id="ytScheduledList"><div class="yt-empty">Scheduled videos will appear here.</div></div></div>
-            <div class="yt-library-card" style="grid-column:1/-1"><h4>PLAYLISTS</h4><div id="ytPlaylistList"><div class="yt-empty">Your channel playlists will appear here.</div></div></div>
-          </div>
-          <div class="yt-content-note" id="ytDraftNote"><strong>Drafts:</strong> The YouTube Data API does not expose a dependable list of unfinished YouTube Studio drafts. Private and unlisted uploads are shown separately and are not labelled as drafts.</div>
-          <div class="yt-content-note hidden" id="ytContentMore"></div>
+
+        <div class="overview-columns">
+          <section class="summary-panel">
+            <div class="sectionhead"><h2>Current production</h2><button class="text-action" data-view="projectsView">View all projects ›</button></div>
+            <div id="overviewProductionList" class="summary-list"><div class="empty">No projects in production.</div></div>
+          </section>
+          <section class="summary-panel">
+            <div class="sectionhead"><h2>Next releases</h2><button class="text-action" data-view="releasesView">View release plan ›</button></div>
+            <div id="overviewReleaseList" class="summary-list"><div class="empty">No upcoming releases.</div></div>
+          </section>
         </div>
       </section>
 
-      <div class="grid" id="metrics">
-        <div class="stat"><div class="stat-top"><small>ACTIVE CHANNELS</small><span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M8 11h8M8 15h4"/></svg></span></div><strong id="kChannels">03</strong><div class="stat-foot">CONNECTED CREATIVE STUDIOS</div></div>
-        <div class="stat"><div class="stat-top"><small>REGISTERED PROJECTS</small><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/><path d="M8 3v4M16 3v4"/></svg></span></div><strong id="kProjects">00</strong><div class="stat-foot">ACROSS ALL CHANNELS</div></div>
-        <div class="stat"><div class="stat-top"><small>UPCOMING RELEASES</small><span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></span></div><strong id="kScheduled">00</strong><div class="stat-foot">PROJECTS MARKED SCHEDULED</div></div>
-        <div class="stat"><div class="stat-top"><small>PUBLISHED PROJECTS</small><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/><path d="M16 6h4v4"/></svg></span></div><strong id="kPublished">00</strong><div class="stat-foot">COMPLETED RELEASES</div></div>
-      </div>
+      <!-- ALL PROJECTS -->
+      <section class="app-view" id="projectsView">
+        <div class="page-head">
+          <div><div class="eyebrow">PROJECT WORKSPACE</div><h2>All projects</h2><p>Update production and publishing status in one place.</p></div>
+          
+        </div>
+        <div class="filter-bar">
+          <label>CHANNEL<select id="projectChannelFilter"><option value="All">All channels</option></select></label>
+          <label>PRODUCTION STATUS<select id="projectStatusFilter"><option value="All">All statuses</option><option>Not confirmed</option><option>Planned</option><option>In Production</option><option>Completed</option></select></label>
+        </div>
+        <div class="project-grid" id="projectList"></div>
+      </section>
 
-      <div class="sectionhead" id="channels"><h2>Channel command nodes</h2><span class="note">SELECT A CHANNEL TO FILTER ITS WORKSPACE</span></div>
-      <div class="channels" id="channelCards"></div>
+      <!-- RELEASES -->
+      <section class="app-view" id="releasesView">
+        <div class="page-head">
+          <div><div class="eyebrow">PUBLISHING WORKSPACE</div><h2>Release schedule</h2><p>All scheduled and published items across your channels.</p></div>
+          
+        </div>
+        <div class="schedule-grid" id="scheduleList"></div>
+      </section>
 
-      <div class="sectionhead" id="projects"><h2>Project production tracker</h2><span class="note">STATUS CHANGES SAVE DIRECTLY TO SUPABASE</span></div>
-      <div class="project-grid" id="projectList"></div>
+      <!-- YOUTUBE CONNECTION MANAGEMENT (GLOBAL, SHOWN ONCE) -->
+      <section class="app-view" id="youtubeConnectionsView">
+        <div class="page-head">
+          <div><div class="eyebrow">INTEGRATIONS</div><h2>YouTube connections</h2><p>Connect each channel identity once and match it to its Studio Nexus workspace.</p></div>
+        </div>
+        <section class="yt-panel" id="youtubeIntegration" aria-label="YouTube connections">
+          <div class="yt-head">
+            <div><div class="yt-eyebrow">YOUTUBE STUDIO BRIDGE / READ ONLY</div><h2>Connected accounts</h2><p>Read-only access for channel details, performance analytics, videos and playlists.</p></div>
+            <span class="yt-pill" id="ytStatusPill"><i class="yt-led"></i><span id="ytStatusText">Not connected</span></span>
+          </div>
+          <div class="yt-toolbar">
+            <div><span class="yt-account-label">GOOGLE ACCOUNT</span><strong class="yt-account-value" id="ytGoogleAccount">Not linked</strong></div>
+            <div class="yt-actions">
+              <button class="primary-yt" id="ytConnect">Connect YouTube</button>
+              <button id="ytSync" disabled>↻ Sync channels</button>
+              <button class="danger-yt hidden" id="ytDisconnect">Disconnect all</button>
+            </div>
+          </div>
+          <div class="yt-message" id="ytMessage" role="status" aria-live="polite">No Google account connected yet. This integration requests read-only access only.</div>
+          <div class="connection-help">Match each YouTube identity to the correct Studio Nexus channel. This mapping is used when you open that channel's workspace.</div>
+          <div class="yt-channel-grid" id="ytChannels"><div class="yt-empty">Your connected YouTube channels will appear here.</div></div>
+        </section>
+      </section>
 
-      <div class="sectionhead" id="releases"><h2>Release flight plan</h2><span class="note">UPCOMING YOUTUBE PUBLICATIONS</span></div>
-      <div class="schedule-grid" id="scheduleList"></div>
+      <!-- INDIVIDUAL CHANNEL WORKSPACE -->
+      <section class="app-view" id="channelWorkspaceView">
+        <div class="channel-page-head">
+          <button class="back-link" data-view="overviewView">← Overview</button>
+          <div class="channel-page-title"><div class="eyebrow">CHANNEL WORKSPACE</div><h2 id="channelWorkspaceTitle">Channel</h2><p id="channelWorkspaceDesc"></p></div>
+          <span class="channel-page-sync" id="channelWorkspaceHandle"></span>
+        </div>
+        <div class="channel-summary-kpis" id="channelSummaryKpis">
+          <div class="yt-kpi"><small>PROJECTS</small><strong>—</strong></div><div class="yt-kpi"><small>IN PRODUCTION</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED RELEASES</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div>
+        </div>
+        <nav class="channel-tabs" aria-label="Channel sections">
+          <button class="channel-tab active" data-channel-tab="overview">Overview</button>
+          
+          <button class="channel-tab" data-channel-tab="youtube">YouTube Studio</button>
+        </nav>
+        <section class="channel-tab-panel active" id="channelSummaryTab">
+          <div class="overview-columns">
+            <section class="summary-panel"><div class="sectionhead"><h2>Recent projects</h2><button class="text-action" data-channel-projects>View projects ›</button></div><div id="channelOverviewProjects" class="summary-list"><div class="empty">Choose a channel.</div></div></section>
+            <section class="summary-panel"><div class="sectionhead"><h2>Upcoming releases</h2></div><div id="channelOverviewReleases" class="summary-list"><div class="empty">No upcoming releases.</div></div></section>
+          </div>
+        </section>
+        <section class="channel-tab-panel" id="channelYouTubeTab">
+          <div class="channel-youtube-unlinked hidden" id="channelYtUnavailable">
+            <strong>This YouTube channel is not mapped yet.</strong>
+            <p>Open YouTube Connections and match this channel to its YouTube identity before viewing analytics and content.</p>
+            <button class="primary-yt" data-view="youtubeConnectionsView">Open YouTube Connections</button>
+          </div>
+          <div class="yt-panel channel-yt-panel" id="channelYtPanel">
+            <label class="hidden"><span>YouTube channel</span><select id="ytChannelSelect" disabled><option value="">Connect YouTube first</option></select></label>
+            <div class="yt-analytics">
+              <div class="yt-analytics-head"><h3>CHANNEL ANALYTICS</h3><span class="tag">READ-ONLY</span></div>
+              <div class="yt-form">
+                <label><small>START DATE</small><input id="ytStartDate" type="date" disabled></label>
+                <label><small>END DATE</small><input id="ytEndDate" type="date" disabled></label>
+                <button id="ytLoadAnalytics" disabled>Load analytics</button>
+              </div>
+              <div class="yt-message" id="ytAnalyticsMessage">Analytics will load when you open this tab. Today is selected by default.</div>
+              <div class="yt-kpis" id="ytAnalyticsKpis">
+                <div class="yt-kpi"><small>VIEWS</small><strong>—</strong></div><div class="yt-kpi"><small>WATCH TIME</small><strong>—</strong></div><div class="yt-kpi"><small>SUBSCRIBERS GAINED</small><strong>—</strong></div><div class="yt-kpi"><small>ENGAGEMENT</small><strong>—</strong></div>
+              </div>
+              <div class="yt-table-wrap" id="ytAnalyticsTable"><div class="yt-empty">Analytics will appear here after the first report.</div></div>
+              <div class="yt-content-note">YouTube Analytics is delayed, usually by 48–72 hours. Today's figures may not be available yet. Choose an earlier date range for processed data.</div>
+            </div>
+            <div class="yt-content" id="ytContentSection">
+              <div class="yt-content-head"><div><h3>VIDEOS &amp; PLAYLISTS</h3><p id="ytContentChannelLabel">Load channel content to view uploads, scheduled videos and playlists.</p></div><button id="ytLoadContent" disabled>Load channel content</button></div>
+              <div class="yt-content-kpis" id="ytContentKpis">
+                <div class="yt-kpi"><small>TOTAL UPLOADS</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED</small><strong>—</strong></div><div class="yt-kpi"><small>PRIVATE / UNLISTED</small><strong>—</strong></div>
+              </div>
+              <div class="yt-content-grid">
+                <div class="yt-library-card"><h4>UPLOADED VIDEOS</h4><div class="yt-library-scroll" id="ytUploadedList"><div class="yt-empty">Load channel content to view uploaded videos and dates.</div></div></div>
+                <div class="yt-library-card"><h4>SCHEDULED VIDEOS</h4><div class="yt-library-scroll" id="ytScheduledList"><div class="yt-empty">Scheduled videos will appear here.</div></div></div>
+                <div class="yt-library-card" style="grid-column:1/-1"><h4>PLAYLISTS</h4><div id="ytPlaylistList"><div class="yt-empty">Your channel playlists will appear here.</div></div></div>
+              </div>
+              <div class="yt-content-note hidden" id="ytContentMore"></div>
+            </div>
+          </div>
+        </section>
+      </section>
     </div>
-
-    <aside class="mission-rail right-ops" aria-label="Live operations">
-      <div class="rail-heading"><span class="rail-heading-icon pulse-icon">⌁</span><span>LIVE OPERATIONS</span></div>
-      <div class="ops-stack">
-        <div class="ops-metric"><span class="ops-symbol gold">▦</span><div><strong>Publishing Queue</strong><small>Scheduled publications</small></div><b id="opsScheduled">00</b></div>
-        <div class="ops-metric"><span class="ops-symbol green">▶</span><div><strong>In Production</strong><small>Active projects</small></div><b id="opsProduction">00</b></div>
-        <div class="ops-metric"><span class="ops-symbol amber">◷</span><div><strong>Planned Projects</strong><small>Upcoming production starts</small></div><b id="opsPlanned">00</b></div>
-      </div>
-      <div class="rail-divider"></div>
-      <div class="rail-subhead cyan-subhead">▤ SYSTEM HEALTH</div>
-      <div class="health-row"><span>◈ Database (Supabase)</span><b id="healthDbState" class="health-value">Checking</b></div>
-      <div class="health-row"><span>⇄ Data Sync</span><b id="healthSyncState" class="health-value">Waiting</b></div>
-      <small class="health-time" id="healthSyncTime">No successful sync yet</small>
-      <div class="rail-divider"></div>
-      <div class="rail-subhead">ϟ QUICK ACTIONS</div>
-      <div class="quick-action-grid">
-        <button data-scroll="#projects"><span class="action-symbol cyan">▣</span>View Projects</button>
-        <button data-scroll="#releases"><span class="action-symbol gold">▦</span>Release Plan</button>
-        <button data-scroll="#projects" data-focus-status="true"><span class="action-symbol gold">✎</span>Update Status</button>
-        <button id="refreshOps"><span class="action-symbol cyan">↻</span>Refresh Data</button>
-      </div>
-    </aside>
   </div>
-
 </section>
 </main>
 <script>
@@ -393,6 +479,7 @@ function setConnectionStatus(state,label){
 const DEFAULT_SUPABASE_URL='https://dxqqbraigyljhdcsorof.supabase.co';
 const DEFAULT_SUPABASE_KEY='sb_publishable_v2obGSyol-XxCOYa3zu1Bg_5t5A6EfT';
 let chqClient=null,user=null,channels=[],projects=[],publications=[],filter='All',loadPromise=null,youtubeState={connected:false,channels:[],google_email:null},ytAnalyticsRows=[],ytContentCache={};
+let activeView='overviewView',activeChannelId=null,activeChannelTab='overview',projectChannelFilter='All',projectStatusFilter='All';
 const defaults=[
  {name:'Beyond Frame',slug:'beyond-frame',handle:'@BeyondFrameUncovered',desc:'English documentaries, history, science and motivational stories'},
  {name:'Chinnu Kids World',slug:'chinnu-kids-world',handle:'',desc:'Kannada kids animation with Mittu and Chukki'},
@@ -489,18 +576,36 @@ $('signUp').onclick=async()=>{
 };
 $('signOut').onclick=async()=>{const {error}=await chqClient.auth.signOut();if(error)alert('Could not sign out: '+error.message)};
 $('refresh').onclick=loadData;
+function setAppView(viewId){
+ activeView=viewId;
+ document.querySelectorAll('.app-view').forEach(view=>view.classList.toggle('active',view.id===viewId));
+ document.querySelectorAll('.rail-link[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===viewId));
+ document.querySelectorAll('.quick-channel[data-channel-open]').forEach(button=>button.classList.toggle('active',button.dataset.channelOpen===activeChannelId && viewId==='channelWorkspaceView'));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openChannelWorkspace(channelId){
+ if(!channels.some(c=>c.id===channelId))return;
+ activeChannelId=channelId;activeChannelTab='overview';
+ renderChannelWorkspace();setAppView('channelWorkspaceView');setChannelTab('overview');
+}
+function setChannelTab(tab){
+ activeChannelTab=tab;
+ document.querySelectorAll('[data-channel-tab]').forEach(button=>button.classList.toggle('active',button.dataset.channelTab===tab));
+ document.querySelectorAll('.channel-tab-panel').forEach(panel=>panel.classList.toggle('active',panel.id===(tab==='overview'?'channelSummaryTab':'channelYouTubeTab')));
+ if(tab==='youtube')openActiveChannelYouTube();
+}
 document.addEventListener('click',event=>{
- const filterButton=event.target.closest('[data-filter]');
- if(filterButton){filter=filterButton.dataset.filter;render();return;}
- const scrollButton=event.target.closest('[data-scroll]');
- if(scrollButton){
-   const target=document.querySelector(scrollButton.dataset.scroll);
-   if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}
-   document.querySelectorAll('.rail-link').forEach(x=>x.classList.toggle('active',x===scrollButton));
-   if(scrollButton.dataset.focusStatus==='true')setTimeout(()=>document.querySelector('#projectList select')?.focus(),350);
- }
+ const viewButton=event.target.closest('[data-view]');
+ if(viewButton){setAppView(viewButton.dataset.view);return;}
+ const channelButton=event.target.closest('[data-channel-open]');
+ if(channelButton){openChannelWorkspace(channelButton.dataset.channelOpen);return;}
+ const tabButton=event.target.closest('[data-channel-tab]');
+ if(tabButton){setChannelTab(tabButton.dataset.channelTab);return;}
+ const channelProjectsButton=event.target.closest('[data-channel-projects]');
+ if(channelProjectsButton){projectChannelFilter=activeChannelId||'All';$('projectChannelFilter').value=projectChannelFilter;renderProjectWorkspace();setAppView('projectsView');return;}
 });
-$('refreshOps').onclick=loadData;
+$('projectChannelFilter').onchange=()=>{projectChannelFilter=$('projectChannelFilter').value;renderProjectWorkspace();};
+$('projectStatusFilter').onchange=()=>{projectStatusFilter=$('projectStatusFilter').value;renderProjectWorkspace();};
 async function loadData(){
  if(!user){show('auth');return}
  if(loadPromise)return loadPromise;
@@ -522,7 +627,7 @@ async function loadData(){
    const rows=schedules.map(s=>{const p=projects.find(p=>p.project_code===s[0]);return {project_id:p.id,format:s[1],scheduled_at:s[2],status:'Scheduled'}});
    r=await chqClient.from('project_publications').insert(rows).select();if(r.error)throw r.error;publications=r.data||[];
   }
-  setConnectionStatus('online','NEXUS ONLINE');$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();show('app');await refreshYouTubeStatus();
+  setConnectionStatus('online','NEXUS ONLINE');$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();setAppView('overviewView');show('app');await refreshYouTubeStatus();
  }catch(e){setConnectionStatus('offline','NEXUS OFFLINE');alert('Could not load cloud data: '+e.message+'\nCheck that the SQL setup completed and you are signed in.') }
  })();
  try{return await loadPromise}finally{loadPromise=null}
@@ -536,6 +641,7 @@ function initYouTubeDates(){const today=new Date(),value=localDateValue(today);i
 function consumeYouTubeCallback(){
  const url=new URL(window.location.href),status=url.searchParams.get('youtube'),message=url.searchParams.get('message');
  if(!status)return;
+ setAppView('youtubeConnectionsView');
  if(status==='connected')ytMessage('Google authorization completed. '+(message||'YouTube connection saved.'),'success');
  else ytMessage('Google connection failed: '+(message||'Unknown authorization error.'),'error');
  url.searchParams.delete('youtube');url.searchParams.delete('message');
@@ -555,7 +661,7 @@ function renderYouTube(){
  const oldSelection=$('ytChannelSelect').value;
  $('ytChannelSelect').innerHTML=ytChannels.map(c=>`<option value="${esc(c.channel_id)}">${esc(c.channel_title)}</option>`).join('')||'<option value="">No channels found</option>';
  if(ytChannels.some(c=>c.channel_id===oldSelection))$('ytChannelSelect').value=oldSelection;
- else if(ytChannels.length)$('ytChannelSelect').value=ytChannels[0].channel_id;
+ else if(ytChannels.length)$('ytChannelSelect').value='';
  $('ytChannels').innerHTML=ytChannels.map(c=>{
   const selectOptions='<option value="">Not mapped</option>'+channels.map(sc=>`<option value="${esc(sc.id)}" ${c.studio_channel_id===sc.id?'selected':''}>${esc(sc.name)}</option>`).join('');
   const image=c.thumbnail_url?`<img class="yt-avatar" src="${esc(c.thumbnail_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="yt-avatar yt-avatar-fallback">▶</div>';
@@ -572,6 +678,7 @@ async function refreshYouTubeStatus(){
   renderYouTube();
   if(youtubeState.connected)ytMessage('Connected to '+(youtubeState.google_email||'Google account')+'. '+(youtubeState.channels||[]).length+' YouTube channel(s) available. Use Connect another channel to add a Brand Account.','success');
   else if(!$('ytMessage').classList.contains('success')&&!$('ytMessage').classList.contains('error'))ytMessage('No Google account connected yet. This integration requests read-only access only.');
+  if(youtubeState.connected && activeView==='channelWorkspaceView' && activeChannelTab==='youtube'){initYouTubeDates();openActiveChannelYouTube();}
  }catch(e){
   const details=e?.message||'Could not read connection status.';
   youtubeState={connected:false,channels:[],google_email:null};renderYouTube();ytMessage('YouTube status could not be loaded. '+details,'error');
@@ -606,7 +713,7 @@ document.addEventListener('click',async event=>{
  const channelId=mapButton.dataset.ytMapSave,select=document.querySelector(`[data-yt-map="${CSS.escape(channelId)}"]`);
  if(!select)return;mapButton.disabled=true;
  try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'map',channel_id:channelId,studio_channel_id:select.value||null}});if(error)throw error;
-  youtubeState.channels=(youtubeState.channels||[]).map(c=>c.channel_id===channelId?{...c,studio_channel_id:data.channel.studio_channel_id}:c);renderYouTube();ytMessage('Channel mapping saved.','success');
+  youtubeState.channels=(youtubeState.channels||[]).map(c=>c.channel_id===channelId?{...c,studio_channel_id:data.channel.studio_channel_id}:c);renderYouTube();ytMessage('Channel mapping saved.','success');if(activeView==='channelWorkspaceView'&&activeChannelTab==='youtube')openActiveChannelYouTube();
  }catch(e){ytMessage('Could not save channel mapping: '+(e.message||String(e)),'error');}finally{mapButton.disabled=false;}
 });
 function renderYouTubeAnalytics(data){
@@ -620,20 +727,32 @@ function renderYouTubeAnalytics(data){
  const present=displayHeaders.filter(h=>idx(h)>=0),rows=data.rows.slice(-14).reverse();
  table.innerHTML=`<table class="yt-table"><thead><tr>${present.map(h=>`<th>${labels[h]||h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+present.map(h=>`<td>${h==='day'?esc(row[idx(h)]):ytFmt(row[idx(h)])}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
 }
-$('ytLoadAnalytics').onclick=async()=>{
+let ytLastAutoAnalyticsKey='';
+async function loadYouTubeAnalytics(automatic=false){
  const channelId=$('ytChannelSelect').value,startDate=$('ytStartDate').value,endDate=$('ytEndDate').value;
- if(!channelId||!startDate||!endDate){ytAnalyticsMessage('Select a channel and both dates first.','error');return;}
+ if(!channelId||!startDate||!endDate){if(!automatic)ytAnalyticsMessage('Select a channel and both dates first.','error');return;}
  if(startDate>endDate){ytAnalyticsMessage('Start date must be on or before the end date.','error');return;}
- const btn=$('ytLoadAnalytics');btn.disabled=true;ytAnalyticsMessage('Fetching YouTube Analytics report…');
- try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'analytics',channel_id:channelId,start_date:startDate,end_date:endDate}});if(error)throw error;if(data?.error)throw new Error(data.error);renderYouTubeAnalytics(data);ytAnalyticsMessage(`Analytics loaded for ${data.channel_title||'selected channel'} · ${startDate} to ${endDate}.`,'success');}
- catch(e){ytAnalyticsMessage('Analytics request failed: '+(e.message||String(e)),'error');renderYouTubeAnalytics(null);}
+ const key=channelId+'|'+startDate+'|'+endDate;
+ if(automatic&&ytLastAutoAnalyticsKey===key)return;
+ if(automatic)ytLastAutoAnalyticsKey=key;
+ const btn=$('ytLoadAnalytics');btn.disabled=true;
+ ytAnalyticsMessage(automatic?'Loading today’s YouTube Analytics automatically…':'Fetching YouTube Analytics report…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'analytics',channel_id:channelId,start_date:startDate,end_date:endDate}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  renderYouTubeAnalytics(data);
+  if(data?.rows?.length){ytAnalyticsMessage(`Analytics loaded for ${data.channel_title||'selected channel'} · ${startDate} to ${endDate}.`,'success');}
+  else{ytAnalyticsMessage(`No daily report rows were returned for ${startDate} to ${endDate}. YouTube Analytics usually lags 48–72 hours. Try a range ending a few days earlier to view the latest processed data.`,'warning');}
+ }catch(e){ytAnalyticsMessage('Analytics request failed: '+(e.message||String(e)),'error');renderYouTubeAnalytics(null);}
  finally{btn.disabled=!youtubeState.connected;}
-};
+}
+$('ytLoadAnalytics').onclick=()=>loadYouTubeAnalytics(false);
+
 function ytWhen(value){if(!value)return 'Date unavailable';const date=new Date(value);return Number.isNaN(date.getTime())?'Date unavailable':date.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}
 function renderYouTubeContent(data){
  const kpi=$('ytContentKpis'),uploaded=$('ytUploadedList'),scheduled=$('ytScheduledList'),playlistEl=$('ytPlaylistList'),more=$('ytContentMore');
- if(!data){kpi.innerHTML=[['TOTAL UPLOADS','—'],['PUBLISHED','—'],['SCHEDULED','—'],['PRIVATE / UNLISTED','—'],['DRAFTS','N/A']].map(([a,b])=>`<div class="yt-kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');uploaded.innerHTML='<div class="yt-empty">Load channel content to view uploaded videos and dates.</div>';scheduled.innerHTML='<div class="yt-empty">Scheduled videos will appear here.</div>';playlistEl.innerHTML='<div class="yt-empty">Your channel playlists will appear here.</div>';more.classList.add('hidden');return;}
- const c=data.counts||{};kpi.innerHTML=[['TOTAL UPLOADS',ytFmt(c.total_uploaded)],['PUBLISHED',ytFmt(c.published)],['SCHEDULED',ytFmt(c.scheduled)],['PRIVATE / UNLISTED',ytFmt((c.private_unpublished||0)+(c.unlisted||0))],['DRAFTS','N/A']].map(([a,b])=>`<div class="yt-kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');
+ if(!data){kpi.innerHTML=[['TOTAL UPLOADS','—'],['PUBLISHED','—'],['SCHEDULED','—'],['PRIVATE / UNLISTED','—'],].map(([a,b])=>`<div class="yt-kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');uploaded.innerHTML='<div class="yt-empty">Load channel content to view uploaded videos and dates.</div>';scheduled.innerHTML='<div class="yt-empty">Scheduled videos will appear here.</div>';playlistEl.innerHTML='<div class="yt-empty">Your channel playlists will appear here.</div>';more.classList.add('hidden');return;}
+ const c=data.counts||{};kpi.innerHTML=[['TOTAL UPLOADS',ytFmt(c.total_uploaded)],['PUBLISHED',ytFmt(c.published)],['SCHEDULED',ytFmt(c.scheduled)],['PRIVATE / UNLISTED',ytFmt((c.private_unpublished||0)+(c.unlisted||0))],].map(([a,b])=>`<div class="yt-kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');
  const videos=data.videos||[];
  uploaded.innerHTML=videos.length?videos.map(v=>{const state=v.state||'Unknown',cls=state==='Published'?'published':state==='Scheduled'?'scheduled':(state==='Private / unpublished'||state==='Unlisted')?'private':'';const date=v.published_at?`Published ${ytWhen(v.published_at)}`:`Uploaded ${ytWhen(v.uploaded_at)}`;const thumb=v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="yt-avatar yt-avatar-fallback">▶</div>';return `<div class="yt-video-row">${thumb}<div><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a><small>${esc(date)} · ${ytFmt(v.view_count)} views</small></div><span class="yt-state ${cls}">${esc(state)}</span></div>`}).join(''):'<div class="yt-empty">No uploaded videos were returned for this channel.</div>';
  const planned=data.scheduled_videos||[];
@@ -644,15 +763,22 @@ function renderYouTubeContent(data){
  more.textContent=warnings.join(' ');more.classList.toggle('hidden',!warnings.length);
  $('ytContentChannelLabel').textContent=(data.channel_title||'Selected channel')+' · Updated '+ytWhen(data.fetched_at);
 }
-$('ytChannelSelect').addEventListener('change',()=>{
+function linkedYouTubeChannelForStudio(studioChannelId){return (youtubeState.channels||[]).find(c=>c.studio_channel_id===studioChannelId)||null;}
+async function openActiveChannelYouTube(){
+ const studioChannel=channels.find(c=>c.id===activeChannelId);
+ const linked=linkedYouTubeChannelForStudio(activeChannelId);
+ const unavailable=$('channelYtUnavailable'),panel=$('channelYtPanel');
+ if(!studioChannel||!linked){unavailable.classList.remove('hidden');panel.classList.add('hidden');renderYouTubeAnalytics(null);renderYouTubeContent(null);return;}
+ unavailable.classList.add('hidden');panel.classList.remove('hidden');
+ $('ytChannelSelect').value=linked.channel_id;
+ $('ytContentChannelLabel').textContent=linked.channel_title+' · Loading channel library…';
+ initYouTubeDates();
+ await loadYouTubeAnalytics(true);
+ if(!ytContentCache[linked.channel_id])await loadYouTubeContent(true);else renderYouTubeContent(ytContentCache[linked.channel_id]);
+}
+async function loadYouTubeContent(automatic=false){
  const channelId=$('ytChannelSelect').value;
- const cached=ytContentCache[channelId]||null;
- renderYouTubeContent(cached);
- if(!cached)$('ytContentChannelLabel').textContent='Selected channel · Click “Load channel content” to retrieve uploads, schedules and playlists.';
-});
-$('ytLoadContent').onclick=async()=>{
- const channelId=$('ytChannelSelect').value;
- if(!channelId){ytMessage('Select a YouTube channel first.','error');return;}
+ if(!channelId){if(!automatic)ytAnalyticsMessage('Map this Studio Nexus channel to a YouTube identity first.','warning');return;}
  const btn=$('ytLoadContent');btn.disabled=true;btn.textContent='Loading channel content…';
  $('ytContentChannelLabel').textContent='Retrieving uploads, scheduled videos and playlists…';
  try{
@@ -661,7 +787,8 @@ $('ytLoadContent').onclick=async()=>{
   ytContentCache[channelId]=data;renderYouTubeContent(data);
  }catch(e){$('ytContentChannelLabel').textContent='Could not load channel content.';const m=e?.message||String(e);$('ytUploadedList').innerHTML=`<div class="yt-empty">${esc(m)}</div>`;}
  finally{btn.disabled=!youtubeState.connected;btn.textContent='Load channel content';}
-};
+}
+$('ytLoadContent').onclick=()=>loadYouTubeContent(false);
 initYouTubeDates();
 
  function progressFor(p){
@@ -694,81 +821,88 @@ initYouTubeDates();
 
   return '';
 }
-function render(){
- const selected=filter==='All'?projects:projects.filter(p=>channels.find(c=>c.id===p.channel_id)?.name===filter);
+function getChannelProjects(channelId){return projects.filter(p=>p.channel_id===channelId);}
+function getChannelPublications(channelId){return publications.filter(pub=>{const project=projects.find(p=>p.id===pub.project_id);return project&&project.channel_id===channelId;});}
+function formatSchedule(pub){
+ const project=projects.find(p=>p.id===pub.project_id);if(!project)return '';
+ const date=pub.scheduled_at?new Date(pub.scheduled_at):null;
+ const when=date&&!Number.isNaN(date.getTime())?date.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'Date not set';
+ return `<div class="summary-row"><div class="summary-row-main"><strong>${esc(project.project_code)} · ${esc(project.title)}</strong><small>${esc(channels.find(c=>c.id===project.channel_id)?.name||'Channel')} · ${esc(pub.format||'Publication')}</small></div><span class="summary-meta">${esc(when)}</span></div>`;
+}
+function renderScheduleList(containerId,pubs,limit=null){
+ const target=$(containerId);if(!target)return;
+ const rows=[...pubs].filter(pub=>pub.status==='Scheduled').sort((a,b)=>new Date(a.scheduled_at||0)-new Date(b.scheduled_at||0));
+ const selected=limit?rows.slice(0,limit):rows;
+ target.innerHTML=selected.map(pub=>{
+  const project=projects.find(x=>x.id===pub.project_id);if(!project)return '';
+  const d=pub.scheduled_at?new Date(pub.scheduled_at):null;
+  const day=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-IN',{day:'2-digit'}):'--';
+  const month=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-IN',{month:'short'}).toUpperCase():'TBD';
+  const time=d&&!Number.isNaN(d.getTime())?d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):'Time not set';
+  const dateLabel=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Date not set';
+  return `<div class="schedule-item"><div class="schedule-date"><strong>${day}</strong><span>${month}</span></div><div class="schedule-info"><h4>${esc(project.project_code)} · ${esc(project.title)}</h4><p>${esc(channels.find(c=>c.id===project.channel_id)?.name||'Channel')} · ${esc(pub.format||'Publication')} · ${dateLabel}</p></div><div class="schedule-time">${time}<br><span class="tag publishing">Scheduled</span></div></div>`;
+ }).join('')||'<div class="empty">No upcoming scheduled releases.</div>';
+}
+function renderProjectCards(containerId,list){
+ const target=$(containerId);if(!target)return;
+ target.innerHTML=list.map(p=>{
+  const score=progressFor(p);
+  const barColor=score===100?'#48d597':score>=76?'#62a9ee':score>=51?'#d9ad54':score>=26?'#e9a23b':'#ef7777';
+  const warning=statusWarning(p);
+  const pubClass=p.publishing_status==='Published'?'published':p.publishing_status==='Scheduled'?'publishing':'';
+  return `<article class="project-card"><div class="project-top"><div class="project-identity"><span class="project-code">${esc(p.project_code)}</span><h4>${esc(p.title)}</h4>${warning?`<small class="project-warning">⚠ ${esc(warning)}</small>`:''}</div><div class="project-tags"><span class="tag production">${esc(p.production_status)}</span><span class="tag ${pubClass}">${esc(p.publishing_status)}</span></div></div><div class="project-track"><div class="track-meta"><span>WORKFLOW COMPLETION</span><strong>${score}%</strong></div><div class="progress"><span style="width:${score}%;background:${barColor};color:${barColor}"></span></div></div><div class="project-controls"><label><small>PRODUCTION PHASE</small><select data-prod="${p.id}">${['Not confirmed','Planned','In Production','Completed'].map(v=>`<option ${p.production_status===v?'selected':''}>${v}</option>`).join('')}</select></label><label><small>PUBLISHING STATE</small><select data-pub="${p.id}">${['Pending','Scheduled','Published'].map(v=>`<option ${p.publishing_status===v?'selected':''}>${v}</option>`).join('')}</select></label></div></article>`;
+ }).join('')||'<div class="empty">No projects found for this selection.</div>';
+ target.querySelectorAll('[data-prod]').forEach(select=>select.onchange=()=>updateProject(select.dataset.prod,{production_status:select.value}));
+ target.querySelectorAll('[data-pub]').forEach(select=>select.onchange=()=>updateProject(select.dataset.pub,{publishing_status:select.value}));
+}
+function renderProjectWorkspace(){
+ const channelId=projectChannelFilter;
+ const status=projectStatusFilter;
+ const list=projects.filter(p=>(channelId==='All'||p.channel_id===channelId)&&(status==='All'||p.production_status===status));
+ renderProjectCards('projectList',list);
+}
+function renderOverview(){
+ const now=Date.now();
+ const scheduled=publications.filter(p=>p.status==='Scheduled'&&p.scheduled_at&&new Date(p.scheduled_at).getTime()>=now);
  $('kChannels').textContent=String(channels.length).padStart(2,'0');
  $('kProjects').textContent=String(projects.length).padStart(2,'0');
- $('kScheduled').textContent=String(projects.filter(p=>p.publishing_status==='Scheduled').length).padStart(2,'0');
- $('kPublished').textContent=String(projects.filter(p=>p.publishing_status==='Published').length).padStart(2,'0');
-
- const channelMeta={
-  'Beyond Frame':{accent:'#35c7ef',kind:'DOCUMENTARY / STORYTELLING',short:'7 projects',art:`<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 72h96M20 72l20-25 12 14 18-28 28 39" opacity=".55"/><circle cx="35" cy="22" r="13"/><circle cx="65" cy="22" r="13"/><path d="M25 38h52l15 13v19H25zM77 45l25-10v25L77 54M41 72V57h20v15"/><path d="M27 9h16M57 9h16"/></svg>`,
-   quick:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="11" r="7"/><circle cx="28" cy="11" r="7"/><path d="M7 21h23l5 5v8H7zM30 24l7-4v12l-7-4"/></svg>`},
-  'Chinnu Kids World':{accent:'#e85bc6',kind:'KIDS / ANIMATION',short:'1 project',art:`<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M16 65a44 44 0 0 1 88 0M26 65a34 34 0 0 1 68 0M38 65a22 22 0 0 1 44 0" stroke-width="6"/><circle cx="93" cy="18" r="9" fill="#ffd76a" stroke="#ffd76a"/><path d="M18 20l3-7 3 7 7 3-7 3-3 7-3-7-7-3z"/></svg>`,
-   quick:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 30a15 15 0 0 1 30 0M9 30a11 11 0 0 1 22 0M14 30a6 6 0 0 1 12 0" stroke-width="3"/><circle cx="32" cy="8" r="4" fill="currentColor" stroke="none"/></svg>`},
-  'KathaVerse Studios':{accent:'#ae91ff',kind:'MYTHOLOGY / CINEMATIC',short:'6 projects',art:`<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M13 75h94M24 75V42l36-25 36 25v33M36 75V48h48v27M50 75V55h20v20M18 42h84M60 7l5 9h-10z"/><path d="M42 39h36M48 31h24"/><path d="M60 6l4 7 8 2-6 5 1 8-7-4-7 4 1-8-6-5 8-2z" opacity=".7"/></svg>`,
-   quick:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 33h30M9 33V16l11-9 11 9v17M15 33V20h10v13M20 4l3 5h-6z"/><path d="M20 2l2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z"/></svg>`}
- };
- const channelArt=(name,quick=false)=>{const m=channelMeta[name];return m?(quick?m.quick:m.art):'<svg viewBox="0 0 40 40"><path d="M5 20h30M20 5v30"/></svg>'};
- const channelColor=name=>channelMeta[name]?.accent||'#55bfd8';
- $('channelCards').innerHTML=channels.filter(c=>filter==='All'||c.name===filter).map((c,i)=>{
-   const meta=channelMeta[c.name]||{accent:'#55bfd8',kind:'CREATIVE CHANNEL'};
-   const count=projects.filter(p=>p.channel_id===c.id).length;
-   const completed=projects.filter(p=>p.channel_id===c.id&&p.production_status==='Completed').length;
-   return `<div class="channel" style="--channel-accent:${meta.accent}">
-     <div class="channel-top"><span class="channel-kicker">CHANNEL NODE 0${i+1} / ${esc(meta.kind)}</span><span class="channel-status">ACTIVE NODE</span></div>
-     <div class="channel-visual">${channelArt(c.name)}<span class="visual-caption">CHANNEL IDENTITY</span></div>
-     <h3>${esc(c.name)}</h3><p>${esc(c.desc||'')}</p>
-     <div class="channel-foot"><span>REGISTERED PROJECTS</span><strong>${String(count).padStart(2,'0')} &nbsp;·&nbsp; ${String(completed).padStart(2,'0')} COMPLETE</strong></div>
-   </div>`;
- }).join('')||'<div class="empty">No channel nodes in this view.</div>';
- $('quickChannels').innerHTML=channels.map(c=>{
-   const count=projects.filter(p=>p.channel_id===c.id).length;
-   const accent=channelColor(c.name);
-   return `<button class="quick-channel ${filter===c.name?'active':''}" data-filter="${esc(c.name)}" style="--channel-accent:${accent}">
-     <span class="quick-logo">${channelArt(c.name,true)}</span>
-     <span class="quick-channel-text"><strong>${esc(c.name)}</strong><small>${count} ${count===1?'Project':'Projects'}</small></span><span class="quick-chevron">›</span>
-   </button>`;
- }).join('');
- document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
- const scheduledPublications=publications.filter(p=>p.status==='Scheduled').length;
- $('opsScheduled').textContent=String(scheduledPublications).padStart(2,'0');
- $('opsProduction').textContent=String(projects.filter(p=>p.production_status==='In Production').length).padStart(2,'0');
- $('opsPlanned').textContent=String(projects.filter(p=>p.production_status==='Planned').length).padStart(2,'0');
- $('accountEmail').textContent=user?.email||'Signed-in Studio Nexus account';
-
- $('projectList').innerHTML=selected.map(p=>{
-   const score=progressFor(p);
-   const barColor=score===100?'#48d597':score>=76?'#62a9ee':score>=51?'#d9ad54':score>=26?'#e9a23b':'#ef7777';
-   const warning=statusWarning(p);
-   const pubClass=p.publishing_status==='Published'?'published':p.publishing_status==='Scheduled'?'publishing':'';
-   return `<article class="project-card">
-     <div class="project-top">
-       <div class="project-identity"><span class="project-code">${esc(p.project_code)}</span><h4>${esc(p.title)}</h4>${warning?`<small class="project-warning">⚠ ${esc(warning)}</small>`:''}</div>
-       <div class="project-tags"><span class="tag production">${esc(p.production_status)}</span><span class="tag ${pubClass}">${esc(p.publishing_status)}</span></div>
-     </div>
-     <div class="project-track"><div class="track-meta"><span>WORKFLOW COMPLETION</span><strong>${score}%</strong></div><div class="progress"><span style="width:${score}%;background:${barColor};color:${barColor}"></span></div></div>
-     <div class="project-controls">
-       <label><small>PRODUCTION PHASE</small><select data-prod="${p.id}">${['Not confirmed','Planned','In Production','Completed'].map(v=>`<option ${p.production_status===v?'selected':''}>${v}</option>`).join('')}</select></label>
-       <label><small>PUBLISHING STATE</small><select data-pub="${p.id}">${['Pending','Scheduled','Published'].map(v=>`<option ${p.publishing_status===v?'selected':''}>${v}</option>`).join('')}</select></label>
-     </div>
-   </article>`;
- }).join('')||'<div class="empty">No projects in this view.</div>';
-
- document.querySelectorAll('[data-prod]').forEach(s=>s.onchange=()=>updateProject(s.dataset.prod,{production_status:s.value}));
- document.querySelectorAll('[data-pub]').forEach(s=>s.onchange=()=>updateProject(s.dataset.pub,{publishing_status:s.value}));
- const pubs=publications.filter(pub=>{const p=projects.find(x=>x.id===pub.project_id);return p&&(filter==='All'||channels.find(c=>c.id===p.channel_id)?.name===filter)});
- $('scheduleList').innerHTML=pubs.map(pub=>{
-   const p=projects.find(x=>x.id===pub.project_id);
-   const d=pub.scheduled_at?new Date(pub.scheduled_at):null;
-   const day=d?d.toLocaleDateString('en-IN',{day:'2-digit'}):'--';
-   const month=d?d.toLocaleDateString('en-IN',{month:'short'}).toUpperCase():'TBD';
-   const time=d?d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):'Time not set';
-   const dateLabel=d?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Date not set';
-   const statusClass=pub.status==='Published'?'published':'publishing';
-   return `<div class="schedule-item"><div class="schedule-date"><strong>${day}</strong><span>${month}</span></div><div class="schedule-info"><h4>${esc(p.project_code)} · ${esc(p.title)}</h4><p>${esc(pub.format)} &nbsp; / &nbsp; ${dateLabel}</p></div><div class="schedule-time">${time}<br><span class="tag ${statusClass}">${esc(pub.status)}</span></div></div>`;
- }).join('')||'<div class="empty">No upcoming releases recorded for this channel.</div>';
+ $('kProduction').textContent=String(projects.filter(p=>p.production_status==='In Production').length).padStart(2,'0');
+ $('kUpcoming').textContent=String(scheduled.length).padStart(2,'0');
+ const active=projects.filter(p=>p.production_status==='In Production');
+ $('overviewProductionList').innerHTML=active.length?active.map(p=>`<div class="summary-row"><div class="summary-row-main"><strong>${esc(p.project_code)} · ${esc(p.title)}</strong><small>${esc(channels.find(c=>c.id===p.channel_id)?.name||'Channel')} · ${esc(p.publishing_status||'Pending')}</small></div><span class="summary-meta">${Math.round(progressFor(p))}%</span></div>`).join(''):'<div class="empty">No projects are currently in production.</div>';
+ renderScheduleList('overviewReleaseList',scheduled,4);
 }
+function renderChannelWorkspace(){
+ const channel=channels.find(c=>c.id===activeChannelId);if(!channel)return;
+ const list=getChannelProjects(channel.id),pubs=getChannelPublications(channel.id);
+ $('channelWorkspaceTitle').textContent=channel.name;
+ $('channelWorkspaceDesc').textContent=channel.desc||'Channel workspace';
+ $('channelWorkspaceHandle').textContent=channel.handle||'';
+ const upcoming=pubs.filter(pub=>pub.status==='Scheduled'&&pub.scheduled_at&&new Date(pub.scheduled_at).getTime()>=Date.now());
+ const counts=[['PROJECTS',list.length],['IN PRODUCTION',list.filter(p=>p.production_status==='In Production').length],['UPCOMING RELEASES',upcoming.length],['PUBLISHED',list.filter(p=>p.publishing_status==='Published').length]];
+ $('channelSummaryKpis').innerHTML=counts.map(([label,value])=>`<div class="yt-kpi"><small>${label}</small><strong>${ytFmt(value)}</strong></div>`).join('');
+ const recent=[...list].sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||''))).slice(0,5);
+ $('channelOverviewProjects').innerHTML=recent.length?recent.map(p=>`<div class="summary-row"><div class="summary-row-main"><strong>${esc(p.project_code)} · ${esc(p.title)}</strong><small>${esc(p.production_status)} · ${esc(p.publishing_status)}</small></div><span class="summary-meta">${Math.round(progressFor(p))}%</span></div>`).join(''):'<div class="empty">No projects are registered for this channel.</div>';
+ renderScheduleList('channelOverviewReleases',upcoming,5);
+}
+function render(){
+ $('accountEmail').textContent=user?.email||'Signed-in Studio Nexus account';
+ $('quickChannels').innerHTML=channels.map(c=>{
+  const count=getChannelProjects(c.id).length;
+  const inProduction=getChannelProjects(c.id).filter(p=>p.production_status==='In Production').length;
+  return `<button class="quick-channel ${activeChannelId===c.id&&activeView==='channelWorkspaceView'?'active':''}" data-channel-open="${esc(c.id)}"><span class="quick-logo">${c.name==='Beyond Frame'?'▶':c.name==='Chinnu Kids World'?'✿':'✦'}</span><span class="quick-channel-text"><strong>${esc(c.name)}</strong><small>${count} projects · ${inProduction} active</small></span><span class="quick-chevron">›</span></button>`;
+ }).join('');
+ const select=$('projectChannelFilter'),old=select.value;
+ select.innerHTML='<option value="All">All channels</option>'+channels.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+ select.value=channels.some(c=>c.id===old)?old:projectChannelFilter;
+ projectChannelFilter=select.value;
+ renderOverview();renderProjectWorkspace();
+ renderScheduleList('scheduleList',publications);
+ if(activeChannelId)renderChannelWorkspace();
+ document.querySelectorAll('.rail-link[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===activeView));
+ document.querySelectorAll('.quick-channel[data-channel-open]').forEach(button=>button.classList.toggle('active',button.dataset.channelOpen===activeChannelId&&activeView==='channelWorkspaceView'));
+}
+
 async function updateProject(id,patch){
   const current=projects.find(p=>p.id===id);
   if(!current)return;
