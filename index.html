@@ -48,8 +48,16 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 <p class="muted">Sign in with your email and password. Only authenticated users can open the dashboard and load cloud records.</p>
 <label>Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email">
 <label>Password</label><input id="password" type="password" placeholder="At least 8 characters" autocomplete="current-password">
-<button class="btn primary" id="signIn">Sign in</button><button class="btn" id="signUp">Create account</button>
+<button class="btn primary" id="signIn">Sign in</button><button class="btn" id="signUp">Create account</button><button class="btn" id="forgotPassword">Forgot password?</button>
 <div id="authMsg" class="note"></div>
+</section>
+<section id="recovery" class="auth hidden">
+<h2>Set a new password</h2>
+<p class="muted">Enter a new password for your Creator HQ account.</p>
+<label>New password</label><input id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+<label>Confirm new password</label><input id="confirmPassword" type="password" placeholder="Enter the password again" autocomplete="new-password">
+<button class="btn primary" id="saveNewPassword">Save new password</button>
+<div id="recoveryMsg" class="note"></div>
 </section>
 <section id="app" class="hidden">
 <div class="toolbar"><button class="active" data-filter="All">All channels</button><button data-filter="Beyond Frame">Beyond Frame</button><button data-filter="Chinnu Kids World">Chinnu Kids World</button><button data-filter="KathaVerse Studios">KathaVerse Studios</button><span style="flex:1"></span><button id="refresh">Refresh</button><button id="signOut">Sign out</button></div>
@@ -102,7 +110,7 @@ const schedules=[
  ['CKW-001','Main video (16:9)','2026-12-06T18:30:00+05:30'],
  ['CKW-001','Short (9:16)','2026-12-08T18:30:00+05:30']
 ];
-function show(id){if(id==='app'&&!user)id='auth';['setup','auth','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function show(id){if(id==='app'&&!user)id='auth';['setup','auth','recovery','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function msg(id,text,cls=''){ $(id).textContent=text;$(id).className='note '+cls; }
 function connect(){
  const url=localStorage.getItem('chq_url')||DEFAULT_SUPABASE_URL,key=localStorage.getItem('chq_key')||DEFAULT_SUPABASE_KEY;
@@ -116,9 +124,9 @@ function connect(){
    chqClient=window.supabase.createClient(url,key);$('connection').textContent='CONNECTING';
    chqClient.auth.getUser().then(({data,error})=>{
      if(error && error.name!=='AuthSessionMissingError'){msg('setupMsg','Supabase connection error: '+error.message,'error');show('setup');$('connection').textContent='CONNECTION ERROR';return}
-     user=data?.user||null;user?loadData():show('auth');
+     user=data?.user||null;if(window.location.hash.includes('type=recovery')){show('recovery')}else{user?loadData():show('auth')}
    }).catch(e=>{msg('setupMsg','Connection error: '+(e.message||String(e)),'error');show('setup');$('connection').textContent='CONNECTION ERROR'});
-   chqClient.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)loadData();else show('auth')});
+   chqClient.auth.onAuthStateChange((event,session)=>{user=session?.user||null;if(event==='PASSWORD_RECOVERY'){show('recovery');return}if(user)loadData();else show('auth')});
  } catch(e) {
    show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');$('connection').textContent='CONNECTION ERROR';
  }
@@ -129,6 +137,24 @@ $('signIn').onclick=async()=>{
  if(!email||!password){msg('authMsg','Enter your email and password.','error');return}
  const {error}=await chqClient.auth.signInWithPassword({email,password});
  msg('authMsg',error?error.message:'Signed in. Loading your dashboard...',error?'error':'success');
+};
+$('forgotPassword').onclick=async()=>{
+ const email=$('email').value.trim();
+ if(!email){msg('authMsg','Enter your email address first.','error');return}
+ const redirectTo=window.location.origin+window.location.pathname;
+ const {error}=await chqClient.auth.resetPasswordForEmail(email,{redirectTo});
+ msg('authMsg',error?'Could not send recovery email: '+error.message:'Password recovery email sent. Open its link to set a new password.',error?'error':'success');
+};
+$('saveNewPassword').onclick=async()=>{
+ const password=$('newPassword').value,confirm=$('confirmPassword').value;
+ if(password.length<8){msg('recoveryMsg','Use a password with at least 8 characters.','error');return}
+ if(password!==confirm){msg('recoveryMsg','The passwords do not match.','error');return}
+ const {error}=await chqClient.auth.updateUser({password});
+ if(error){msg('recoveryMsg','Could not update password: '+error.message,'error');return}
+ msg('recoveryMsg','Password updated. You can now open your dashboard.','success');
+ await chqClient.auth.signOut();
+ show('auth');
+ msg('authMsg','Password updated. Sign in with your new password.','success');
 };
 $('signUp').onclick=async()=>{
  const email=$('email').value.trim(),password=$('password').value;
