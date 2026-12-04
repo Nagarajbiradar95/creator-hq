@@ -27,7 +27,7 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
 <p class="muted">Enter your Supabase project URL and publishable key. These are browser-safe settings. Never enter a secret key or database password.</p>
 <label>Supabase Project URL</label><input id="projectUrl" placeholder="https://your-project.supabase.co" autocomplete="url">
 <label>Supabase Publishable Key</label><input id="publishableKey" placeholder="sb_publishable_..." autocomplete="off">
-<button class="btn primary" id="saveConfig" onclick="alert('Button click works')">Connect</button>
+<button class="btn primary" id="saveConfig" >Connect</button>
 <p class="note">The publishable key is designed for browser use. Database access is protected by your Row Level Security policies.</p>
 <div id="setupMsg" class="note"></div>
 </section>
@@ -107,7 +107,7 @@ function connect(){
    show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');$('connection').textContent='CONNECTION ERROR';
  }
 }
-$('saveConfig').onclick=()=>{alert('Connect button is working');try{let u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k){msg('setupMsg','Enter a valid project URL and publishable key.','error');return}localStorage.setItem('chq_url',u);localStorage.setItem('chq_key',k);connect()}catch(e){msg('setupMsg','Setup error: '+(e.message||String(e)),'error')}};
+$('saveConfig').onclick=()=>{try{let u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k){msg('setupMsg','Enter a valid project URL and publishable key.','error');return}localStorage.setItem('chq_url',u);localStorage.setItem('chq_key',k);connect()}catch(e){msg('setupMsg','Setup error: '+(e.message||String(e)),'error')}};
 $('signIn').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Signed in. Loading dashboard...',error?'error':'success')};
 $('signUp').onclick=async()=>{const {error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'Account request sent. Check your email if confirmation is enabled.',error?'error':'success')};
 $('signOut').onclick=()=>supabase.auth.signOut();
