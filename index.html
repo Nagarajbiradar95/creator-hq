@@ -575,8 +575,17 @@ main{max-width:1880px;padding:14px 22px 34px}
         <section class="ig-panel">
           <div class="ig-head">
             <div><div class="ig-eyebrow">BEYONDKATHA · WEEKEND PLANNER</div><h2>Weekend workboard</h2><p id="igWeekendRange">Your Saturday and Sunday content plan.</p></div>
-            <span class="ig-pill"><i></i> TRACKER ACTIVE</span>
+            <span class="ig-pill" id="igConnectionPill"><i></i> CHECKING ACCOUNT</span>
           </div>
+          <section class="ig-card" id="igAccountPanel" style="margin-bottom:16px">
+            <div class="ig-card-head"><div><h3>Instagram account connection</h3><p class="ig-muted">Connect your professional BeyondKatha account to import profile and recent media.</p></div><span class="ig-muted" id="igAccountName">Not connected</span></div>
+            <div class="ig-actions">
+              <button class="ig-btn primary" id="igConnectAccount">Connect Instagram</button>
+              <button class="ig-btn" id="igSyncAccount" disabled>↻ Sync Instagram</button>
+              <button class="ig-btn" id="igDisconnectAccount" disabled>Disconnect</button>
+            </div>
+            <p class="ig-note" id="igConnectionMessage" role="status" aria-live="polite">Connection status will load when Instagram Studio opens. Use an Instagram Business or Creator account.</p>
+          </section>
           <div class="ig-overview">
             <div class="ig-stat"><small>WEEKEND TASKS DONE</small><strong id="igTasksDone">0 / 0</strong></div>
             <div class="ig-stat"><small>POSTS IN THE PLAN</small><strong id="igPostsPlanned">0</strong></div>
@@ -607,7 +616,7 @@ main{max-width:1880px;padding:14px 22px 34px}
                 <label class="full">NOTES (OPTIONAL)<textarea id="igPostNotes" maxlength="1000" placeholder="Asset location, cover text, collaboration notes…"></textarea></label>
               </form>
               <div class="ig-actions"><button class="ig-btn primary" id="igSavePost" type="button">Save to Instagram planner</button><button class="ig-btn" id="igClearPost" type="button">Clear form</button></div>
-              <div class="ig-note">Instagram publishing and Insights are not connected yet. This planner saves your schedule and lets you enter results manually. Meta API sync can be added after the BeyondKatha account is authorized.</div>
+              <div class="ig-note">This planner tracks content and imports profile/media details after account authorization. Direct publishing and Instagram Insights reporting are not enabled in this integration yet.</div>
             </section>
           </div>
           <section class="ig-card" style="margin-top:16px">
@@ -1386,9 +1395,59 @@ function renderInstagramStudio(){
  }).join(''):'<div class="ig-empty">No Instagram posts yet. Add your first Reel or post using the planner above.</div>';
  renderInstagramOverview();
 }
+let instagramAccountState={connected:false,accounts:[]};
+function igConnectionMessage(text,kind=''){const el=$('igConnectionMessage');if(el){el.textContent=text;el.className='ig-note'+(kind?' '+kind:'');}}
+function renderInstagramConnection(){
+ const connected=!!instagramAccountState.connected,accounts=instagramAccountState.accounts||[];
+ $('igConnectionPill').innerHTML='<i></i> '+(connected?'ACCOUNT CONNECTED':'NOT CONNECTED');
+ $('igAccountName').textContent=connected?(accounts.map(a=>'@'+(a.username||'Instagram account')).join(', ')||'Connected'):'Not connected';
+ $('igConnectAccount').textContent=connected?'Reconnect Instagram':'Connect Instagram';
+ $('igSyncAccount').disabled=!connected;$('igDisconnectAccount').disabled=!connected;
+}
+async function refreshInstagramConnection(){
+ if(!user||!chqClient)return;
+ igConnectionMessage('Checking Instagram connection…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'status'}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  instagramAccountState={connected:!!data?.connected,accounts:data?.accounts||[]};renderInstagramConnection();
+  igConnectionMessage(instagramAccountState.connected?'Connected. Use Sync Instagram to import your profile and recent media.':'No Instagram account connected yet. Connect your professional Business or Creator account. ',instagramAccountState.connected?'success':'');
+ }catch(e){igConnectionMessage('Could not check Instagram connection: '+(e.message||String(e)),'error');}
+}
+$('igConnectAccount').onclick=async()=>{
+ const btn=$('igConnectAccount');btn.disabled=true;igConnectionMessage('Preparing Instagram authorization…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'start'}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  if(!data?.authorization_url)throw new Error('Instagram authorization URL was not returned.');
+  const authUrl=new URL(data.authorization_url);
+  if(authUrl.origin!=='https://www.instagram.com')throw new Error('Unexpected Instagram authorization destination.');
+  window.location.assign(authUrl.toString());
+ }catch(e){igConnectionMessage('Could not start Instagram connection: '+(e.message||String(e)),'error');btn.disabled=false;}
+};
+$('igSyncAccount').onclick=async()=>{
+ const btn=$('igSyncAccount');btn.disabled=true;igConnectionMessage('Syncing Instagram profile and recent media…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'sync'}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  instagramAccountState={connected:!!data?.connected,accounts:data?.accounts||instagramAccountState.accounts};renderInstagramConnection();
+  igConnectionMessage('Instagram sync completed. Imported '+(data?.media_imported??data?.imported_count??0)+' media item(s).','success');
+  await loadInstagramWorkspaceData(false);renderInstagramStudio();
+ }catch(e){igConnectionMessage('Instagram sync failed: '+(e.message||String(e)),'error');}
+ finally{btn.disabled=!instagramAccountState.connected;}
+};
+$('igDisconnectAccount').onclick=async()=>{
+ if(!confirm('Disconnect Instagram from Studio Nexus? Imported media and planner posts will remain saved.'))return;
+ const btn=$('igDisconnectAccount');btn.disabled=true;igConnectionMessage('Disconnecting Instagram…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'disconnect'}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  instagramAccountState={connected:false,accounts:[]};renderInstagramConnection();igConnectionMessage('Instagram disconnected.','success');
+ }catch(e){igConnectionMessage('Could not disconnect Instagram: '+(e.message||String(e)),'error');btn.disabled=false;}
+};
 async function openInstagramStudio(){
- try{await loadInstagramWorkspaceData(true);renderInstagramStudio();}
- catch(e){$('igWeekendTasks').innerHTML='<div class="ig-empty">Could not load Instagram planner: '+esc(e.message||String(e))+'</div>';}
+ renderInstagramConnection();
+ await Promise.allSettled([refreshInstagramConnection(),(async()=>{try{await loadInstagramWorkspaceData(true);renderInstagramStudio();}catch(e){$('igWeekendTasks').innerHTML='<div class="ig-empty">Could not load Instagram planner: '+esc(e.message||String(e))+'</div>';}})()]);
 }
 $('igReloadTasks').onclick=async()=>{try{await loadInstagramWorkspaceData(true);renderInstagramStudio();}catch(e){alert('Could not refresh Instagram tasks: '+e.message)}};
 $('igAddTask').onclick=async()=>{
