@@ -591,6 +591,7 @@ main{max-width:1880px;padding:14px 22px 34px}
             <div class="ig-stat"><small>REELS TRACKED</small><strong id="igReelsTracked">0</strong></div>
             <div class="ig-stat"><small>TOTAL REEL VIEWS</small><strong id="igTotalViews">0</strong></div>
             <div class="ig-stat"><small>PLANNED POSTS</small><strong id="igPostsPlanned">0</strong></div>
+            <div class="ig-stat"><small>PUBLISHED POSTS</small><strong id="igPostsPublished">0</strong></div>
           </div>
           <p class="ig-note" id="igInsightsNote">Connect and sync your Instagram Professional account to load current insights. Metrics that Meta does not provide will remain blank rather than being shown as zero.</p>
             <section class="ig-card">
@@ -611,7 +612,14 @@ main{max-width:1880px;padding:14px 22px 34px}
             </section>
           </div>
           <section class="ig-card" style="margin-top:16px">
-            <div class="ig-card-head"><div><h3>Instagram content tracker</h3><p class="ig-muted">See ideas, work in progress, scheduled posts and published content.</p></div><span class="ig-muted" id="igPostCount">0 posts</span></div>
+            <div class="ig-card-head"><div><h3>Instagram content tracker</h3><p class="ig-muted">Filter by project to see its planned and published Reels and performance.</p></div><span class="ig-muted" id="igPostCount">0 posts</span></div>
+            <div class="ig-form" style="margin:10px 0 14px"><label class="full">FILTER BY PROJECT<select id="igProjectFilter"><option value="all">All projects</option><option value="">Independent Instagram content</option></select></label></div>
+            <div class="ig-overview" id="igProjectMetrics" style="margin:0 0 14px">
+              <div class="ig-stat"><small>PROJECT POSTS</small><strong id="igProjectPostCount">0</strong></div>
+              <div class="ig-stat"><small>PROJECT VIEWS</small><strong id="igProjectViews">—</strong></div>
+              <div class="ig-stat"><small>PROJECT COMMENTS</small><strong id="igProjectComments">0</strong></div>
+              <div class="ig-stat"><small>PROJECT LIKES</small><strong id="igProjectLikes">0</strong></div>
+            </div>
             <div id="igPostList" class="ig-post-list"><div class="ig-empty">No Instagram posts have been added yet.</div></div>
           </section>
         </section>
@@ -1366,17 +1374,31 @@ function renderInstagramStudio(){
  $('igFollowers').textContent=followers?followers.toLocaleString('en-IN'):'—';
  $('igReelsTracked').textContent=String(reels.length);
  $('igTotalViews').textContent=measuredReels.length?views.toLocaleString('en-IN'):'—';
- $('igPostsPlanned').textContent=String(instagramPosts.filter(p=>p.status==='Scheduled'||p.status==='Ready').length);
- $('igPostCount').textContent=instagramPosts.length+' post'+(instagramPosts.length===1?'':'s');
+ const plannedCount=instagramPosts.filter(p=>['Idea','In Production','Ready','Scheduled'].includes(p.status)).length;
+ const publishedCount=instagramPosts.filter(p=>p.status==='Published').length;
+ $('igPostsPlanned').textContent=String(plannedCount);
+ $('igPostsPublished').textContent=String(publishedCount);
  const projectOptions='<option value="">Independent Instagram content</option>'+projects.map(p=>`<option value="${esc(p.id)}">${esc(p.project_code)} · ${esc(p.title)}</option>`).join('');
  const projectSelect=$('igPostProject'),oldProject=projectSelect.value;projectSelect.innerHTML=projectOptions;
  if(igPrefillProjectId&&projects.some(p=>p.id===igPrefillProjectId))projectSelect.value=igPrefillProjectId;else if(projects.some(p=>p.id===oldProject))projectSelect.value=oldProject;
  if(igPrefillProjectId){const proj=projects.find(p=>p.id===igPrefillProjectId);if(proj&&!$('igPostTitle').value)$('igPostTitle').value=proj.title;}
- $('igPostList').innerHTML=instagramPosts.length?instagramPosts.map(p=>{
+ const filter=$('igProjectFilter'),previousFilter=filter.value;
+ filter.innerHTML='<option value="all">All projects</option>'+projectOptions;
+ if(previousFilter==='all'||previousFilter===''||projects.some(p=>p.id===previousFilter))filter.value=previousFilter;else filter.value='all';
+ const selectedProject=filter.value;
+ const visiblePosts=instagramPosts.filter(p=>selectedProject==='all'||(selectedProject===''?!p.project_id:p.project_id===selectedProject));
+ const projectHasMetrics=visiblePosts.some(p=>p.metrics_updated_at);
+ const sumField=key=>visiblePosts.reduce((sum,p)=>sum+Number(p[key]||0),0);
+ $('igProjectPostCount').textContent=String(visiblePosts.length);
+ $('igProjectViews').textContent=projectHasMetrics?sumField('views').toLocaleString('en-IN'):'—';
+ $('igProjectComments').textContent=sumField('comments').toLocaleString('en-IN');
+ $('igProjectLikes').textContent=sumField('likes').toLocaleString('en-IN');
+ $('igPostCount').textContent=visiblePosts.length+' post'+(visiblePosts.length===1?'':'s');
+ $('igPostList').innerHTML=visiblePosts.length?visiblePosts.map(p=>{
   const project=projects.find(x=>x.id===p.project_id),status=p.status||'Idea',cls=status==='Published'?'published':status==='Scheduled'?'scheduled':'';
   const stamp=status==='Published'&&p.published_at?'Published '+igDateTime(p.published_at):p.scheduled_at?'Scheduled '+igDateTime(p.scheduled_at):'No date set';
   const metrics=[['views',p.views],['reach',p.reach],['likes',p.likes],['comments',p.comments],['shares',p.shares],['saves',p.saves]];
-  return `<article class="ig-post" data-ig-post="${esc(p.id)}"><div class="ig-post-top"><div><div class="ig-post-title">${esc(p.title)}</div><div class="ig-post-meta">${esc(p.content_type||'Reel')} · ${esc(project?project.project_code+' · '+project.title:'Independent content')}<br>${esc(stamp)}${p.instagram_url?' · <a href="'+esc(p.instagram_url)+'" target="_blank" rel="noopener noreferrer">Open on Instagram</a>':''}</div></div><span class="ig-status ${cls}">${esc(status)}</span></div><details><summary>Update status, schedule and insights</summary><div class="ig-form" style="margin-top:10px"><label>STATUS<select data-ig-post-status="${esc(p.id)}">${['Idea','In Production','Ready','Scheduled','Published'].map(v=>`<option ${status===v?'selected':''}>${v}</option>`).join('')}</select></label><label>DATE &amp; TIME<input data-ig-post-date="${esc(p.id)}" type="datetime-local" value="${p.scheduled_at?igISTDateTimeInput(p.scheduled_at):''}"></label><label class="full">INSTAGRAM URL<input data-ig-post-url="${esc(p.id)}" type="url" value="${esc(p.instagram_url||'')}" placeholder="https://www.instagram.com/reel/…"></label></div><div class="ig-metrics">${metrics.map(([key,value])=>`<label class="ig-form" style="display:block"><span style="color:#91a8bd;font-size:10px;font-weight:800">${key.toUpperCase()}</span><input type="number" min="0" step="1" data-ig-metric="${key}" data-post-id="${esc(p.id)}" value="${Number(value||0)}"></label>`).join('')}</div><div class="ig-actions"><button class="ig-btn primary" data-ig-save-post="${esc(p.id)}">Save updates</button></div></details></article>`;
+  return `<article class="ig-post" data-ig-post="${esc(p.id)}"><div class="ig-post-top"><div><div class="ig-post-title">${esc(p.title)}</div><div class="ig-post-meta">${esc(p.content_type||'Reel')} · ${esc(project?project.project_code+' · '+project.title:'Independent content')}<br>${esc(stamp)}${p.instagram_url?' · <a href="'+esc(p.instagram_url)+'" target="_blank" rel="noopener noreferrer">Open on Instagram</a>':''}</div></div><span class="ig-status ${cls}">${esc(status)}</span></div><details><summary>Update status, schedule and insights</summary><div class="ig-form" style="margin-top:10px"><label>STATUS<select data-ig-post-status="${esc(p.id)}">${['Idea','In Production','Ready','Scheduled','Published'].map(v=>`<option ${status===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="full">SOURCE PROJECT<select data-ig-post-project="${esc(p.id)}">${'<option value="">Independent Instagram content</option>'+projects.map(x=>`<option value="${esc(x.id)}" ${p.project_id===x.id?'selected':''}>${esc(x.project_code)} · ${esc(x.title)}</option>`).join('')}</select></label><label>DATE &amp; TIME<input data-ig-post-date="${esc(p.id)}" type="datetime-local" value="${p.scheduled_at?igISTDateTimeInput(p.scheduled_at):''}"></label><label class="full">INSTAGRAM URL<input data-ig-post-url="${esc(p.id)}" type="url" value="${esc(p.instagram_url||'')}" placeholder="https://www.instagram.com/reel/…"></label></div><div class="ig-metrics">${metrics.map(([key,value])=>`<label class="ig-form" style="display:block"><span style="color:#91a8bd;font-size:10px;font-weight:800">${key.toUpperCase()}</span><input type="number" min="0" step="1" data-ig-metric="${key}" data-post-id="${esc(p.id)}" value="${Number(value||0)}"></label>`).join('')}</div><div class="ig-actions"><button class="ig-btn primary" data-ig-save-post="${esc(p.id)}">Save updates</button></div></details></article>`;
  }).join(''):'<div class="ig-empty">No Instagram posts yet. Add your first Reel or post using the planner above.</div>';
  renderInstagramOverview();
 }
@@ -1443,6 +1465,7 @@ async function openInstagramStudio(){
  await Promise.allSettled([refreshInstagramConnection(),(async()=>{try{await loadInstagramWorkspaceData();renderInstagramStudio();}catch(e){igConnectionMessage('Could not load Instagram planner: '+(e.message||String(e)),'error');}})()]);
 }
 $('igReloadTasks').onclick=async()=>{try{await loadInstagramWorkspaceData(true);renderInstagramStudio();}catch(e){alert('Could not refresh Instagram tasks: '+e.message)}};
+$('igProjectFilter').onchange=()=>renderInstagramStudio();
 $('igSavePost').onclick=async()=>{
  const title=$('igPostTitle').value.trim();if(!title){alert('Enter a post title.');return;}
  const status=$('igPostStatus').value,scheduledLocal=$('igPostSchedule').value;
@@ -1456,9 +1479,9 @@ $('igClearPost').onclick=()=>{$('igPostForm').reset();igPrefillProjectId=null;};
 document.addEventListener('click',async event=>{
  const save=event.target.closest('[data-ig-save-post]');if(!save)return;
  const id=save.dataset.igSavePost,card=save.closest('[data-ig-post]');if(!card)return;
- const status=card.querySelector('[data-ig-post-status]').value,local=card.querySelector('[data-ig-post-date]').value,url=card.querySelector('[data-ig-post-url]').value.trim();
+ const status=card.querySelector('[data-ig-post-status]').value,local=card.querySelector('[data-ig-post-date]').value,url=card.querySelector('[data-ig-post-url]').value.trim(),projectId=card.querySelector('[data-ig-post-project]').value||null;
  const metrics={};card.querySelectorAll('[data-ig-metric]').forEach(input=>metrics[input.dataset.igMetric]=Math.max(0,Number(input.value||0)));
- const patch={status,scheduled_at:igInputToISO(local),instagram_url:url||null,views:metrics.views,reach:metrics.reach,likes:metrics.likes,comments:metrics.comments,shares:metrics.shares,saves:metrics.saves,metrics_updated_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+ const patch={status,project_id:projectId,scheduled_at:igInputToISO(local),instagram_url:url||null,views:metrics.views,reach:metrics.reach,likes:metrics.likes,comments:metrics.comments,shares:metrics.shares,saves:metrics.saves,metrics_updated_at:new Date().toISOString(),updated_at:new Date().toISOString()};
  if(status==='Published')patch.published_at=instagramPosts.find(p=>p.id===id)?.published_at||new Date().toISOString();
  save.disabled=true;const {error}=await chqClient.from('instagram_posts').update(patch).eq('id',id).eq('user_id',user.id);
  if(error){alert('Could not save Instagram post: '+error.message);save.disabled=false;return;}
