@@ -1421,7 +1421,7 @@ $('igConnectAccount').onclick=async()=>{
   if(error)throw error;if(data?.error)throw new Error(data.error);
   if(!data?.authorization_url)throw new Error('Instagram authorization URL was not returned.');
   const authUrl=new URL(data.authorization_url);
-  if(authUrl.origin!=='https://www.instagram.com')throw new Error('Unexpected Instagram authorization destination.');
+  if(!(authUrl.origin==='https://www.facebook.com'&&authUrl.pathname==='/dialog/oauth'))throw new Error('Unexpected Instagram authorization destination.');
   window.location.assign(authUrl.toString());
  }catch(e){igConnectionMessage('Could not start Instagram connection: '+(e.message||String(e)),'error');btn.disabled=false;}
 };
