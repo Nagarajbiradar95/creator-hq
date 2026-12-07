@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio Nexus</title>
+<title>Creator HQ</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
  onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';s.onerror=function(){window.__supabaseLoadError=true;};document.head.appendChild(s);})()"></script>
 <style>
@@ -45,7 +45,7 @@ main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;g
   cursor: not-allowed !important;
 }
 
-/* === STUDIO NEXUS | FUTURISTIC MISSION CONTROL === */
+/* === CREATOR HQ | FUTURISTIC MISSION CONTROL === */
 :root{
   --bg:#070b12;--panel:#0d1521;--panel2:#111d2b;--line:#203448;
   --gold:#d9ad54;--gold-soft:#a98543;--cyan:#36c5df;--cyan-soft:#1d839d;
@@ -349,17 +349,70 @@ main{max-width:1880px;padding:14px 22px 34px}
 @media(max-width:850px){.ig-grid{grid-template-columns:1fr}.ig-head{flex-direction:column}.ig-overview{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ig-overview{grid-template-columns:1fr 1fr}.ig-task{grid-template-columns:minmax(0,1fr) 112px}.ig-form{grid-template-columns:1fr}.ig-form label.full{grid-column:auto}.ig-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ig-overview-box{align-items:flex-start;flex-direction:column}}
 
+
+/* CREATOR HQ · MIDNIGHT MINIMAL · TOP NAVIGATION */
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c232d;--line:#303946;--gold:#aeb8c4;--gold-soft:#8994a3;--cyan:#aeb8c4;--cyan-soft:#7d8998;--muted:#9aa5b1;--text:#edf1f5;--green:#66c59a;--red:#e47c82;--blue:#91a9c4;--violet:#aaa1c7}
+body{background:#0d1117;color:#edf1f5}
+header{max-width:1880px;padding:14px 22px 8px}
+.brand{border:1px solid #303946;border-radius:12px;background:#11161d;box-shadow:none}
+.brand-art-scroll{overflow:hidden}
+.brand-art{min-width:0;width:100%;height:64px;aspect-ratio:auto;display:flex;align-items:center;padding:0 18px;background:#11161d}
+.brand-art-image{display:none}
+.brand-art:before{content:"CREATOR HQ";color:#f0f3f6;font-size:20px;font-weight:800;letter-spacing:.16em}
+.status{position:static;margin-left:auto;width:auto;height:auto;padding:7px 11px;border:1px solid #385b4c;border-radius:7px;background:#14231c;box-shadow:none;color:#a7e2c2;font-size:10px;letter-spacing:.08em}
+.status svg{width:15px;height:15px}.status .signal-dot{width:7px;height:7px}
+main{max-width:1880px;padding:10px 22px 36px}
+.mission-shell{display:block;max-width:none}
+.main-workspace{min-width:0}
+.mission-rail.left-rail{position:static;display:flex;flex-direction:column;gap:9px;max-height:none;overflow:visible;margin:0 0 16px;padding:11px 12px;border:1px solid #303946;border-radius:12px;background:#121820;box-shadow:none}
+.mission-rail.left-rail .rail-heading{display:none}
+.mission-rail.left-rail .rail-nav{display:flex;flex-wrap:wrap;gap:5px;padding:0;border:0}
+.mission-rail.left-rail .rail-link{width:auto;min-height:36px;padding:9px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b9c2cc;font-size:11px}
+.mission-rail.left-rail .rail-link:hover{background:#202833;border-color:#3a4654;color:#fff}
+.mission-rail.left-rail .rail-link.active{background:#29323d;border-color:#536171;box-shadow:none;color:#fff}
+.mission-rail.left-rail .rail-icon{width:auto;color:#b9c2cc;font-size:15px}
+.mission-rail.left-rail .rail-divider,.mission-rail.left-rail .rail-subhead{display:none}
+.mission-rail.left-rail .quick-channel-list{display:flex;flex-wrap:wrap;gap:6px}
+.mission-rail.left-rail .quick-channel{width:auto;min-width:0;padding:7px 10px;border:1px solid #303946;border-radius:8px;background:#171e27;box-shadow:none}
+.mission-rail.left-rail .quick-channel.active,.mission-rail.left-rail .quick-channel:hover{border-color:#687789;background:#222c38;box-shadow:none}
+.mission-rail.left-rail .quick-channel-text strong{font-size:10px}
+.mission-rail.left-rail .quick-channel-text small{font-size:9px}
+.mission-rail.right-ops{display:none!important}
+.control-deck,.stat,.channel,.project-card,.summary-panel,.ig-panel,.ig-card,.schedule-item,.auth,.card{background:#161b22;border:1px solid #303946;box-shadow:none}
+.control-deck{border-radius:12px;padding:16px}
+.control-deck:before,.control-deck:after,.stat:after,.channel:before,.channel:after{display:none}
+.eyebrow,.micro-label,.sectionhead h2{color:#aeb8c4}
+.eyebrow:before{background:#aeb8c4;box-shadow:none}
+.deck-head h2{color:#f0f3f6}
+.sync-meta{background:#11161d;border-color:#303946;color:#aeb8c4}
+.live-led{background:#66c59a;box-shadow:none}
+.toolbar button,.btn,.ig-btn{background:#202833;border:1px solid #3a4654;color:#e1e6eb;box-shadow:none}
+.toolbar button.active,.primary,.ig-btn.primary{background:#34404d;border-color:#778596;color:#fff;box-shadow:none}
+.channel{border-color:#303946;border-radius:10px}
+.channel:before{background:#8994a3;box-shadow:none}
+.channel-status,.tag,.ig-pill{background:#202833;border-color:#3a4654;color:#d5dce3}
+.project-card{border-radius:10px}
+.project-card:hover{border-color:#667382;transform:none}
+.project-code,.rail-heading,.rail-subhead,.ig-eyebrow{color:#b4bec9}
+.project-track .progress{background:#303946}
+.schedule-date{background:#202833;border-color:#46515e;color:#e0e5eb}
+.ig-stat{background:#1b222c;border-color:#303946}
+.ig-stat strong,.stat strong{color:#f0f3f6}
+.ig-post{background:#1b222c;border-color:#303946}
+input,select,textarea,.project-controls select,.ig-form input,.ig-form select,.ig-form textarea{background:#0f141b!important;border-color:#3a4654!important;color:#edf1f5!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #aeb8c4;outline-offset:2px}
+@media(max-width:760px){header{padding:10px 10px 6px}main{padding:8px 10px 28px}.mission-rail.left-rail{padding:9px}.mission-rail.left-rail .rail-nav{gap:4px}.mission-rail.left-rail .rail-link{padding:8px 9px;font-size:10px}.mission-rail.left-rail .quick-channel{padding:6px 8px}.brand-art{height:54px;padding:0 12px}.brand-art:before{font-size:17px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <div class="brand-art-scroll" aria-label="Studio Nexus header. Swipe horizontally on small screens to view the full banner.">
+    <div class="brand-art-scroll" aria-label="Creator HQ dashboard header.">
       <div class="brand-art">
-        <img class="brand-art-image" src="studio-nexus-approved-header.png" alt="Studio Nexus, The Creator Command Centre, owned and managed by Nagaraj Patil. Plan, create, produce and publish. Nexus online.">
+        <img class="brand-art-image" src="studio-nexus-approved-header.png" alt="Creator HQ · Master Production Command Centre">
         <span class="status offline" id="connection" role="status" aria-live="polite">
           <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M10 23h8M10 23l4-18 4 18M7 10a10 10 0 0 0 0 9M21 10a10 10 0 0 1 0 9M3.5 6.5a15 15 0 0 0 0 16M24.5 6.5a15 15 0 0 1 0 16"/></svg>
-          <span class="status-label">NEXUS OFFLINE</span><span class="signal-dot"></span>
+          <span class="status-label">CLOUD OFFLINE</span><span class="signal-dot"></span>
         </span>
       </div>
     </div>
@@ -367,7 +420,7 @@ main{max-width:1880px;padding:14px 22px 34px}
 </header>
 <main>
 <section id="setup" class="auth">
-<h2>Connect your Studio Nexus</h2>
+<h2>Connect your Creator HQ</h2>
 <p class="muted">Enter your Supabase project URL and publishable key. These are browser-safe settings. Never enter a secret key or database password.</p>
 <label>Supabase Project URL</label><input id="projectUrl" placeholder="https://your-project.supabase.co" autocomplete="url">
 <label>Supabase Publishable Key</label><input id="publishableKey" placeholder="sb_publishable_..." autocomplete="off">
@@ -688,8 +741,9 @@ let activeView='overviewView',activeChannelId=null,activeChannelTab='overview',p
 const defaults=[
  {name:'Beyond Frame',slug:'beyond-frame',handle:'@BeyondFrameUncovered',desc:'English documentaries, history, science and motivational stories'},
  {name:'Chinnu Kids World',slug:'chinnu-kids-world',handle:'',desc:'Kannada kids animation with Mittu and Chukki'},
- {name:'KathaVerse Studios',slug:'kathaverse-studios',handle:'@KathaVerseAnimations',desc:'Indian mythology animation in premium theatrical 3D'}
-, {name:'BeyondKatha Instagram',slug:'beyondkatha-instagram',handle:'@beyondkathastudio',desc:'Instagram Reels and posts for the BeyondKatha account'}
+ {name:'KathaVerse Studios',slug:'kathaverse-studios',handle:'@KathaVerseAnimations',desc:'Indian mythology animation in premium theatrical 3D'},
+ {name:'Nammuru Stories',slug:'nammuru-stories',handle:'@NammaOoruCreations',desc:'Karnataka village life, culture and nostalgic stories'},
+ {name:'BeyondKatha Instagram',slug:'beyondkatha-instagram',handle:'@beyondkathastudio',desc:'Instagram Reels and posts for the BeyondKatha account'}
 ];
 const seed=[
  ['beyond-frame','BF-001','Chhatrapati Shivaji Maharaj’s Great Escape from Agra','Completed','Published',100,'Published'],
@@ -727,7 +781,7 @@ function connect(){
    show('setup');msg('setupMsg','Supabase library did not load. Refresh this page or try another browser/network. No settings were lost.','error');setConnectionStatus('offline','NEXUS OFFLINE');return;
  }
  try {
-   chqClient=window.supabase.createClient(url,key);setConnectionStatus('syncing','NEXUS SYNCING');
+   chqClient=window.supabase.createClient(url,key);setConnectionStatus('syncing','SYNCING CLOUD');
    const recoveryRequested =
      new URLSearchParams(window.location.search).get('recovery')==='1' ||
      new URLSearchParams(window.location.search).get('type')==='recovery' ||
@@ -837,7 +891,7 @@ async function loadData(){
    const rows=schedules.map(s=>{const p=projects.find(p=>p.project_code===s[0]);return {project_id:p.id,format:s[1],scheduled_at:s[2],status:'Scheduled'}});
    r=await chqClient.from('project_publications').insert(rows).select();if(r.error)throw r.error;publications=r.data||[];
   }
-  setConnectionStatus('online','NEXUS ONLINE');$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();setAppView('overviewView');show('app');await refreshYouTubeStatus();
+  setConnectionStatus('online','CLOUD CONNECTED');$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();setAppView('overviewView');show('app');await refreshYouTubeStatus();
   try{await loadInstagramWorkspaceData(true);renderInstagramOverview();}catch(igErr){console.warn('Instagram planner data could not be loaded:',igErr);}
   try{const syncResult=await chqClient.functions.invoke('youtube-integration',{body:{action:'sync_my_publishing_status'}});if(!syncResult.error&&!syncResult.data?.error)await refreshPublishingBoardData();}catch(e){console.warn('Initial YouTube publish-state sync skipped:',e);}
  }catch(e){setConnectionStatus('offline','NEXUS OFFLINE');alert('Could not load cloud data: '+e.message+'\nCheck that the SQL setup completed and you are signed in.') }
@@ -1141,7 +1195,7 @@ function render(){
  $('quickChannels').innerHTML=channels.map(c=>{
   const count=getChannelProjects(c.id).length;
   const inProduction=getChannelProjects(c.id).filter(p=>p.production_status==='In Production').length;
-  return `<button class="quick-channel ${activeChannelId===c.id&&activeView==='channelWorkspaceView'?'active':''}" data-channel-open="${esc(c.id)}"><span class="quick-logo">${c.name==='Beyond Frame'?'▶':c.name==='Chinnu Kids World'?'✿':'✦'}</span><span class="quick-channel-text"><strong>${esc(c.name)}</strong><small>${count} projects · ${inProduction} active</small></span><span class="quick-chevron">›</span></button>`;
+  return `<button class="quick-channel ${activeChannelId===c.id&&activeView==='channelWorkspaceView'?'active':''}" data-channel-open="${esc(c.id)}"><span class="quick-logo">${c.name==='Beyond Frame'?'▶':c.name==='Chinnu Kids World'?'✿':c.name==='Nammuru Stories'?'⌂':c.name==='BeyondKatha Instagram'?'◎':'✦'}</span><span class="quick-channel-text"><strong>${esc(c.name)}</strong><small>${count} projects · ${inProduction} active</small></span><span class="quick-chevron">›</span></button>`;
  }).join('');
  const select=$('projectChannelFilter'),old=select.value;
  select.innerHTML='<option value="All">All channels</option>'+channels.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
@@ -1392,7 +1446,7 @@ function renderInstagramStudio(){
  const sumField=key=>visiblePosts.reduce((sum,p)=>sum+Number(p[key]||0),0);
  $('igProjectPostCount').textContent=String(visiblePosts.length);
  $('igProjectViews').textContent=projectHasMetrics?sumField('views').toLocaleString('en-IN'):'—';
- $('igProjectComments').textContent=sumField('comments').toLocaleString('en-IN');
+ $('igProjectComments').textContent=projectHasMetrics?sumField('comments').toLocaleString('en-IN'):'—';
  $('igProjectLikes').textContent=sumField('likes').toLocaleString('en-IN');
  $('igPostCount').textContent=visiblePosts.length+' post'+(visiblePosts.length===1?'':'s');
  $('igPostList').innerHTML=visiblePosts.length?visiblePosts.map(p=>{
