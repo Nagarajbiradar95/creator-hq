@@ -1428,10 +1428,12 @@ $('igConnectAccount').onclick=async()=>{
 $('igSyncAccount').onclick=async()=>{
  const btn=$('igSyncAccount');btn.disabled=true;igConnectionMessage('Syncing Instagram profile and recent media…');
  try{
-  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'sync'}});
+  const account=instagramAccountState.accounts?.[0];
+  if(!account?.id)throw new Error('No connected Instagram account ID was found. Refresh the connection status and try again.');
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'sync',connection_id:account.id}});
   if(error)throw error;if(data?.error)throw new Error(data.error);
-  instagramAccountState={connected:!!data?.connected,accounts:data?.accounts||instagramAccountState.accounts};renderInstagramConnection();
-  igConnectionMessage('Instagram sync completed. Imported '+(data?.media_imported??data?.imported_count??0)+' media item(s).','success');
+  await refreshInstagramConnection();
+  igConnectionMessage('Instagram sync completed. Imported '+(data?.imported_media??0)+' of '+(data?.fetched_media??0)+' media item(s).','success');
   await loadInstagramWorkspaceData(false);renderInstagramStudio();
  }catch(e){igConnectionMessage('Instagram sync failed: '+(e.message||String(e)),'error');}
  finally{btn.disabled=!instagramAccountState.connected;}
@@ -1440,7 +1442,9 @@ $('igDisconnectAccount').onclick=async()=>{
  if(!confirm('Disconnect Instagram from Studio Nexus? Imported media and planner posts will remain saved.'))return;
  const btn=$('igDisconnectAccount');btn.disabled=true;igConnectionMessage('Disconnecting Instagram…');
  try{
-  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'disconnect'}});
+  const account=instagramAccountState.accounts?.[0];
+  if(!account?.id)throw new Error('No connected Instagram account ID was found. Refresh the connection status and try again.');
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'disconnect',connection_id:account.id}});
   if(error)throw error;if(data?.error)throw new Error(data.error);
   instagramAccountState={connected:false,accounts:[]};renderInstagramConnection();igConnectionMessage('Instagram disconnected.','success');
  }catch(e){igConnectionMessage('Could not disconnect Instagram: '+(e.message||String(e)),'error');btn.disabled=false;}
