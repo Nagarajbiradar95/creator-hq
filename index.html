@@ -570,11 +570,11 @@ main{max-width:1880px;padding:14px 22px 34px}
       <!-- INSTAGRAM STUDIO / WEEKEND PLANNER -->
       <section class="app-view" id="instagramStudioView">
         <div class="page-head">
-          <div><div class="eyebrow">SOCIAL CONTENT WORKSPACE</div><h2>Instagram Studio</h2><p>Plan weekend work and track BeyondKatha Reels and posts in one place.</p></div>
+          <div><div class="eyebrow">SOCIAL CONTENT WORKSPACE</div><h2>Instagram Studio</h2><p>Track BeyondKatha followers, Reel performance and planned posts in one place.</p></div>
         </div>
         <section class="ig-panel">
           <div class="ig-head">
-            <div><div class="ig-eyebrow">BEYONDKATHA · WEEKEND PLANNER</div><h2>Weekend workboard</h2><p id="igWeekendRange">Your Saturday and Sunday content plan.</p></div>
+            <div><div class="ig-eyebrow">BEYONDKATHA · PERFORMANCE</div><h2>Instagram performance</h2><p>Account growth, Reel views and content planning.</p></div>
             <span class="ig-pill" id="igConnectionPill"><i></i> CHECKING ACCOUNT</span>
           </div>
           <section class="ig-card" id="igAccountPanel" style="margin-bottom:16px">
@@ -587,21 +587,12 @@ main{max-width:1880px;padding:14px 22px 34px}
             <p class="ig-note" id="igConnectionMessage" role="status" aria-live="polite">Connection status will load when Instagram Studio opens. Use an Instagram Business or Creator account.</p>
           </section>
           <div class="ig-overview">
-            <div class="ig-stat"><small>WEEKEND TASKS DONE</small><strong id="igTasksDone">0 / 0</strong></div>
-            <div class="ig-stat"><small>POSTS IN THE PLAN</small><strong id="igPostsPlanned">0</strong></div>
-            <div class="ig-stat"><small>NEXT INSTAGRAM POST</small><strong id="igNextPost">—</strong></div>
+            <div class="ig-stat"><small>FOLLOWERS</small><strong id="igFollowers">—</strong></div>
+            <div class="ig-stat"><small>REELS TRACKED</small><strong id="igReelsTracked">0</strong></div>
+            <div class="ig-stat"><small>TOTAL REEL VIEWS</small><strong id="igTotalViews">0</strong></div>
+            <div class="ig-stat"><small>PLANNED POSTS</small><strong id="igPostsPlanned">0</strong></div>
           </div>
-          <div class="ig-grid">
-            <section class="ig-card">
-              <div class="ig-card-head"><div><h3>Weekend checklist</h3><p class="ig-muted">A reusable Saturday and Sunday workflow.</p></div><button class="ig-btn" id="igReloadTasks">↻ Refresh</button></div>
-              <div id="igWeekendTasks"><div class="ig-empty">Loading weekend tasks…</div></div>
-              <div class="ig-form" style="margin-top:14px">
-                <label class="full">ADD A TASK<input id="igNewTaskTitle" maxlength="140" placeholder="Example: Prepare Reel cover and caption"></label>
-                <label>DAY<select id="igNewTaskDay"><option value="sat">Saturday</option><option value="sun">Sunday</option></select></label>
-                <label>CATEGORY<select id="igNewTaskCategory"><option>Planning</option><option>Editing</option><option>Design</option><option>Caption & hashtags</option><option>Publishing</option><option>Engagement</option><option>Analytics</option></select></label>
-              </div>
-              <div class="ig-actions"><button class="ig-btn primary" id="igAddTask">＋ Add task</button></div>
-            </section>
+          <p class="ig-note" id="igInsightsNote">Connect and sync your Instagram Professional account to load current insights. Metrics that Meta does not provide will remain blank rather than being shown as zero.</p>
             <section class="ig-card">
               <div class="ig-card-head"><div><h3>Plan an Instagram post</h3><p class="ig-muted">Link Reels to an existing YouTube project when relevant.</p></div></div>
               <form id="igPostForm" class="ig-form">
@@ -1353,17 +1344,13 @@ async function ensureInstagramWeekendPlan(range){
  const {error}=await chqClient.from('instagram_tasks').upsert(rows,{onConflict:'user_id,weekend_start,template_key',ignoreDuplicates:true});
  if(error)throw error;
 }
-async function loadInstagramWorkspaceData(seedChecklist=false){
+async function loadInstagramWorkspaceData(){
  if(!user||!chqClient)return;
- instagramWeekend=igWeekendRange();
- if(seedChecklist)await ensureInstagramWeekendPlan(instagramWeekend);
- const [taskResult,postResult]=await Promise.all([
-  chqClient.from('instagram_tasks').select('*').eq('weekend_start',instagramWeekend.start).order('task_date').order('created_at'),
-  chqClient.from('instagram_posts').select('*').order('scheduled_at',{ascending:false}).order('created_at',{ascending:false})
- ]);
- if(taskResult.error)throw taskResult.error;if(postResult.error)throw postResult.error;
- instagramTasks=taskResult.data||[];instagramPosts=postResult.data||[];
+ const postResult=await chqClient.from('instagram_posts').select('*').order('scheduled_at',{ascending:false}).order('created_at',{ascending:false});
+ if(postResult.error)throw postResult.error;
+ instagramTasks=[];instagramPosts=postResult.data||[];
 }
+
 function igTaskCounts(){const done=instagramTasks.filter(t=>t.status==='Done').length;return {done,total:instagramTasks.length};}
 function renderInstagramOverview(){
  const el=$('igOverviewSummary');if(!el)return;
@@ -1371,18 +1358,15 @@ function renderInstagramOverview(){
  el.textContent=`BeyondKatha · ${c.done}/${c.total} weekend tasks done · ${planned} post(s) scheduled`;
 }
 function renderInstagramStudio(){
- const range=instagramWeekend||igWeekendRange();
- $('igWeekendRange').textContent=igWeekendLabel(range)+' · Weekend tasks are saved to your Studio Nexus account.';
- const c=igTaskCounts();$('igTasksDone').textContent=c.done+' / '+c.total;
- const postCount=instagramPosts.length;$('igPostsPlanned').textContent=String(instagramPosts.filter(p=>p.status==='Scheduled'||p.status==='Ready').length);
- const next=[...instagramPosts].filter(p=>p.scheduled_at&&p.status==='Scheduled').sort((a,b)=>new Date(a.scheduled_at)-new Date(b.scheduled_at))[0];
- $('igNextPost').textContent=next?new Date(next.scheduled_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'}):'—';
- $('igPostCount').textContent=postCount+' post'+(postCount===1?'':'s');
- const byDay=[{key:'sat',label:'Saturday',date:range.sat},{key:'sun',label:'Sunday',date:range.sun}];
- $('igWeekendTasks').innerHTML=byDay.map(day=>{
-  const date=igDateIso(day.date),tasks=instagramTasks.filter(t=>t.task_date===date);
-  return `<div class="ig-task-day"><h4>${day.label} · ${day.date.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'})}</h4>${tasks.length?tasks.map(t=>`<div class="ig-task"><div><strong>${esc(t.task_title)}</strong><small>${esc(t.category||'Planning')}${t.template_key?' · Weekly template':''}</small></div><select data-ig-task-status="${esc(t.id)}" aria-label="Task status"><option ${t.status==='To do'?'selected':''}>To do</option><option ${t.status==='In progress'?'selected':''}>In progress</option><option ${t.status==='Done'?'selected':''}>Done</option></select></div>`).join(''):'<div class="ig-empty">No tasks for this day.</div>'}</div>`;
- }).join('');
+ const account=instagramAccountState.accounts?.[0]||{};
+ const followers=Number(account.followers_count||0);
+ const reels=instagramPosts.filter(p=>(p.content_type||'').toLowerCase()==='reel'&&p.status==='Published');
+ const views=reels.reduce((sum,p)=>sum+Number(p.views||0),0);
+ $('igFollowers').textContent=followers?followers.toLocaleString('en-IN'):'—';
+ $('igReelsTracked').textContent=String(reels.length);
+ $('igTotalViews').textContent=views.toLocaleString('en-IN');
+ $('igPostsPlanned').textContent=String(instagramPosts.filter(p=>p.status==='Scheduled'||p.status==='Ready').length);
+ $('igPostCount').textContent=instagramPosts.length+' post'+(instagramPosts.length===1?'':'s');
  const projectOptions='<option value="">Independent Instagram content</option>'+projects.map(p=>`<option value="${esc(p.id)}">${esc(p.project_code)} · ${esc(p.title)}</option>`).join('');
  const projectSelect=$('igPostProject'),oldProject=projectSelect.value;projectSelect.innerHTML=projectOptions;
  if(igPrefillProjectId&&projects.some(p=>p.id===igPrefillProjectId))projectSelect.value=igPrefillProjectId;else if(projects.some(p=>p.id===oldProject))projectSelect.value=oldProject;
@@ -1434,7 +1418,7 @@ $('igSyncAccount').onclick=async()=>{
   if(error)throw error;if(data?.error)throw new Error(data.error);
   await refreshInstagramConnection();
   igConnectionMessage('Instagram sync completed. Imported '+(data?.imported_media??0)+' of '+(data?.fetched_media??0)+' media item(s).','success');
-  await loadInstagramWorkspaceData(false);renderInstagramStudio();
+  await loadInstagramWorkspaceData();renderInstagramStudio();
  }catch(e){
   let detail=e.message||String(e);
   try{if(e.context?.clone){const payload=await e.context.clone().json();if(payload?.error)detail=payload.error;}}catch(_){}
@@ -1455,19 +1439,9 @@ $('igDisconnectAccount').onclick=async()=>{
 };
 async function openInstagramStudio(){
  renderInstagramConnection();
- await Promise.allSettled([refreshInstagramConnection(),(async()=>{try{await loadInstagramWorkspaceData(true);renderInstagramStudio();}catch(e){$('igWeekendTasks').innerHTML='<div class="ig-empty">Could not load Instagram planner: '+esc(e.message||String(e))+'</div>';}})()]);
+ await Promise.allSettled([refreshInstagramConnection(),(async()=>{try{await loadInstagramWorkspaceData();renderInstagramStudio();}catch(e){igConnectionMessage('Could not load Instagram planner: '+(e.message||String(e)),'error');}})()]);
 }
 $('igReloadTasks').onclick=async()=>{try{await loadInstagramWorkspaceData(true);renderInstagramStudio();}catch(e){alert('Could not refresh Instagram tasks: '+e.message)}};
-$('igAddTask').onclick=async()=>{
- const title=$('igNewTaskTitle').value.trim();if(!title){alert('Enter a task title first.');return;}
- const range=instagramWeekend||igWeekendRange(),day=$('igNewTaskDay').value,taskDate=new Date(range.sat);if(day==='sun')taskDate.setUTCDate(taskDate.getUTCDate()+1);
- const {error}=await chqClient.from('instagram_tasks').insert({user_id:user.id,weekend_start:range.start,task_date:igDateIso(taskDate),task_title:title,category:$('igNewTaskCategory').value,status:'To do'});
- if(error){alert('Could not save task: '+error.message);return;}
- $('igNewTaskTitle').value='';await loadInstagramWorkspaceData(false);renderInstagramStudio();
-};
-document.addEventListener('change',async event=>{
- const task=event.target.closest('[data-ig-task-status]');if(task){const {error}=await chqClient.from('instagram_tasks').update({status:task.value,updated_at:new Date().toISOString()}).eq('id',task.dataset.igTaskStatus).eq('user_id',user.id);if(error){alert('Could not update task: '+error.message);return;}await loadInstagramWorkspaceData(false);renderInstagramStudio();}
-});
 $('igSavePost').onclick=async()=>{
  const title=$('igPostTitle').value.trim();if(!title){alert('Enter a post title.');return;}
  const status=$('igPostStatus').value,scheduledLocal=$('igPostSchedule').value;
