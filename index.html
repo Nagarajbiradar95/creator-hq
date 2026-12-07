@@ -1361,10 +1361,11 @@ function renderInstagramStudio(){
  const account=instagramAccountState.accounts?.[0]||{};
  const followers=Number(account.followers_count||0);
  const reels=instagramPosts.filter(p=>(p.content_type||'').toLowerCase()==='reel'&&p.status==='Published');
- const views=reels.reduce((sum,p)=>sum+Number(p.views||0),0);
+ const measuredReels=reels.filter(p=>p.metrics_updated_at);
+ const views=measuredReels.reduce((sum,p)=>sum+Number(p.views||0),0);
  $('igFollowers').textContent=followers?followers.toLocaleString('en-IN'):'—';
  $('igReelsTracked').textContent=String(reels.length);
- $('igTotalViews').textContent=views.toLocaleString('en-IN');
+ $('igTotalViews').textContent=measuredReels.length?views.toLocaleString('en-IN'):'—';
  $('igPostsPlanned').textContent=String(instagramPosts.filter(p=>p.status==='Scheduled'||p.status==='Ready').length);
  $('igPostCount').textContent=instagramPosts.length+' post'+(instagramPosts.length===1?'':'s');
  const projectOptions='<option value="">Independent Instagram content</option>'+projects.map(p=>`<option value="${esc(p.id)}">${esc(p.project_code)} · ${esc(p.title)}</option>`).join('');
