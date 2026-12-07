@@ -1435,7 +1435,11 @@ $('igSyncAccount').onclick=async()=>{
   await refreshInstagramConnection();
   igConnectionMessage('Instagram sync completed. Imported '+(data?.imported_media??0)+' of '+(data?.fetched_media??0)+' media item(s).','success');
   await loadInstagramWorkspaceData(false);renderInstagramStudio();
- }catch(e){igConnectionMessage('Instagram sync failed: '+(e.message||String(e)),'error');}
+ }catch(e){
+  let detail=e.message||String(e);
+  try{if(e.context?.clone){const payload=await e.context.clone().json();if(payload?.error)detail=payload.error;}}catch(_){}
+  igConnectionMessage('Instagram sync failed: '+detail,'error');
+ }
  finally{btn.disabled=!instagramAccountState.connected;}
 };
 $('igDisconnectAccount').onclick=async()=>{
