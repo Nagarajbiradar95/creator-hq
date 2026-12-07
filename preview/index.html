@@ -3,64 +3,1649 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator HQ | Dashboard Preview</title>
+<title>Creator HQ | Dark Studio Bento Preview</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+ onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';s.onerror=function(){window.__supabaseLoadError=true;};document.head.appendChild(s);})()"></script>
 <style>
-:root{color-scheme:light;--bg:#f3f5f9;--surface:#fff;--surface2:#f7f9fc;--line:#e1e6ef;--text:#202b3c;--muted:#718096;--blue:#3478df;--blue2:#2563c7;--green:#21865d;--amber:#9b6a1b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px #24344a0a}
-.top{max-width:1440px;margin:auto;min-height:70px;padding:0 28px;display:flex;align-items:center;gap:30px}
-.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#76a9f4,#2864c5);display:grid;place-items:center;color:white;font-weight:900;font-size:17px}.brand strong{font-size:15px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-nav{display:flex;align-items:center;gap:5px;flex:1;overflow:auto}nav a{color:#66758a;text-decoration:none;padding:9px 12px;border-radius:9px;white-space:nowrap;font-size:12px;font-weight:650}nav a.active{background:#eaf1fd;color:#245db4}nav a:hover{color:#245db4;background:#f1f5fb}
-.top-right{display:flex;align-items:center;gap:10px;white-space:nowrap}.preview{font-size:10px;color:#80591c;background:#fff7e8;border:1px solid #f0dfbd;border-radius:30px;padding:5px 9px}.avatar{width:30px;height:30px;border-radius:50%;background:#e7eef9;color:#315e9f;display:grid;place-items:center;font-size:11px;font-weight:800}
-main{max-width:1440px;margin:auto;padding:30px 28px 60px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.intro h1{font-size:27px;letter-spacing:-.04em;margin:5px 0}.intro p{margin:0;color:var(--muted);font-size:13px}.date{color:var(--muted);font-size:11px}
-.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 13px;border-radius:9px;font-size:11px;font-weight:700}.btn.primary{background:var(--blue2);border-color:var(--blue2);color:white}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:25px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px #26364d08}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.ico{width:29px;height:29px;border-radius:9px;background:#edf3fd;color:#3478df;display:grid;place-items:center;font-size:15px}.stat strong{display:block;font-size:25px;line-height:1.2;margin:12px 0 4px;letter-spacing:-.03em;color:#1e293b}.stat small{color:#8592a5;font-size:10px}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}.section-title h2{font-size:14px;margin:0;letter-spacing:-.01em}.section-title a{font-size:11px;color:var(--blue);text-decoration:none}
-.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.channel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 2px 8px #26364d08}.channel-icon{width:39px;height:39px;flex:0 0 auto;border-radius:11px;background:#edf3fd;color:#2f6fca;display:grid;place-items:center;font-size:18px}.channel h3{font-size:13px;margin:1px 0 3px}.channel p{font-size:11px;color:var(--muted);margin:0}.channel .meta{font-size:10px;color:#8995a7;margin-top:9px}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:15px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px #26364d08}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel-head h3{font-size:13px;margin:0}.pill{font-size:9px;color:#2863b8;background:#edf3fd;padding:4px 8px;border-radius:20px}
-.project{display:grid;grid-template-columns:minmax(0,1fr) 110px 82px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #edf0f5}.project:first-of-type{border-top:0}.project-code{color:var(--blue);font-size:9px;font-weight:800;letter-spacing:.12em}.project h4{font-size:12px;margin:3px 0}.project p{font-size:10px;color:var(--muted);margin:0}.status{font-size:10px;color:#19734f;background:#e8f6ef;border-radius:20px;padding:5px 8px;justify-self:start}.status.pending{color:#93651b;background:#fff5df}.progress{height:5px;border-radius:9px;background:#e9edf4;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:var(--blue);border-radius:9px}.project .percent{font-size:10px;color:var(--muted);text-align:right}
-.schedule{display:grid;gap:9px}.event{display:grid;grid-template-columns:47px 1fr;gap:11px;padding:10px;border:1px solid #e7ebf2;border-radius:10px;background:#fbfcfe}.event-date{background:#edf3fd;border-radius:8px;display:grid;place-content:center;text-align:center;color:#2d63b4}.event-date b{font-size:17px;line-height:1.1}.event-date span{font-size:8px;text-transform:uppercase;letter-spacing:.12em}.event h4{font-size:11px;margin:1px 0 3px}.event p{font-size:10px;color:var(--muted);margin:0}.event .type{font-size:9px;color:#3478df;margin-top:5px}
-.note{margin-top:18px;border:1px dashed #d4dce8;border-radius:10px;padding:11px 13px;color:#68778d;font-size:10px;background:#fafbfd}
-@media(max-width:900px){.top{padding:0 16px;gap:15px}.top-right{display:none}main{padding:24px 16px 45px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.channels{grid-template-columns:1fr}.content-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.top{flex-wrap:wrap;padding:12px 14px;gap:10px}.brand{width:100%}nav{width:100%;order:2}main{padding:20px 13px 40px}.intro{align-items:flex-start;flex-direction:column}.intro h1{font-size:23px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.project{grid-template-columns:minmax(0,1fr) 74px}.project .percent{display:none}.panel{padding:14px}}
+:root{--bg:#0b0d12;--panel:#141821;--panel2:#1a202b;--line:#343b49;--gold:#d8ad54;--muted:#9ba5b5;--text:#f4f5f7;--green:#54c69a;--red:#ef7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b1b1c 0,#0b0d12 42%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1880px;margin:auto;padding:18px 22px 12px}
+.brand{position:relative;width:100%;overflow:hidden;border-radius:18px;background:#030508;box-shadow:0 0 24px #d8ad5422}
+.brand-art-scroll{width:100%;overflow-x:auto;overflow-y:hidden;border-radius:18px;scrollbar-width:thin;scrollbar-color:#8a672b #0b0d12}
+.brand-art{position:relative;width:100%;min-width:1000px;aspect-ratio:1671 / 132;overflow:hidden}
+.brand-art-image{display:block;width:100%;height:100%;object-fit:fill}
+.status{position:absolute;top:31%;right:9.3%;width:13.5%;height:40%;display:flex;align-items:center;justify-content:center;gap:clamp(5px,.55vw,9px);padding:3px 5px;border:2px solid #35d77a;border-radius:999px;background:linear-gradient(180deg,#03120b 0%,#04180d 100%);box-shadow:0 0 9px #35d77a,inset 0 0 8px #35d77a22;color:#e2ffec;font-size:clamp(9px,.95vw,16px);font-weight:850;letter-spacing:.025em;white-space:nowrap;line-height:1.1;z-index:2}
+.status svg{width:clamp(17px,2vw,32px);height:clamp(17px,2vw,32px);flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.status .status-label{display:inline-block}
+.status .signal-dot{width:clamp(8px,.95vw,16px);height:clamp(8px,.95vw,16px);border-radius:50%;background:#35ef79;box-shadow:0 0 9px #35ef79;flex:0 0 auto}
+.status.online{border-color:#35d77a;color:#e2ffec}
+.status.syncing{border-color:#e9b64d;color:#ffe1a2;background:#201707;box-shadow:0 0 9px #e9b64d}
+.status.syncing .signal-dot{background:#f5bb4e;box-shadow:0 0 9px #f5bb4e;animation:pulse 1s infinite}
+.status.offline{border-color:#dc6262;color:#ffdede;background:#1c0809;box-shadow:0 0 9px #dc6262}
+.status.offline .signal-dot{background:#ff6868;box-shadow:0 0 9px #ff6868}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+@media(max-width:850px){header{padding:14px 12px 10px}.brand-art{min-width:1000px}.status{font-size:12px}.status svg{width:19px;height:19px}.status .signal-dot{width:8px;height:8px}}
+@media(max-width:520px){header{padding:12px 10px 8px}.brand-art{min-width:1000px}.status{font-size:11px}.status svg{width:17px;height:17px}}
+main{max-width:1200px;margin:auto;padding:10px 20px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 20px}.toolbar button,.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer}.toolbar button.active,.primary{background:#6b5123;border-color:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.channel{border:1px solid var(--gold);background:linear-gradient(150deg,#1b1d20,#121720);border-radius:14px;padding:16px}.channel h3{margin:0 0 4px}.channel p{color:var(--muted);margin:0;font-size:13px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.sectionhead h2{font-size:17px;margin:0}.project{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;align-items:center;padding:13px 0;border-top:1px solid #2b303a}.project:first-child{border-top:0}.project h4{margin:0;font-size:14px}.project small{color:var(--muted)}select,input{background:#0e1219;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}.progress{height:6px;background:#303744;border-radius:10px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--gold)}
+.auth{max-width:480px;margin:40px auto;background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:22px}.auth h2{margin-top:0}.auth input{width:100%;margin:7px 0 12px}.auth .btn{width:100%;margin:5px 0}.hidden{display:none!important}.note{font-size:12px;color:var(--muted)}.warning{color:#f0c875}.error{color:var(--red)}.success{color:var(--green)}.empty{padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.channels{grid-template-columns:1fr}.project{grid-template-columns:1fr 1fr}.project .projectname{grid-column:1/-1}.sectionhead{align-items:flex-start;flex-direction:column}}
+#saveConfig {
+  opacity: 1 !important;
+  cursor: pointer !important;
+  background: #8a6428 !important;
+  color: white !important;
+  border: 2px solid #d8ad54 !important;
+  min-height: 48px;
+}
+#saveConfig:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* === CREATOR HQ | FUTURISTIC MISSION CONTROL === */
+:root{
+  --bg:#070b12;--panel:#0d1521;--panel2:#111d2b;--line:#203448;
+  --gold:#d9ad54;--gold-soft:#a98543;--cyan:#36c5df;--cyan-soft:#1d839d;
+  --muted:#8ea2b8;--text:#edf4fb;--green:#48d597;--red:#f07883;
+  --blue:#62a9ee;--violet:#a48af2;
+}
+body{background:radial-gradient(ellipse at 50% -10%,#12273a 0,#0a111c 34%,#070b12 72%);color:var(--text)}
+main{max-width:1880px;padding:14px 22px 34px}
+#app{display:block}
+.control-deck{position:relative;padding:20px 22px 16px;border:1px solid #254158;border-radius:18px;background:linear-gradient(135deg,#101c2b 0%,#0b1420 58%,#0a111b 100%);box-shadow:0 12px 35px #0008,inset 0 1px #ffffff0b;overflow:hidden}
+.control-deck:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--gold));box-shadow:0 0 18px #36c5df66}
+.control-deck:after{content:"";position:absolute;right:-85px;top:-125px;width:310px;height:240px;border:1px solid #36c5df18;border-radius:50%;box-shadow:0 0 0 18px #36c5df08,0 0 0 38px #36c5df05;pointer-events:none}
+.deck-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.eyebrow,.micro-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6fbdd0;font-weight:800}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan)}
+.deck-head h2{font-size:23px;letter-spacing:.01em;margin:5px 0 2px;font-weight:750}.deck-head p{color:var(--muted);font-size:12px;margin:0}
+.sync-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px;padding:9px 12px;border:1px solid #264459;border-radius:11px;background:#08111caa;color:#9bb2c7;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.live-led{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+#lastSync{font-size:11px;color:#a2b4c8;letter-spacing:0;text-transform:none;border-left:1px solid #294054;padding-left:10px}
+.toolbar{position:relative;z-index:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0;padding-top:14px;border-top:1px solid #263c50}
+.toolbar button,.btn{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.02em;background:#111e2c;border:1px solid #2a4054;color:#c5d3e1;padding:10px 15px;border-radius:9px;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.toolbar button:hover,.btn:hover{border-color:#4e91a8;background:#15283a;transform:translateY(-1px)}
+.toolbar button.active,.primary{background:linear-gradient(135deg,#16384a,#173043);border-color:#43b8d0;color:#e8fbff;box-shadow:inset 0 0 15px #36c5df12,0 0 12px #36c5df10}
+#refresh{border-color:#866b3b;color:#edcf91;background:#211b12}#signOut{background:#171c27;border-color:#39475a}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 25px}
+.stat{position:relative;min-height:125px;padding:16px 17px 14px;border:1px solid #233a4d;border-radius:14px;background:linear-gradient(145deg,#111e2c,#0c1420 78%);box-shadow:0 8px 20px #0004,inset 0 1px #ffffff08;overflow:hidden}
+.stat:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--cyan),transparent 78%);opacity:.8}
+.stat:nth-child(2):after{background:linear-gradient(90deg,var(--gold),transparent 78%)}.stat:nth-child(3):after{background:linear-gradient(90deg,var(--blue),transparent 78%)}.stat:nth-child(4):after{background:linear-gradient(90deg,var(--green),transparent 78%)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.stat small{color:#8fa8bd;font-size:10px;letter-spacing:.16em;font-weight:800}.stat-icon{width:31px;height:31px;display:grid;place-items:center;border:1px solid #285066;border-radius:9px;background:#122738;color:var(--cyan)}.stat:nth-child(2) .stat-icon{color:var(--gold);border-color:#65502e;background:#211c13}.stat:nth-child(3) .stat-icon{color:var(--blue)}.stat:nth-child(4) .stat-icon{color:var(--green);border-color:#245344;background:#10251e}
+.stat-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat strong{display:block;font-size:31px;line-height:1;margin-top:13px;font-weight:780;letter-spacing:.02em;color:#f1f6fb;font-variant-numeric:tabular-nums}.stat-foot{color:#71879d;font-size:10px;margin-top:7px;letter-spacing:.04em}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 12px}.sectionhead h2{font-size:13px;margin:0;letter-spacing:.14em;text-transform:uppercase;color:#d7e5f0}.sectionhead .note{color:#728da5;font-size:10px}
+.sectionhead h2:before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 2px 0;border-radius:2px;background:var(--gold);box-shadow:0 0 8px #d9ad5477;transform:rotate(45deg)}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0}
+.channel{position:relative;min-width:0;padding:17px 18px 15px;border:1px solid #23394c;border-radius:14px;background:linear-gradient(145deg,#111d2b,#0b1420);box-shadow:0 8px 22px #0004;overflow:hidden}
+.channel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--channel-accent,var(--cyan));box-shadow:0 0 12px var(--channel-accent,var(--cyan))}
+.channel:after{content:"";position:absolute;right:-33px;top:-48px;width:130px;height:130px;border:1px solid color-mix(in srgb,var(--channel-accent,var(--cyan)) 22%,transparent);border-radius:50%;box-shadow:0 0 0 12px #ffffff03,0 0 0 26px #ffffff02;pointer-events:none}
+.channel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.channel-kicker{font-size:9px;color:#7894aa;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.channel-status{font-size:9px;color:#a7e6d0;border:1px solid #28654f;background:#10241e;padding:4px 7px;border-radius:20px;letter-spacing:.07em}
+.channel-symbol{font-size:21px;line-height:1;margin-bottom:7px;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--channel-accent,var(--cyan)) 45%,transparent))}
+.channel h3{margin:0 0 5px;font-size:15px;letter-spacing:.01em;color:#edf5fb}.channel p{color:#91a5b8;margin:0;font-size:11px;line-height:1.55;max-width:95%}
+.channel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #24394b;margin-top:14px;padding-top:11px}.channel-foot span{color:#7e95a9;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.channel-foot strong{font-size:12px;color:#e9c879;font-variant-numeric:tabular-nums}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.project-card{min-width:0;padding:15px 16px 14px;border:1px solid #24394d;border-radius:13px;background:linear-gradient(145deg,#101b29,#0c1420);box-shadow:0 6px 18px #0003;transition:border-color .18s,transform .18s}
+.project-card:hover{border-color:#39647b;transform:translateY(-1px)}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.project-identity{min-width:0}.project-code{display:inline-block;color:#70c5d8;font-size:9px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}.project-card h4{font-size:13px;line-height:1.4;margin:0;color:#edf3fa;font-weight:700;overflow-wrap:anywhere}
+.project-tags{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;flex:0 0 auto}.tag{font-size:9px;padding:4px 7px;border:1px solid #31485d;border-radius:20px;color:#b4c5d5;background:#132031;white-space:nowrap}.tag.production{border-color:#4e633e;color:#d2e3a3;background:#182218}.tag.publishing{border-color:#66502d;color:#f0d08b;background:#211b12}.tag.published{border-color:#28654f;color:#8ee2bd;background:#10251e}.tag.warning-tag{border-color:#805d36;color:#ffc98d;background:#281b12}
+.project-warning{display:block;color:#f0bd78;font-size:10px;margin-top:6px}
+.project-track{margin:13px 0 12px}.track-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#7f95aa;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.track-meta strong{font-size:11px;color:#d9c18e;letter-spacing:0}.progress{height:5px;background:#1b2a3a;border-radius:10px;overflow:hidden;margin-top:7px;box-shadow:inset 0 1px 2px #0008}.progress span{display:block;height:100%;border-radius:10px;box-shadow:0 0 8px currentColor}
+.project-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-top:1px solid #22384b;padding-top:11px}.project-controls label{display:block;min-width:0}.project-controls label small{display:block;color:#7691a8;font-size:9px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:5px}.project-controls select{width:100%;background:#0a1420;border:1px solid #2b4358;color:#dce8f2;border-radius:7px;padding:8px 9px;font-size:11px;outline:none}.project-controls select:focus{border-color:#43b8d0;box-shadow:0 0 0 2px #36c5df18}
+#projectList{background:transparent;border:0;padding:0}
+.schedule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.schedule-item{display:grid;grid-template-columns:61px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 13px;border:1px solid #24394b;border-radius:11px;background:linear-gradient(115deg,#101b29,#0b1420)}
+.schedule-date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:51px;border:1px solid #66502d;border-radius:8px;background:#211b12;color:#eaca84}.schedule-date strong{font-size:18px;line-height:1.1}.schedule-date span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;margin-top:3px}
+.schedule-info{min-width:0}.schedule-info h4{margin:0;font-size:11px;color:#e9f1f8;line-height:1.4;overflow-wrap:anywhere}.schedule-info p{margin:4px 0 0;color:#8399ad;font-size:10px}.schedule-time{text-align:right;color:#a6bdd0;font-size:10px;white-space:nowrap}.schedule-time .tag{display:inline-block;margin-top:5px}
+.card{background:transparent;border:0;padding:0}
+.empty{padding:22px;border:1px dashed #2b4358;border-radius:12px;color:#7e95aa;font-size:12px;background:#0c1520}
+.auth{max-width:480px;margin:40px auto;background:linear-gradient(145deg,#111d2b,#0b1420);border:1px solid #52677a;border-radius:16px;padding:24px;box-shadow:0 12px 40px #0007}.auth h2{margin-top:0;color:#f0f6fb}.auth input{width:100%;margin:7px 0 12px;background:#09131e;border-color:#2b4358}.auth .btn{width:100%;margin:5px 0}.primary{background:linear-gradient(135deg,#174056,#173246);border-color:#3aaac2;color:#e7faff}
+#saveConfig{background:linear-gradient(135deg,#174056,#173246)!important;border:1px solid #3aaac2!important;color:#e7faff!important}
+@media(max-width:1000px){main{max-width:100%;padding:15px 18px 50px}.project-grid{grid-template-columns:1fr}.schedule-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.channels{grid-template-columns:1fr}.deck-head{flex-direction:column}.sync-meta{justify-content:flex-start}.sectionhead{align-items:flex-start;flex-direction:column}.project-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){main{padding:12px 11px 40px}.control-deck{padding:15px 13px 12px}.deck-head h2{font-size:19px}.grid{gap:8px}.stat{padding:12px;min-height:111px}.stat strong{font-size:26px}.stat small{font-size:9px}.stat-icon{width:27px;height:27px}.toolbar{gap:6px}.toolbar button{padding:9px 10px;font-size:10px}.project-card{padding:13px}.project-top{flex-direction:column}.project-tags{justify-content:flex-start}.schedule-item{grid-template-columns:54px minmax(0,1fr);gap:9px}.schedule-time{grid-column:2;text-align:left;display:flex;align-items:center;gap:7px}.schedule-time .tag{margin:0}}
+
+
+/* === STUDIO NEXUS MISSION CONTROL | SIDE RAILS & ACCOUNT BAR === */
+header{max-width:1880px;padding-left:22px;padding-right:22px}
+main{max-width:1880px;padding:14px 22px 34px}
+.mission-shell{display:grid;grid-template-columns:238px minmax(0,1fr) 276px;gap:14px;align-items:start}
+.main-workspace{min-width:0}
+.mission-rail{position:sticky;top:12px;min-width:0;max-height:calc(100vh - 24px);overflow:auto;padding:16px 14px 15px;border:1px solid #285069;border-radius:17px;background:linear-gradient(155deg,#0e1a29 0%,#09131f 72%,#0b1420 100%);box-shadow:0 10px 28px #0007,inset 0 1px #ffffff0a;scrollbar-width:thin;scrollbar-color:#31566d #0a1420}
+.left-rail{border-color:#287e93}.right-ops{border-color:#31536a}
+.rail-heading{display:flex;align-items:center;gap:9px;padding:0 4px 14px;border-bottom:1px solid #29465b;color:#51d5e9;font-size:12px;font-weight:900;letter-spacing:.1em}
+.rail-heading-icon{display:grid;place-items:center;width:28px;height:28px;border:1px solid #2589a2;border-radius:9px;background:#0d2b3b;color:#43d9f1;font-size:22px;line-height:1;box-shadow:0 0 14px #36c5df20}
+.pulse-icon{font-size:24px}.rail-nav{display:grid;gap:5px;padding:12px 0 4px}
+.rail-link{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c1d2e2;text-align:left;font:650 12px/1.2 system-ui,sans-serif;cursor:pointer;transition:.18s}
+.rail-link:hover{background:#102638;border-color:#24516a;color:#f1fbff}.rail-link.active{border-color:#b78b39;background:linear-gradient(100deg,#614519,#252012 80%);box-shadow:inset 0 0 14px #f3bd4c22,0 0 12px #d9ad5418;color:#fff0c9}
+.rail-icon{display:grid;place-items:center;width:22px;color:#d6e7f4;font-size:19px}.rail-link.active .rail-icon{color:#ffd36c}
+.rail-divider{height:1px;margin:12px 1px 13px;background:linear-gradient(90deg,#315b72,#263a4a 75%,transparent)}
+.rail-subhead{display:flex;align-items:center;gap:8px;margin:0 4px 10px;color:#ffd45f;font-size:11px;font-weight:900;letter-spacing:.12em}.rail-subhead>span:first-child{font-size:19px;line-height:1}.cyan-subhead{color:#51d5e9}
+.quick-channel-list{display:grid;gap:8px}.quick-channel{display:flex;align-items:center;gap:9px;width:100%;padding:8px;border:1px solid #66512e;border-radius:10px;background:linear-gradient(120deg,#211d15,#101927);color:#edf3fa;text-align:left;cursor:pointer;transition:.18s}.quick-channel:hover,.quick-channel.active{border-color:#e2b34e;box-shadow:0 0 13px #d9ad5420,inset 0 0 12px #d9ad5410;background:linear-gradient(120deg,#392b16,#111c2a)}
+.quick-logo{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:9px;overflow:hidden;border:1px solid var(--channel-accent,#4fbfd6);background:radial-gradient(circle at 40% 25%,color-mix(in srgb,var(--channel-accent,#4fbfd6) 30%,transparent),#09131e 75%);color:var(--channel-accent,#4fbfd6)}.quick-logo svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.quick-channel-text{min-width:0;display:grid;gap:3px}.quick-channel-text strong{font-size:10px;line-height:1.2;overflow-wrap:anywhere}.quick-channel-text small{font-size:9px;color:#8fa6ba}.quick-chevron{margin-left:auto;color:#e9c46f;font-size:19px}
+#overview{scroll-margin-top:18px}.sectionhead{scroll-margin-top:16px}
+.channel{padding:11px 12px 13px}.channel-visual{position:relative;height:106px;display:flex;align-items:center;justify-content:center;margin:0 0 12px;border:1px solid color-mix(in srgb,var(--channel-accent) 70%,#ffffff 0%);border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--channel-accent) 40%,transparent),transparent 62%),linear-gradient(140deg,#102438,#09131f 72%);box-shadow:inset 0 0 24px #0008,0 0 14px color-mix(in srgb,var(--channel-accent) 18%,transparent)}
+.channel-visual:before,.channel-visual:after{content:"";position:absolute;border:1px solid color-mix(in srgb,var(--channel-accent) 28%,transparent);border-radius:50%;pointer-events:none}.channel-visual:before{width:165px;height:165px;right:-32px;top:-112px}.channel-visual:after{width:115px;height:115px;left:-68px;bottom:-80px}
+.channel-visual svg{position:relative;z-index:1;width:82px;height:72px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--channel-accent) 45%,transparent));stroke:var(--channel-accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.channel-visual .visual-caption{position:absolute;right:10px;bottom:8px;color:#d8e7f1;font-size:8px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;opacity:.8}
+.channel-symbol{display:none}.channel h3{font-size:14px;margin:0 0 5px}.channel p{min-height:32px}
+.right-ops{padding-bottom:16px}.ops-stack{display:grid;gap:8px;padding-top:12px}.ops-metric{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 8px;border:1px solid #29475d;border-radius:10px;background:linear-gradient(120deg,#102131,#0b1521);box-shadow:inset 0 1px #ffffff05}.ops-symbol{display:grid;place-items:center;width:36px;height:36px;border:1px solid #6c542e;border-radius:9px;background:#211a11;color:#f4c75d;font-size:20px}.ops-symbol.green{border-color:#216349;background:#0c241c;color:#56e5a1}.ops-symbol.amber{border-color:#6a4d27;background:#231a10;color:#ffbf53}.ops-metric div{display:grid;gap:3px;min-width:0}.ops-metric strong{font-size:10px;color:#e5eef7;line-height:1.25}.ops-metric small{font-size:9px;color:#839bb0}.ops-metric>b{font-size:20px;color:#f1f6fb;font-variant-numeric:tabular-nums}
+.health-row{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:7px 0;padding:9px 8px;border:1px solid #224356;border-radius:8px;background:#0b1b25;color:#a9bfd0;font-size:9px}.health-value{color:#f3c86b;font-size:9px;text-align:right}.health-value.good{color:#54e0a0}.health-value.bad{color:#ff8b91}.health-time{display:block;color:#6f879d;font-size:9px;margin:5px 4px 0}
+.quick-action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick-action-grid button{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 5px;border:1px solid #2c7793;border-radius:9px;background:linear-gradient(145deg,#0d2737,#0b1724);color:#d8e9f5;font:650 9px/1.2 system-ui,sans-serif;cursor:pointer;transition:.18s}.quick-action-grid button:hover{border-color:#55d8f0;box-shadow:0 0 13px #36c5df25;transform:translateY(-1px)}.action-symbol{font-size:22px;line-height:1}.action-symbol.cyan{color:#3ed7f1}.action-symbol.gold{color:#efc257}
+.account-bar{display:flex;align-items:center;gap:12px;margin:15px 0 0;padding:11px 14px;border:1px solid #287b91;border-radius:14px;background:linear-gradient(105deg,#101e2c,#0a1420 65%,#111b2a);box-shadow:0 8px 22px #0005,inset 0 1px #ffffff08;scroll-margin-top:16px}
+.account-bar.account-bar-top{margin:0 0 12px;padding:9px 13px;min-height:58px;}
+.refresh-button{border:1px solid #31556b;border-radius:9px;background:#102131;color:#c4e4f0;padding:9px 12px;font-size:11px;font-weight:750;cursor:pointer}.refresh-button:hover{border-color:#4cb9d0;background:#142c3d}
+.account-avatar{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #edbc4c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#c58b26,#68430d 70%);color:#fff3ce;font-size:15px;font-weight:900;box-shadow:0 0 14px #d9ad5428}
+.account-bar-top .account-avatar{width:38px;height:38px;flex-basis:38px;font-size:12px}.account-info{display:grid;gap:2px;min-width:0}.account-info strong{color:#f2f6fa;font-size:13px}.account-info span{color:#a5b6c6;font-size:10px}.account-info small{color:#71899e;font-size:9px;overflow-wrap:anywhere}.account-spacer{flex:1}
+.signout-button{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d84e5b;border-radius:9px;background:linear-gradient(145deg,#451a24,#1d1018);color:#ffe4e7;font:750 11px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 0 14px #f0788315}.signout-button:hover{border-color:#ff8290;background:#5a202b}.signout-button span{font-size:17px}
+@media(max-width:1420px){.mission-shell{grid-template-columns:205px minmax(0,1fr) 245px;gap:11px}.mission-rail{padding:13px 10px}.quick-logo{width:37px;height:37px;flex-basis:37px}.quick-channel-text strong{font-size:9px}.channel-visual{height:92px}}
+@media(max-width:1120px){.mission-shell{grid-template-columns:190px minmax(0,1fr)}.right-ops{position:static;grid-column:2;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}.right-ops>.rail-heading,.right-ops>.rail-divider{grid-column:1/-1}.ops-stack{grid-column:1;grid-row:auto}.right-ops .rail-subhead:nth-of-type(1),.right-ops .health-row,.right-ops .health-time{grid-column:2}.right-ops .quick-action-grid{grid-column:2}.right-ops .rail-divider:nth-of-type(2){display:none}}
+@media(max-width:760px){.account-bar.account-bar-top{margin:0 0 10px}header{padding:12px 10px 8px}.mission-shell{grid-template-columns:1fr;gap:10px}.mission-rail{position:static;max-height:none}.left-rail{padding:11px}.left-rail .rail-heading{padding-bottom:8px}.rail-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.rail-link{justify-content:center;flex-direction:column;gap:4px;padding:8px 4px;font-size:9px;text-align:center}.rail-icon{font-size:17px}.rail-divider{margin:8px 0}.rail-subhead{margin-bottom:7px}.quick-channel-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quick-channel{padding:6px;flex-direction:column;align-items:flex-start;gap:5px}.quick-logo{width:33px;height:33px;flex-basis:33px}.quick-channel-text strong{font-size:9px}.quick-chevron{display:none}.right-ops{grid-column:1;grid-template-columns:1fr;gap:0}.right-ops>.rail-heading,.right-ops>.rail-divider,.right-ops .rail-subhead,.right-ops .health-row,.right-ops .health-time,.right-ops .quick-action-grid,.ops-stack{grid-column:1}.right-ops>.rail-divider:nth-of-type(2){display:block}.account-bar{margin-top:10px}.account-avatar{width:42px;height:42px;flex-basis:42px}}
+@media(max-width:480px){main{padding:10px 9px 24px}.mission-rail{border-radius:12px}.rail-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.rail-link{font-size:8px}.quick-channel-list{grid-template-columns:repeat(3,minmax(0,1fr))}.account-bar{gap:8px;padding:9px}.account-avatar{height:38px;width:38px;flex-basis:38px;font-size:12px}.account-info strong{font-size:11px}.signout-button{padding:9px 10px;font-size:9px}}
+
+
+#signOut.signout-button{border:1px solid #d84e5b;background:linear-gradient(145deg,#451a24,#1d1018);color:#ffe4e7}
+@media(max-width:1120px){
+ .mission-shell{grid-template-columns:190px minmax(0,1fr)}
+ .right-ops{grid-column:2;position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .right-ops>.rail-heading,.right-ops>.rail-divider{grid-column:1/-1}
+ .right-ops .ops-stack{grid-column:1;grid-row:auto}
+ .right-ops .rail-subhead.cyan-subhead,.right-ops .health-row,.right-ops .health-time{grid-column:2}
+ .right-ops .quick-action-grid{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .right-ops .rail-subhead:not(.cyan-subhead){grid-column:1/-1}
+}
+
+
+/* === PROJECT DETAILS + GLOBAL YOUTUBE STUDIO === */
+.project-open-row{display:flex;justify-content:flex-end;margin-top:11px;padding-top:10px;border-top:1px solid #203648}
+.project-open-btn{border:1px solid #2f7890;border-radius:8px;background:#102a3a;color:#c9eff8;padding:8px 12px;font-size:10px;font-weight:800;cursor:pointer}
+.project-open-btn:hover{border-color:#52c8df;background:#14394b}
+.project-detail-head{align-items:flex-start}.project-detail-head .back-link{margin-bottom:9px}
+.project-detail-status{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.project-detail-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.project-schedule-panel{margin:0 0 15px;padding:14px 15px;border:1px solid #2b465c;border-radius:12px;background:linear-gradient(145deg,#101d2b,#0b1521);box-shadow:0 7px 20px #0003}
+.project-schedule-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.project-schedule-head h3{margin:0;color:#eaf3fa;font-size:13px;letter-spacing:.07em}
+.project-schedule-head span{color:#83a0b6;font-size:9px;font-weight:850;letter-spacing:.13em;white-space:nowrap}
+.project-schedule-list{display:grid;gap:8px}
+.project-schedule-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 11px;border:1px solid #243d52;border-radius:9px;background:#0a1520}
+.project-schedule-main strong{display:block;color:#e8f1f8;font-size:12px;line-height:1.4}
+.project-schedule-main small{display:block;color:#8ea6ba;font-size:10px;margin-top:3px}
+.project-schedule-when{color:#e3c98f;font-size:11px;font-weight:750;text-align:right;white-space:nowrap}
+.project-card-schedule{margin:10px 0 0;padding:8px 10px;border:1px solid #344b5c;border-radius:8px;background:#0a1723;color:#e2c88e;font-size:11px;font-weight:700;line-height:1.45}
+.project-card-schedule small{display:block;color:#8da5b9;font-size:9px;font-weight:800;letter-spacing:.09em;margin-bottom:2px}
+.project-detail-fact{padding:12px;border:1px solid #2a4358;border-radius:10px;background:linear-gradient(140deg,#111f2e,#0c1622)}
+.project-detail-fact small{display:block;color:#7995aa;font-size:9px;font-weight:800;letter-spacing:.12em;margin-bottom:5px}
+.project-detail-fact strong{color:#e8f1f7;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.project-video-link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:9px;align-items:end;padding:12px;border:1px solid #2a4458;border-radius:10px;background:#0b1723;margin-bottom:11px}
+.project-video-link-row label,.yt-global-toolbar label{min-width:0;display:block}
+.project-video-link-row label small,.yt-global-toolbar label small{display:block;color:#85a1b6;font-size:10px;font-weight:850;letter-spacing:.11em;margin-bottom:6px}
+.project-video-link-row select,.yt-global-toolbar select{width:100%;min-width:0;padding:10px;border:1px solid #30485e;border-radius:8px;background:#0c1723;color:#e7f1f8;font-size:12px}
+.project-video-link-row button{min-height:38px}
+.project-video-links{display:grid;gap:7px;margin:10px 0 16px}
+.project-video-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #233c51;border-radius:9px;background:#0b1723}
+.project-video-link a{display:block;color:#cceef5;font-size:12px;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+.project-video-link small{display:block;color:#88a1b4;font-size:10px;margin-top:4px}
+.project-video-link button{border:1px solid #6b4149;border-radius:7px;padding:7px 9px;background:#27161a;color:#ffc5ca;font-size:10px;font-weight:750;cursor:pointer}
+.project-analytics{margin-top:14px}
+.yt-global-toolbar{display:grid;grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:14px;align-items:end;padding:12px 13px;border:1px solid #29445a;border-radius:11px;background:#091521;margin-bottom:14px}
+.yt-global-channel-note{font-size:11px;color:#9bb2c4;padding:10px 0}
+.summary-project-button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.summary-project-button:hover strong{color:#75d9ea}
+@media(max-width:760px){.project-detail-overview{grid-template-columns:1fr 1fr}.project-detail-status{justify-content:flex-start}.project-video-link-row{grid-template-columns:1fr}.yt-global-toolbar{grid-template-columns:1fr}}
+@media(max-width:480px){.project-detail-overview{grid-template-columns:1fr 1fr}.project-video-link{grid-template-columns:1fr}}
+
+/* === YOUTUBE STUDIO BRIDGE | READ-ONLY ANALYTICS === */
+.yt-panel{margin:16px 0 22px;padding:18px 19px;border:1px solid #24536a;border-radius:16px;background:linear-gradient(145deg,#101f2d,#0b1521 72%);box-shadow:0 9px 25px #0004}
+.yt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.yt-eyebrow{font-size:9px;letter-spacing:.2em;font-weight:850;color:#55d1e5;text-transform:uppercase}
+.yt-head h2{font-size:17px;margin:5px 0 3px;color:#eff7fb}.yt-head p{font-size:11px;color:#8fa8bd;margin:0}
+.yt-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #3a4a5b;border-radius:30px;background:#101b27;color:#a8bbca;font-size:10px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.yt-pill .yt-led{width:7px;height:7px;border-radius:50%;background:#8798a8}.yt-pill.connected{border-color:#28654f;color:#9ce7c6;background:#0e211b}.yt-pill.connected .yt-led{background:#48d597;box-shadow:0 0 10px #48d597}
+.yt-pill.error{border-color:#78424a;color:#ffb7bc;background:#241116}.yt-pill.error .yt-led{background:#f07883}
+.yt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid #233d52;border-radius:11px;background:#09131e}
+.yt-account-label{display:block;color:#7694aa;font-size:9px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}.yt-account-value{display:block;color:#e3edf5;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.yt-actions{display:flex;gap:7px;flex-wrap:wrap}.yt-actions button,.yt-form button,.yt-map-button{border:1px solid #326176;background:#10283a;color:#dff8ff;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800;letter-spacing:.03em;cursor:pointer}.yt-actions button.primary-yt,.yt-form button{background:linear-gradient(135deg,#15516a,#12384e);border-color:#3aaec4}.yt-actions button.danger-yt{background:#29171a;border-color:#71424a;color:#ffc2c6}.yt-actions button:disabled,.yt-form button:disabled,.yt-map-button:disabled{opacity:.45;cursor:not-allowed}
+.yt-message{min-height:19px;margin:10px 2px;color:#8da7bc;font-size:11px}.yt-message.warning{color:#f2d28c}
+.yt-message.success{color:#8be0bb}.yt-message.error{color:#ff999f}.yt-channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px}
+.yt-channel{min-width:0;padding:12px;border:1px solid #233c50;border-radius:11px;background:linear-gradient(145deg,#0e1b29,#0b1420)}.yt-channel-top{display:flex;align-items:center;gap:9px;min-width:0}.yt-avatar{width:36px;height:36px;border-radius:9px;object-fit:cover;background:#142a3b;border:1px solid #33566c;flex:0 0 auto}.yt-avatar-fallback{display:grid;place-items:center;color:#63d3e5;font-size:15px;font-weight:900}.yt-title{min-width:0}.yt-title strong{display:block;font-size:11px;color:#e8f2f8;overflow-wrap:anywhere}.yt-title small{display:block;font-size:9px;color:#7894a9;margin-top:3px;overflow-wrap:anywhere}.yt-stats{display:flex;gap:12px;flex-wrap:wrap;margin:11px 0 9px;color:#93aabd;font-size:9px}.yt-stats b{color:#d8e7f1;font-size:10px}.yt-map-row{display:flex;gap:6px;align-items:center;border-top:1px solid #243b4e;padding-top:9px}.yt-map-row select{width:100%;min-width:0;padding:7px 8px;font-size:10px}.yt-map-button{flex:0 0 auto;padding:7px 9px;font-size:9px}
+.yt-analytics{margin-top:15px;padding-top:13px;border-top:1px solid #254054}.yt-analytics-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.yt-analytics-head h3{margin:0;color:#dceaf4;font-size:11px;letter-spacing:.13em}.yt-form{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(130px,1fr) minmax(130px,1fr) auto;gap:8px;align-items:end}.yt-form label{display:block;min-width:0}.yt-form label small{display:block;margin:0 0 5px;color:#7894a9;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.yt-form select,.yt-form input{width:100%;min-width:0;padding:9px;font-size:11px}.yt-form button{min-height:35px;white-space:nowrap}
+.yt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.yt-kpi{border:1px solid #233b50;border-radius:9px;padding:11px;background:#0b1723}.yt-kpi small{display:block;color:#7893a8;font-size:9px;letter-spacing:.12em;font-weight:800}.yt-kpi strong{display:block;color:#eaf4fa;font-size:19px;margin-top:5px;font-variant-numeric:tabular-nums}.yt-table-wrap{overflow-x:auto;border:1px solid #223b50;border-radius:9px}.yt-table{width:100%;border-collapse:collapse;min-width:680px;font-size:10px}.yt-table th,.yt-table td{padding:9px 10px;text-align:right;border-bottom:1px solid #1e3446;color:#b8c8d5;white-space:nowrap;font-size:10px}.yt-table th{color:#68cde0;background:#0c1c2a;font-size:9px;letter-spacing:.08em}.yt-table th:first-child,.yt-table td:first-child{text-align:left}.yt-table tr:last-child td{border-bottom:0}.yt-empty{padding:14px;border:1px dashed #2a465b;border-radius:9px;color:#829caf;font-size:11px;text-align:center}
+
+.yt-content{margin-top:16px;padding-top:14px;border-top:1px solid #254054}
+.yt-content-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.yt-content-head h3{margin:0;color:#dceaf4;font-size:12px;letter-spacing:.13em}
+.yt-content-head p{margin:4px 0 0;color:#829caf;font-size:10px}
+.yt-content-head button{border:1px solid #326176;background:linear-gradient(135deg,#15516a,#12384e);color:#dff8ff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.yt-content-head button:disabled{opacity:.45;cursor:not-allowed}
+.yt-content-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.yt-content-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:9px}
+.yt-library-card{min-width:0;border:1px solid #233b50;border-radius:10px;background:#0b1723;padding:11px}
+.yt-library-card h4{font-size:10px;letter-spacing:.12em;color:#7fa6be;margin:0 0 9px}
+.yt-library-scroll{max-height:340px;overflow:auto}
+.yt-video-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #1d3447}
+.yt-video-row:last-child{border-bottom:0}
+.yt-video-row img{width:48px;height:30px;object-fit:cover;border-radius:4px;background:#132a3b}
+.yt-video-row a,.yt-playlist-row a{display:block;color:#dceaf4;font-size:11px;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+.yt-video-row a:hover,.yt-playlist-row a:hover{color:#6dd8eb}
+.yt-video-row small,.yt-playlist-row small{display:block;color:#8199ac;font-size:9px;margin-top:3px;line-height:1.35}
+.yt-state{padding:3px 6px;border:1px solid #344b5e;border-radius:20px;color:#a9bfce;font-size:9px;white-space:nowrap}
+.yt-state.published{border-color:#28654f;color:#91e2b9}.yt-state.scheduled{border-color:#8a6b31;color:#f2d28c}.yt-state.private{border-color:#59496d;color:#d1b8f1}
+.yt-playlist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1d3447}
+.yt-playlist-row:last-child{border-bottom:0}
+.yt-content-note{padding:10px 11px;margin-top:9px;border:1px dashed #405369;border-radius:8px;color:#a6b7c5;font-size:10px;line-height:1.5}
+.yt-content-note strong{color:#e4eff7}
+@media(max-width:900px){.yt-content-kpis{grid-template-columns:1fr 1fr}.yt-content-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.yt-content-head{align-items:flex-start;flex-direction:column}.yt-content-head button{width:100%}}
+
+@media(max-width:900px){.yt-channel-grid{grid-template-columns:1fr 1fr}.yt-form{grid-template-columns:1fr 1fr}.yt-form button{grid-column:1/-1}}
+@media(max-width:600px){.yt-head,.yt-toolbar{align-items:flex-start;flex-direction:column}.yt-channel-grid{grid-template-columns:1fr}.yt-kpis{grid-template-columns:1fr 1fr}.yt-form{grid-template-columns:1fr 1fr}.yt-form label:first-child{grid-column:1/-1}.yt-actions{width:100%}.yt-actions button{flex:1}}
+
+
+/* === CLEAN WORKSPACE LAYOUT === */
+.app-view{display:none}.app-view.active{display:block}
+.mission-shell{grid-template-columns:226px minmax(0,1fr);gap:16px}
+.main-workspace{min-width:0;max-width:1460px}
+.left-rail{position:static;height:max-content;max-height:none;overflow:visible;align-self:start}.main-workspace{min-width:0;width:100%;overflow-x:clip}
+.rail-nav{gap:6px}.rail-link{min-height:42px}
+.quick-channel-list{gap:7px}
+.quick-channel{padding:10px 9px;border-color:#2d4a5e;background:#0d1a27}
+.quick-channel.active,.quick-channel:hover{border-color:var(--gold);background:linear-gradient(110deg,#282015,#101a27)}
+.quick-channel-text strong{font-size:11px}.quick-channel-text small{font-size:10px}
+.overview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #263c50;padding-top:13px}
+.overview-toolbar button,.secondary-action{border:1px solid #806638;border-radius:9px;padding:9px 13px;background:#211b12;color:#f0d49a;font-size:11px;font-weight:750;cursor:pointer}
+.overview-hint{color:#8199ad;font-size:11px}
+.overview-metrics{margin:16px 0 18px}
+.overview-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.summary-panel{min-width:0;padding:15px 16px;border:1px solid #243d52;border-radius:14px;background:linear-gradient(145deg,#101c2a,#0b1420);box-shadow:0 7px 20px #0003}
+.summary-panel .sectionhead{margin:0 0 11px;align-items:center}
+.summary-panel .sectionhead h2{font-size:13px;letter-spacing:.08em}
+.text-action{border:0;background:transparent;color:#65c9db;font-size:11px;font-weight:750;cursor:pointer;padding:5px}
+.summary-list{display:grid;gap:8px}
+.summary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border:1px solid #20384b;border-radius:9px;background:#0b1723}
+.summary-row-main{min-width:0}.summary-row-main strong{display:block;color:#e6f0f7;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.summary-row-main small{display:block;color:#8199ad;font-size:10px;line-height:1.4;margin-top:3px}
+.summary-row .summary-meta{color:#d9c18e;font-size:10px;white-space:nowrap;text-align:right}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:3px 0 16px;padding:19px 20px;border:1px solid #254158;border-radius:15px;background:linear-gradient(135deg,#101d2b,#0b1420 70%)}
+.page-head h2{margin:4px 0 3px;font-size:22px;color:#edf5fb}.page-head p{margin:0;color:#8fa8bd;font-size:12px}
+.page-head .eyebrow{font-size:9px}.compact-page-head{padding:0;margin:0 0 12px;border:0;background:none}.compact-page-head h3{font-size:16px;margin:0 0 3px}.compact-page-head p{font-size:11px}
+.filter-bar{display:flex;align-items:end;gap:10px;margin:0 0 15px;padding:12px;border:1px solid #213a4e;border-radius:11px;background:#0b1622}
+.filter-bar label{display:grid;gap:5px;min-width:190px;color:#7f9ab0;font-size:9px;font-weight:800;letter-spacing:.12em}
+.filter-bar select{min-width:180px;padding:9px 10px;border:1px solid #2b4358;border-radius:8px;background:#0a1420;color:#dce8f2;font-size:12px}
+.channel-page-head{display:flex;align-items:center;gap:15px;padding:18px 20px;border:1px solid #28536b;border-radius:15px;background:linear-gradient(135deg,#112131,#0b1521);box-shadow:0 8px 22px #0003}
+.back-link{flex:0 0 auto;border:1px solid #31536a;border-radius:8px;background:#0b1926;color:#b9d7e5;padding:8px 10px;font-size:11px;cursor:pointer}
+.channel-page-title{min-width:0;flex:1}.channel-page-title h2{margin:4px 0 2px;font-size:21px}.channel-page-title p{margin:0;color:#91a9bb;font-size:11px}.channel-page-sync{color:#7da0b4;font-size:10px;max-width:190px;overflow-wrap:anywhere;text-align:right}
+.channel-summary-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:13px 0}
+.channel-tabs{display:flex;gap:6px;padding:5px;border:1px solid #223b50;border-radius:11px;background:#0a1521;margin:13px 0}
+.channel-tab{padding:9px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9bb0c2;font-size:11px;font-weight:750;cursor:pointer}
+.channel-tab.active{background:linear-gradient(135deg,#16394b,#142839);border-color:#3a9db4;color:#e4f9fc}
+.channel-tab-panel{display:none}.channel-tab-panel.active{display:block}
+.channel-youtube-unlinked{padding:22px;border:1px dashed #3b5b70;border-radius:12px;background:#0d1a27;color:#dceaf4}
+.channel-youtube-unlinked p{color:#8fa8bd;font-size:12px}
+.channel-youtube-unlinked button{padding:9px 12px;border-radius:8px;cursor:pointer}
+.channel-yt-panel{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.connection-help{margin:4px 2px 9px;color:#91a9bd;font-size:11px}
+.yt-channel-grid{margin-top:9px}
+#ytChannelSelect{display:block!important}
+.yt-form{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) auto}
+.yt-form button{min-height:38px}
+.yt-content{margin-top:19px}
+@media(max-width:1420px){.mission-shell{grid-template-columns:205px minmax(0,1fr);gap:12px}}
+@media(max-width:1120px){.mission-shell{grid-template-columns:185px minmax(0,1fr);gap:11px}.overview-columns{grid-template-columns:1fr}}
+@media(max-width:760px){.mission-shell{grid-template-columns:1fr}.mission-rail{position:static;max-height:none}.rail-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.rail-link{justify-content:center;flex-direction:column;gap:4px;padding:8px 4px;font-size:10px;text-align:center}.rail-icon{font-size:17px}.quick-channel-list{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-channel{min-width:0;align-items:flex-start;padding:8px}.quick-channel-text strong{font-size:9px}.page-head,.channel-page-head{align-items:flex-start;flex-direction:column}.channel-page-sync{text-align:left;max-width:none}.channel-summary-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-bar{align-items:stretch;flex-direction:column}.filter-bar label,.filter-bar select{width:100%;min-width:0}}
+@media(max-width:480px){.quick-channel-list{grid-template-columns:1fr}.channel-tabs{overflow:auto}.channel-tab{white-space:nowrap;flex:1}.summary-panel{padding:12px}.overview-toolbar{align-items:flex-start;flex-direction:column}.overview-toolbar button{width:100%}}
+
+
+/* Instagram Studio */
+.ig-panel{background:linear-gradient(145deg,#111d2b,#0c1723);border:1px solid #30475c;border-radius:16px;padding:18px;margin-top:18px;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.ig-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.ig-head h2,.ig-head h3{margin:3px 0 5px;color:#f2f6fb}
+.ig-head p,.ig-muted{margin:0;color:#91a8bd;font-size:13px;line-height:1.5}
+.ig-eyebrow{color:#d6a6ef;font-size:10px;letter-spacing:1.6px;font-weight:800}
+.ig-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #5b426d;background:#211a2d;color:#e8c8ff;border-radius:99px;padding:7px 11px;font-size:10px;font-weight:800;white-space:nowrap}
+.ig-pill i{width:7px;height:7px;border-radius:50%;background:#c28af0;display:inline-block}
+.ig-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.ig-stat{background:#101f2d;border:1px solid #263c50;border-radius:11px;padding:12px 14px}
+.ig-stat small{display:block;color:#8ca4ba;font-size:10px;letter-spacing:1px;font-weight:800}
+.ig-stat strong{display:block;color:#fff;font-size:24px;margin-top:5px}
+.ig-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:16px;margin-top:16px;align-items:start}
+.ig-card{background:#0e1a27;border:1px solid #2b4054;border-radius:13px;padding:16px;min-width:0}
+.ig-card h3{font-size:15px;color:#eef4fa;margin:0 0 4px}
+.ig-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.ig-task-day{margin-top:13px}
+.ig-task-day h4{margin:0 0 7px;color:#d8e5f2;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.ig-task{display:grid;grid-template-columns:minmax(0,1fr) 125px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #22364a}
+.ig-task:last-child{border-bottom:0}
+.ig-task strong{display:block;color:#e8f0f7;font-size:13px;font-weight:650}
+.ig-task small{color:#829bb1;font-size:11px}
+.ig-task select,.ig-form input,.ig-form select,.ig-form textarea,.ig-post select,.ig-post input{width:100%;background:#0a1420;border:1px solid #334b62;color:#eaf2f9;border-radius:8px;padding:9px 10px;font:inherit;font-size:12px;min-width:0}
+.ig-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ig-form label{display:block;color:#9bb0c3;font-size:10px;letter-spacing:.7px;font-weight:800}
+.ig-form label.full{grid-column:1/-1}
+.ig-form input,.ig-form select,.ig-form textarea{display:block;margin-top:6px;letter-spacing:normal;font-weight:500;font-size:13px}
+.ig-form textarea{min-height:76px;resize:vertical}
+.ig-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ig-btn{border:1px solid #435c73;background:#182b3d;color:#e5eff8;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:750;cursor:pointer}
+.ig-btn.primary{background:linear-gradient(135deg,#8150a2,#5a6ab5);border-color:#a580c2;color:#fff}
+.ig-btn:disabled{opacity:.5;cursor:not-allowed}
+.ig-post-list{display:grid;gap:10px;margin-top:14px}
+.ig-post{border:1px solid #2c4257;background:#101e2c;border-radius:12px;padding:13px}
+.ig-post-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ig-post-title{color:#eef5fb;font-size:14px;font-weight:750}
+.ig-post-meta{color:#8da5b9;font-size:11px;line-height:1.6;margin-top:4px}
+.ig-status{display:inline-block;padding:4px 7px;border-radius:6px;border:1px solid #425970;color:#bacadd;font-size:10px;font-weight:800;white-space:nowrap}
+.ig-status.published{background:#123528;border-color:#26734f;color:#8ae0b0}
+.ig-status.scheduled{background:#332c18;border-color:#786332;color:#f2d28b}
+.ig-post details{margin-top:10px;border-top:1px solid #283c50;padding-top:9px}
+.ig-post summary{cursor:pointer;color:#c7d5e3;font-size:11px;font-weight:750}
+.ig-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.ig-empty{border:1px dashed #344d62;border-radius:10px;padding:15px;color:#829bb1;font-size:12px;text-align:center}
+.ig-note{margin-top:12px;padding:11px 12px;border:1px solid #4a4260;background:#19192a;color:#cbbfe0;border-radius:9px;font-size:11px;line-height:1.5}
+.ig-overview-box{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#101f2d;border:1px solid #2b4054;border-radius:13px;padding:14px 16px;margin-top:18px;color:#edf4fa}
+.ig-overview-box strong{display:block;font-size:14px}.ig-overview-box small{display:block;color:#8fa8bd;font-size:11px;margin-top:3px}
+@media(max-width:850px){.ig-grid{grid-template-columns:1fr}.ig-head{flex-direction:column}.ig-overview{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ig-overview{grid-template-columns:1fr 1fr}.ig-task{grid-template-columns:minmax(0,1fr) 112px}.ig-form{grid-template-columns:1fr}.ig-form label.full{grid-column:auto}.ig-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ig-overview-box{align-items:flex-start;flex-direction:column}}
+
+
+/* CREATOR HQ · MIDNIGHT MINIMAL · TOP NAVIGATION */
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c232d;--line:#303946;--gold:#aeb8c4;--gold-soft:#8994a3;--cyan:#aeb8c4;--cyan-soft:#7d8998;--muted:#9aa5b1;--text:#edf1f5;--green:#66c59a;--red:#e47c82;--blue:#91a9c4;--violet:#aaa1c7}
+body{background:#0d1117;color:#edf1f5}
+header{max-width:1880px;padding:14px 22px 8px}
+.brand{border:1px solid #303946;border-radius:12px;background:#11161d;box-shadow:none}
+.brand-art-scroll{overflow:hidden}
+.brand-art{min-width:0;width:100%;height:64px;aspect-ratio:auto;display:flex;align-items:center;padding:0 18px;background:#11161d}
+.brand-art-image{display:none}
+.brand-art:before{content:"CREATOR HQ";color:#f0f3f6;font-size:20px;font-weight:800;letter-spacing:.16em}
+.status{position:static;margin-left:auto;width:auto;height:auto;padding:7px 11px;border:1px solid #385b4c;border-radius:7px;background:#14231c;box-shadow:none;color:#a7e2c2;font-size:10px;letter-spacing:.08em}
+.status svg{width:15px;height:15px}.status .signal-dot{width:7px;height:7px}
+main{max-width:1880px;padding:10px 22px 36px}
+.mission-shell{display:block;max-width:none}
+.main-workspace{min-width:0}
+.mission-rail.left-rail{position:static;display:flex;flex-direction:column;gap:9px;max-height:none;overflow:visible;margin:0 0 16px;padding:11px 12px;border:1px solid #303946;border-radius:12px;background:#121820;box-shadow:none}
+.mission-rail.left-rail .rail-heading{display:none}
+.mission-rail.left-rail .rail-nav{display:flex;flex-wrap:wrap;gap:5px;padding:0;border:0}
+.mission-rail.left-rail .rail-link{width:auto;min-height:36px;padding:9px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b9c2cc;font-size:11px}
+.mission-rail.left-rail .rail-link:hover{background:#202833;border-color:#3a4654;color:#fff}
+.mission-rail.left-rail .rail-link.active{background:#29323d;border-color:#536171;box-shadow:none;color:#fff}
+.mission-rail.left-rail .rail-icon{width:auto;color:#b9c2cc;font-size:15px}
+.mission-rail.left-rail .rail-divider,.mission-rail.left-rail .rail-subhead{display:none}
+.mission-rail.left-rail .quick-channel-list{display:flex;flex-wrap:wrap;gap:6px}
+.mission-rail.left-rail .quick-channel{width:auto;min-width:0;padding:7px 10px;border:1px solid #303946;border-radius:8px;background:#171e27;box-shadow:none}
+.mission-rail.left-rail .quick-channel.active,.mission-rail.left-rail .quick-channel:hover{border-color:#687789;background:#222c38;box-shadow:none}
+.mission-rail.left-rail .quick-channel-text strong{font-size:10px}
+.mission-rail.left-rail .quick-channel-text small{font-size:9px}
+.mission-rail.right-ops{display:none!important}
+.control-deck,.stat,.channel,.project-card,.summary-panel,.ig-panel,.ig-card,.schedule-item,.auth,.card{background:#161b22;border:1px solid #303946;box-shadow:none}
+.control-deck{border-radius:12px;padding:16px}
+.control-deck:before,.control-deck:after,.stat:after,.channel:before,.channel:after{display:none}
+.eyebrow,.micro-label,.sectionhead h2{color:#aeb8c4}
+.eyebrow:before{background:#aeb8c4;box-shadow:none}
+.deck-head h2{color:#f0f3f6}
+.sync-meta{background:#11161d;border-color:#303946;color:#aeb8c4}
+.live-led{background:#66c59a;box-shadow:none}
+.toolbar button,.btn,.ig-btn{background:#202833;border:1px solid #3a4654;color:#e1e6eb;box-shadow:none}
+.toolbar button.active,.primary,.ig-btn.primary{background:#34404d;border-color:#778596;color:#fff;box-shadow:none}
+.channel{border-color:#303946;border-radius:10px}
+.channel:before{background:#8994a3;box-shadow:none}
+.channel-status,.tag,.ig-pill{background:#202833;border-color:#3a4654;color:#d5dce3}
+.project-card{border-radius:10px}
+.project-card:hover{border-color:#667382;transform:none}
+.project-code,.rail-heading,.rail-subhead,.ig-eyebrow{color:#b4bec9}
+.project-track .progress{background:#303946}
+.schedule-date{background:#202833;border-color:#46515e;color:#e0e5eb}
+.ig-stat{background:#1b222c;border-color:#303946}
+.ig-stat strong,.stat strong{color:#f0f3f6}
+.ig-post{background:#1b222c;border-color:#303946}
+input,select,textarea,.project-controls select,.ig-form input,.ig-form select,.ig-form textarea{background:#0f141b!important;border-color:#3a4654!important;color:#edf1f5!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #aeb8c4;outline-offset:2px}
+@media(max-width:760px){header{padding:10px 10px 6px}main{padding:8px 10px 28px}.mission-rail.left-rail{padding:9px}.mission-rail.left-rail .rail-nav{gap:4px}.mission-rail.left-rail .rail-link{padding:8px 9px;font-size:10px}.mission-rail.left-rail .quick-channel{padding:6px 8px}.brand-art{height:54px;padding:0 12px}.brand-art:before{font-size:17px}}
+
+/* DARK STUDIO BENTO THEME PREVIEW: preserve the Studio Nexus artwork above */
+:root{--bg:#09090b;--panel:#121216;--panel2:#17171c;--line:#27272a;--gold:#d8ad54;--gold-soft:#9c7a3e;--cyan:#8b9bad;--muted:#a1a1aa;--text:#f4f4f5;--green:#4ade80;--red:#f87171;--blue:#60a5fa;--violet:#c084fc}
+body{background:#09090b;color:#f4f4f5;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 22px 12px}
+.brand{border-radius:18px;box-shadow:0 0 0 1px #d8ad5480,0 0 22px #d8ad5420}
+.brand-art-scroll{border:1px solid #d8ad54;border-radius:19px}
+.brand-art{border-radius:18px}
+main{max-width:1600px;padding:12px 22px 40px}
+#app{display:block}
+.account-bar.account-bar-top{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border:1px solid #27272a;border-radius:15px;background:#121216;box-shadow:none}
+.account-avatar{border-radius:11px;background:#25252b;color:#f4f4f5}
+.account-info strong{color:#f4f4f5}.account-info span,.account-info small{color:#a1a1aa}
+.account-bar .refresh-button,.account-bar .signout-button{background:#1b1b20;border:1px solid #34343b;color:#e4e4e7;border-radius:9px}
+.mission-shell{display:block;max-width:none}
+.main-workspace{width:100%;max-width:none;overflow:visible}
+.mission-rail.left-rail{position:static;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 15px;padding:11px 13px;border:1px solid #27272a;border-radius:15px;background:#121216;box-shadow:none}
+.mission-rail.left-rail .rail-heading,.mission-rail.left-rail .rail-divider,.mission-rail.left-rail .rail-subhead{display:none}
+.mission-rail.left-rail .rail-nav{display:flex;flex-wrap:wrap;gap:6px;padding:0;border:0}
+.mission-rail.left-rail .rail-link{width:auto;min-height:36px;padding:9px 12px;display:inline-flex;flex-direction:row;gap:8px;border:1px solid transparent;border-radius:9px;background:transparent;color:#a1a1aa;font-size:11px}
+.mission-rail.left-rail .rail-link:hover{background:#202027;border-color:#3f3f46;color:#fff}
+.mission-rail.left-rail .rail-link.active{background:#f4f4f5;border-color:#f4f4f5;color:#09090b;box-shadow:none}
+.mission-rail.left-rail .rail-icon{font-size:14px;color:inherit}
+.mission-rail.left-rail .quick-channel-list{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.mission-rail.left-rail .quick-channel{width:auto;min-width:0;padding:7px 10px;border:1px solid #303036;border-radius:9px;background:#18181d;box-shadow:none}
+.mission-rail.left-rail .quick-channel.active,.mission-rail.left-rail .quick-channel:hover{border-color:#71717a;background:#24242a;box-shadow:none}
+.mission-rail.left-rail .quick-channel-text strong{font-size:10px;color:#e4e4e7}
+.mission-rail.left-rail .quick-channel-text small{font-size:9px;color:#a1a1aa}
+.mission-rail.right-ops{display:none!important}
+.control-deck{padding:19px 21px 15px;border:1px solid #303036;border-radius:18px;background:linear-gradient(145deg,#17171c,#111115 75%);box-shadow:none}
+.control-deck:before{width:2px;background:linear-gradient(180deg,#d8ad54,#71717a);box-shadow:none}
+.control-deck:after{border-color:#ffffff08;box-shadow:0 0 0 18px #ffffff03,0 0 0 38px #ffffff02}
+.eyebrow,.micro-label{color:#a1a1aa}
+.eyebrow:before{background:#d8ad54;box-shadow:none}
+.deck-head h2{color:#f4f4f5}.deck-head p{color:#a1a1aa}
+.sync-meta{border-color:#303036;background:#101014;color:#a1a1aa}
+.live-led{background:#4ade80;box-shadow:0 0 8px #4ade80}
+#lastSync{color:#a1a1aa;border-color:#303036}
+.toolbar{border-color:#27272a}
+.toolbar button,.btn{background:#1b1b20;border-color:#34343b;color:#e4e4e7;border-radius:10px}
+.toolbar button:hover,.btn:hover{background:#27272e;border-color:#52525b}
+.toolbar button.active,.primary{background:#f4f4f5;border-color:#f4f4f5;color:#09090b;box-shadow:none}
+#refresh{background:#1b1b20;border-color:#34343b;color:#e4e4e7}
+.grid{gap:12px;margin:14px 0 23px}
+.stat{min-height:120px;padding:16px 17px;border:1px solid #27272a;border-radius:17px;background:#121216;box-shadow:none}
+.stat:after,.stat:nth-child(2):after,.stat:nth-child(3):after,.stat:nth-child(4):after{height:1px;background:linear-gradient(90deg,#d8ad54,transparent 80%);opacity:.6}
+.stat-top{color:#a1a1aa}.stat small{color:#a1a1aa;letter-spacing:.12em}
+.stat-icon,.stat:nth-child(2) .stat-icon,.stat:nth-child(3) .stat-icon,.stat:nth-child(4) .stat-icon{background:#1b1b20;border:1px solid #34343b;color:#d4d4d8;border-radius:10px}
+.stat strong{color:#f4f4f5;font-size:29px}.stat-foot{color:#71717a}
+.sectionhead{margin:23px 0 11px}
+.sectionhead h2{color:#e4e4e7;letter-spacing:.09em}
+.sectionhead h2:before{background:#d8ad54;box-shadow:none}
+.channels{gap:12px}
+.channel{padding:16px;border:1px solid #27272a;border-radius:17px;background:#121216;box-shadow:none}
+.channel:before{width:2px;background:#d8ad54;box-shadow:none}
+.channel:after{display:none}
+.channel-top{margin-bottom:10px}
+.channel-kicker,.channel-foot span{color:#71717a}
+.channel-status{border-color:#28553c;color:#86efac;background:#14251b}
+.channel h3{color:#f4f4f5}.channel p{color:#a1a1aa}
+.channel-foot{border-color:#27272a}.channel-foot strong{color:#e4e4e7}
+.project-grid{gap:12px}
+.project-card{padding:15px 16px;border:1px solid #27272a;border-radius:16px;background:#121216;box-shadow:none}
+.project-card:hover{border-color:#52525b;transform:translateY(-1px)}
+.project-code{color:#d8ad54}
+.project-card h4{color:#f4f4f5}
+.project-tags .tag{border-color:#34343b;background:#1b1b20;color:#d4d4d8}
+.project-tags .tag.production{border-color:#3b5b40;color:#86efac;background:#14251b}
+.project-tags .tag.publishing{border-color:#65502d;color:#fcd68b;background:#292014}
+.project-tags .tag.published{border-color:#28553c;color:#86efac;background:#14251b}
+.project-tags .tag.warning-tag{border-color:#744c2d;color:#fdba74;background:#2b1d13}
+.project-warning{color:#fdba74}
+.track-meta{color:#a1a1aa}.track-meta strong{color:#e4e4e7}
+.progress{background:#29292f;box-shadow:none}.progress span{background:#a3e635;box-shadow:none}
+.project-controls{border-color:#27272a}
+.project-controls label small{color:#a1a1aa}
+.project-controls select,select,input,textarea{background:#0c0c0f;border-color:#34343b;color:#f4f4f5;border-radius:9px}
+.schedule-grid{gap:10px}
+.schedule-item{border-color:#27272a;border-radius:13px;background:#121216}
+.schedule-date{border-color:#65502d;background:#292014;color:#fcd68b}
+.schedule-info h4{color:#f4f4f5}.schedule-info p{color:#a1a1aa}
+.schedule-time{color:#a1a1aa}
+.summary-panel,.overview-columns>section,.channel-page-card,.yt-card,.ig-card,.panel,.card{background:#121216;border-color:#27272a;border-radius:16px;box-shadow:none}
+.empty{background:#121216;border-color:#34343b;color:#a1a1aa}
+.auth{background:#121216;border-color:#34343b;border-radius:17px;box-shadow:none}
+.auth h2{color:#f4f4f5}.auth input{background:#0c0c0f;border-color:#34343b}
+#saveConfig{background:#f4f4f5!important;border:1px solid #f4f4f5!important;color:#09090b!important}
+#saveConfig:disabled{opacity:.5!important}
+input:focus,select:focus,textarea:focus{border-color:#71717a;box-shadow:0 0 0 3px #71717a22}
+.note,.muted{color:#a1a1aa}
+@media(max-width:760px){
+ header{padding:12px 10px 8px}main{padding:8px 10px 30px}
+ .mission-rail.left-rail{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .mission-rail.left-rail .rail-nav{display:flex;flex-wrap:nowrap;overflow-x:auto}
+ .mission-rail.left-rail .rail-link{flex:0 0 auto}
+ .mission-rail.left-rail .quick-channel-list{margin-left:0;display:flex;flex-wrap:nowrap;overflow-x:auto}
+ .mission-rail.left-rail .quick-channel{flex:0 0 auto}
+ .control-deck{padding:15px 13px 12px}
+ .grid{gap:8px}.stat{padding:12px;min-height:108px}.stat strong{font-size:25px}
+ .channels{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
-<header><div class="top">
- <div class="brand"><div class="mark">C</div><div><strong>Creator HQ</strong><small>Content command centre</small></div></div>
- <nav aria-label="Main navigation"><a class="active" href="#overview">Overview</a><a href="#projects">Projects</a><a href="#publishing">Publishing</a><a href="#youtube">YouTube</a><a href="#instagram">Instagram</a><a href="#settings">Settings</a></nav>
- <div class="top-right"><span class="preview">DESIGN PREVIEW</span><div class="avatar">CH</div></div>
-</div></header>
-<main id="overview">
- <div class="intro"><div><div class="eyebrow">Workspace overview</div><h1>Good afternoon</h1><p>Your channels, projects and publishing plan in one place.</p></div><div class="date">Monday, 7 December 2026 · IST</div></div>
- <section class="stats">
-  <article class="stat"><div class="stat-top">Active projects <span class="ico">▦</span></div><strong>—</strong><small>Live count loads from your workspace</small></article>
-  <article class="stat"><div class="stat-top">Posts published <span class="ico">↗</span></div><strong>—</strong><small>YouTube and Instagram combined</small></article>
-  <article class="stat"><div class="stat-top">Upcoming posts <span class="ico">◷</span></div><strong>—</strong><small>Next scheduled releases</small></article>
-  <article class="stat"><div class="stat-top">Total views <span class="ico">◉</span></div><strong>—</strong><small>Only verified platform metrics</small></article>
- </section>
- <div class="section-title" id="youtube"><h2>Your channels</h2><a href="#settings">Manage connections →</a></div>
- <section class="channels">
-  <article class="channel"><div class="channel-icon">▶</div><div><h3>Beyond Frame</h3><p>Documentaries, science, history and motivation</p><div class="meta">YouTube · @BeyondFrameUncovered</div></div></article>
-  <article class="channel"><div class="channel-icon">♫</div><div><h3>Chinnu Kids World</h3><p>Kannada stories, songs and kids animation</p><div class="meta">YouTube · Kannada kids content</div></div></article>
-  <article class="channel"><div class="channel-icon">ॐ</div><div><h3>KathaVerse Studios</h3><p>Cinematic Indian mythology and animation</p><div class="meta">YouTube · @KathaVerseAnimations</div></div></article>
- </section>
- <div class="section-title" id="projects"><h2>Recent projects</h2><a href="#projects">View all projects →</a></div>
- <section class="content-grid">
-  <div class="panel"><div class="panel-head"><h3>Project activity</h3><span class="pill">RECENT</span></div>
-   <article class="project"><div><span class="project-code">CKW-001</span><h4>ಬನ್ನಿ ಮಕ್ಕಳೇ, ಎಣಿಸೋಣ!</h4><p>Chinnu Kids World · Final video approved</p><div class="progress"><span style="width:100%"></span></div></div><span class="status">Completed</span><span class="percent">100%</span></article>
-   <article class="project"><div><span class="project-code">KV-002</span><h4>Hanuman Enters Lanka</h4><p>KathaVerse Studios · 18 of 22 shots reviewed</p><div class="progress"><span style="width:81.8%"></span></div></div><span class="status pending">In production</span><span class="percent">81.8%</span></article>
-   <article class="project"><div><span class="project-code">BF-013</span><h4>Is It Safe to Sleep With Earbuds?</h4><p>Beyond Frame · Production review</p><div class="progress"><span style="width:100%"></span></div></div><span class="status">Completed</span><span class="percent">100%</span></article>
+<header>
+  <div class="brand">
+    <div class="brand-art-scroll" aria-label="Creator HQ dashboard header.">
+      <div class="brand-art">
+        <img class="brand-art-image" src="studio-nexus-approved-header.png" alt="Creator HQ · Master Production Command Centre">
+        <span class="status offline" id="connection" role="status" aria-live="polite">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M10 23h8M10 23l4-18 4 18M7 10a10 10 0 0 0 0 9M21 10a10 10 0 0 1 0 9M3.5 6.5a15 15 0 0 0 0 16M24.5 6.5a15 15 0 0 1 0 16"/></svg>
+          <span class="status-label">CLOUD OFFLINE</span><span class="signal-dot"></span>
+        </span>
+      </div>
+    </div>
   </div>
-  <aside class="panel" id="publishing"><div class="panel-head"><h3>Publishing schedule</h3><span class="pill">UP NEXT</span></div>
-   <div class="schedule">
-    <article class="event"><div class="event-date"><b>08</b><span>Dec</span></div><div><h4>You Were Born to Sail</h4><p>Beyond Frame · 6:30 PM IST</p><div class="type">YouTube Shorts + Instagram Reels</div></div></article>
-    <article class="event"><div class="event-date"><b>08</b><span>Dec</span></div><div><h4>Counting rhyme · Short</h4><p>Chinnu Kids World · 6:30 PM IST</p><div class="type">YouTube Shorts</div></div></article>
-    <article class="event"><div class="event-date"><b>12</b><span>Dec</span></div><div><h4>Next Beyond Frame release</h4><p>Beyond Frame · Planned slot</p><div class="type">YouTube Shorts</div></div></article>
-   </div>
-  </aside>
- </section>
- <div class="note" id="instagram"><strong>Preview only.</strong> This page is a visual concept, not connected to Supabase. No live records, account connections or analytics are changed here. The final dashboard will keep your existing features and data, with the new top navigation and clean Pure Light styling.</div>
+</header>
+<main>
+<section id="setup" class="auth">
+<h2>Connect your Creator HQ</h2>
+<p class="muted">Enter your Supabase project URL and publishable key. These are browser-safe settings. Never enter a secret key or database password.</p>
+<label>Supabase Project URL</label><input id="projectUrl" placeholder="https://your-project.supabase.co" autocomplete="url">
+<label>Supabase Publishable Key</label><input id="publishableKey" placeholder="sb_publishable_..." autocomplete="off">
+<button class="btn primary" id="saveConfig" >Connect</button>
+<p class="note">The publishable key is designed for browser use. Database access is protected by your Row Level Security policies.</p>
+<div id="setupMsg" class="note"></div>
+</section>
+<section id="auth" class="auth hidden">
+<h2>Sign in to Studio Nexus</h2>
+<p class="muted">Sign in with your email and password. Only authenticated users can open the dashboard and load cloud records.</p>
+<label>Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+<label>Password</label><input id="password" type="password" placeholder="At least 8 characters" autocomplete="current-password">
+<button class="btn primary" id="signIn">Sign in</button><button class="btn" id="signUp">Create account</button><button class="btn" id="forgotPassword">Forgot password?</button>
+<div id="authMsg" class="note"></div>
+</section>
+<section id="recovery" class="auth hidden">
+<h2>Set a new password</h2>
+<p class="muted">Enter a new password for your Studio Nexus account.</p>
+<label>New password</label><input id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+<label>Confirm new password</label><input id="confirmPassword" type="password" placeholder="Enter the password again" autocomplete="new-password">
+<button class="btn primary" id="saveNewPassword">Save new password</button>
+<div id="recoveryMsg" class="note"></div>
+</section>
+<section id="app" class="hidden">
+  <div class="account-bar account-bar-top" id="accountBar">
+    <div class="account-avatar" aria-hidden="true">NP</div>
+    <div class="account-info"><strong>Nagaraj Patil</strong><span>Creator • Admin</span><small id="accountEmail"></small></div>
+    <button id="refresh" class="refresh-button">↻ Refresh</button>
+    <div class="account-spacer"></div>
+    <button id="signOut" class="signout-button"><span aria-hidden="true">⇥</span> Sign Out</button>
+  </div>
+  <div class="mission-shell">
+    <aside class="mission-rail left-rail" aria-label="Main navigation">
+      <div class="rail-heading"><span class="rail-heading-icon">◎</span><span>STUDIO NEXUS</span></div>
+      <nav class="rail-nav">
+        <button class="rail-link active" data-view="overviewView"><span class="rail-icon">⌂</span>Overview</button>
+        <button class="rail-link" data-view="projectsView"><span class="rail-icon">▣</span>Projects</button>
+        <button class="rail-link" data-view="releasesView"><span class="rail-icon">▦</span>Releases</button>
+        <button class="rail-link" data-view="youtubeStudioView"><span class="rail-icon">▶</span>YouTube Studio</button>
+        <button class="rail-link" data-view="instagramStudioView"><span class="rail-icon">◎</span>Instagram Studio</button>
+      </nav>
+      <div class="rail-divider"></div>
+      <div class="rail-subhead"><span>◈</span> CHANNEL WORKSPACES</div>
+      <div id="quickChannels" class="quick-channel-list"></div>
+      <div class="rail-divider"></div>
+      <button class="rail-link" data-view="youtubeConnectionsView"><span class="rail-icon">▶</span>YouTube Connections</button>
+    </aside>
+
+    <div class="main-workspace">
+      <!-- HOME / OVERVIEW -->
+      <section class="app-view active" id="overviewView">
+        <div class="control-deck" id="overview">
+          <div class="deck-head">
+            <div>
+              <div class="eyebrow">THE CREATOR COMMAND CENTRE</div>
+              <h2>Your studio at a glance</h2>
+              <p>See what is active, what is in production and what is coming next.</p>
+            </div>
+            <div class="sync-meta"><span class="live-led"></span><span>DATA SYNC</span><span id="lastSync">Awaiting first sync</span></div>
+          </div>
+          <div class="overview-toolbar"><span class="overview-hint">Your channel workspaces are listed in the left menu. Open one for its projects and YouTube details.</span></div>
+        </div>
+
+        <div class="grid overview-metrics" id="metrics">
+          <div class="stat"><div class="stat-top"><small>CHANNELS</small><span class="stat-icon">▦</span></div><strong id="kChannels">03</strong><div class="stat-foot">YOUR CREATIVE STUDIOS</div></div>
+          <div class="stat"><div class="stat-top"><small>PROJECTS</small><span class="stat-icon">▣</span></div><strong id="kProjects">00</strong><div class="stat-foot">ACROSS ALL CHANNELS</div></div>
+          <div class="stat"><div class="stat-top"><small>IN PRODUCTION</small><span class="stat-icon">◷</span></div><strong id="kProduction">00</strong><div class="stat-foot">ACTIVE PROJECTS</div></div>
+          <div class="stat"><div class="stat-top"><small>UPCOMING RELEASES</small><span class="stat-icon">▤</span></div><strong id="kUpcoming">00</strong><div class="stat-foot">SCHEDULED PUBLICATIONS</div></div>
+        </div>
+
+        <div class="overview-columns">
+          <section class="summary-panel">
+            <div class="sectionhead"><h2>Current production</h2><button class="text-action" data-view="projectsView">View all projects ›</button></div>
+            <div id="overviewProductionList" class="summary-list"><div class="empty">No projects in production.</div></div>
+          </section>
+          <section class="summary-panel">
+            <div class="sectionhead"><h2>Next releases</h2><button class="text-action" data-view="releasesView">View release plan ›</button></div>
+            <div id="overviewReleaseList" class="summary-list"><div class="empty">No upcoming releases.</div></div>
+          </section>
+        </div>
+        <button class="ig-overview-box" data-view="instagramStudioView">
+          <span><strong>Instagram · BeyondKatha</strong><small id="igOverviewSummary">Weekend planner and Reels tracker</small></span>
+          <span class="ig-btn">Open Instagram Studio →</span>
+        </button>
+      </section>
+
+      <!-- ALL PROJECTS -->
+      <section class="app-view" id="projectsView">
+        <div class="page-head">
+          <div><div class="eyebrow">PROJECT WORKSPACE</div><h2>All projects</h2><p>Update production and publishing status in one place.</p></div>
+          
+        </div>
+        <div class="filter-bar">
+          <label>CHANNEL<select id="projectChannelFilter"><option value="All">All channels</option></select></label>
+          <label>PRODUCTION STATUS<select id="projectStatusFilter"><option value="All">All statuses</option><option>Not confirmed</option><option>Planned</option><option>In Production</option><option>Completed</option></select></label>
+        </div>
+        <div class="project-grid" id="projectList"></div>
+      </section>
+
+      <!-- PROJECT DETAIL / YOUTUBE PERFORMANCE -->
+      <section class="app-view" id="projectDetailView">
+        <div class="page-head project-detail-head">
+          <div>
+            <button class="back-link" data-view="projectsView">← Back to projects</button>
+            <div class="eyebrow">PROJECT DETAILS</div>
+            <h2 id="projectDetailTitle">Project</h2>
+            <p id="projectDetailSubtitle"></p>
+          </div>
+          <div id="projectDetailStatus" class="project-detail-status"></div>
+        </div>
+        <div class="project-detail-overview" id="projectDetailOverview"></div>
+        <section class="project-schedule-panel" aria-label="Project publishing schedule">
+          <div class="project-schedule-head"><h3>Publishing schedule</h3><span>ALL TIMES · IST</span></div>
+          <div id="projectScheduleList" class="project-schedule-list"><div class="yt-empty">No scheduled releases recorded for this project.</div></div>
+        </section>
+        <section class="yt-panel project-youtube-panel">
+          <div class="yt-head">
+            <div><div class="yt-eyebrow">YOUTUBE STUDIO / PROJECT VIEW</div><h2>YouTube performance</h2><p>Link the YouTube video or Short published for this project to see project-only results.</p><button class="ig-btn" type="button" id="projectInstagramPlanBtn">＋ Plan Instagram content from this project</button></div>
+            <span class="yt-pill connected"><i class="yt-led"></i><span>READ-ONLY</span></span>
+          </div>
+          <div id="projectYoutubeUnavailable" class="channel-youtube-unlinked hidden">
+            <strong>This project’s channel is not connected to YouTube yet.</strong>
+            <p>Open YouTube Connections and map the matching YouTube channel to this Studio Nexus channel.</p>
+            <button class="primary-yt" data-view="youtubeConnectionsView">Open YouTube Connections</button>
+          </div>
+          <div id="projectYoutubeTools">
+            <div class="project-video-link-row">
+              <label><small>YOUTUBE VIDEO OR SHORT</small><select id="projectVideoSelect" disabled><option value="">Load channel videos first</option></select></label>
+              <label><small>MATCH TO RELEASE SLOT</small><select id="projectPublicationSelect"><option value="">Project only · no release slot</option></select></label>
+              <button id="projectVideoLink" class="primary-yt" disabled>＋ Link video</button>
+            </div>
+            <div id="projectVideoLinks" class="project-video-links"><div class="yt-empty">No YouTube videos linked to this project yet.</div></div>
+            <div class="yt-analytics project-analytics">
+              <div class="yt-analytics-head"><h3>PROJECT ANALYTICS</h3><span class="tag">LINKED VIDEOS ONLY</span></div>
+              <div class="yt-form">
+                <label><small>START DATE</small><input id="projectAnalyticsStart" type="date"></label>
+                <label><small>END DATE</small><input id="projectAnalyticsEnd" type="date"></label>
+                <button id="projectAnalyticsLoad">Load project analytics</button>
+              </div>
+              <div class="yt-message" id="projectAnalyticsMessage">Link at least one YouTube video to load this project’s analytics.</div>
+              <div class="yt-kpis" id="projectAnalyticsKpis">
+                <div class="yt-kpi"><small>VIEWS</small><strong>—</strong></div><div class="yt-kpi"><small>WATCH TIME</small><strong>—</strong></div><div class="yt-kpi"><small>SUBSCRIBERS GAINED</small><strong>—</strong></div><div class="yt-kpi"><small>ENGAGEMENT</small><strong>—</strong></div>
+              </div>
+              <div class="yt-table-wrap" id="projectAnalyticsTable"><div class="yt-empty">Project analytics will appear here after videos are linked.</div></div>
+              <div class="yt-content-note">YouTube Analytics is delayed and may not include the current day yet. Change the date range to view processed results.</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- RELEASES -->
+      <section class="app-view" id="releasesView">
+        <div class="page-head">
+          <div><div class="eyebrow">PUBLISHING WORKSPACE</div><h2>Release schedule</h2><p>All scheduled and published items across your channels.</p></div>
+          
+        </div>
+        <div class="schedule-grid" id="scheduleList"></div>
+      </section>
+
+      <!-- YOUTUBE STUDIO / CHANNEL ANALYTICS AND LIBRARY -->
+      <section class="app-view" id="youtubeStudioView">
+        <div class="page-head">
+          <div><div class="eyebrow">YOUTUBE STUDIO</div><h2>Channel performance &amp; content</h2><p>View analytics, uploads, scheduled videos and playlists from your connected YouTube channels.</p></div>
+          <button class="text-action" data-view="youtubeConnectionsView">Manage connections ›</button>
+        </div>
+        <section class="yt-panel" id="globalYouTubeStudio">
+          <div class="yt-global-toolbar">
+            <label><small>YOUTUBE CHANNEL</small><select id="ytChannelSelect" disabled><option value="">Connect YouTube first</option></select></label>
+            <div class="yt-global-channel-note" id="ytGlobalChannelNote">Choose a connected YouTube channel.</div>
+          </div>
+          <div class="yt-analytics">
+            <div class="yt-analytics-head"><h3>CHANNEL ANALYTICS</h3><span class="tag">READ-ONLY</span></div>
+            <div class="yt-form">
+              <label><small>START DATE</small><input id="ytStartDate" type="date" disabled></label>
+              <label><small>END DATE</small><input id="ytEndDate" type="date" disabled></label>
+              <button id="ytLoadAnalytics" disabled>Load analytics</button>
+            </div>
+            <div class="yt-message" id="ytAnalyticsMessage">Select a connected channel. Today is selected by default.</div>
+            <div class="yt-kpis" id="ytAnalyticsKpis">
+              <div class="yt-kpi"><small>VIEWS</small><strong>—</strong></div><div class="yt-kpi"><small>WATCH TIME</small><strong>—</strong></div><div class="yt-kpi"><small>SUBSCRIBERS GAINED</small><strong>—</strong></div><div class="yt-kpi"><small>ENGAGEMENT</small><strong>—</strong></div>
+            </div>
+            <div class="yt-table-wrap" id="ytAnalyticsTable"><div class="yt-empty">Channel analytics will appear here after the first report.</div></div>
+            <div class="yt-content-note">YouTube Analytics is delayed. The latest 48–72 hours may be incomplete; an empty report for today does not mean the channel has no views.</div>
+          </div>
+          <div class="yt-content" id="ytContentSection">
+            <div class="yt-content-head"><div><h3>VIDEOS &amp; PLAYLISTS</h3><p id="ytContentChannelLabel">Load channel content to view uploads, scheduled videos and playlists.</p></div><button id="ytLoadContent" disabled>Load channel content</button></div>
+            <div class="yt-content-kpis" id="ytContentKpis">
+              <div class="yt-kpi"><small>TOTAL UPLOADS</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED</small><strong>—</strong></div><div class="yt-kpi"><small>PRIVATE / UNLISTED</small><strong>—</strong></div>
+            </div>
+            <div class="yt-content-grid">
+              <div class="yt-library-card"><h4>UPLOADED VIDEOS</h4><div class="yt-library-scroll" id="ytUploadedList"><div class="yt-empty">Load channel content to view uploaded videos and dates.</div></div></div>
+              <div class="yt-library-card"><h4>SCHEDULED VIDEOS</h4><div class="yt-library-scroll" id="ytScheduledList"><div class="yt-empty">Scheduled videos will appear here.</div></div></div>
+              <div class="yt-library-card" style="grid-column:1/-1"><h4>PLAYLISTS</h4><div id="ytPlaylistList"><div class="yt-empty">Your channel playlists will appear here.</div></div></div>
+            </div>
+            <div class="yt-content-note hidden" id="ytContentMore"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- INSTAGRAM STUDIO / WEEKEND PLANNER -->
+      <section class="app-view" id="instagramStudioView">
+        <div class="page-head">
+          <div><div class="eyebrow">SOCIAL CONTENT WORKSPACE</div><h2>Instagram Studio</h2><p>Track BeyondKatha followers, Reel performance and planned posts in one place.</p></div>
+        </div>
+        <section class="ig-panel">
+          <div class="ig-head">
+            <div><div class="ig-eyebrow">BEYONDKATHA · PERFORMANCE</div><h2>Instagram performance</h2><p>Account growth, Reel views and content planning.</p></div>
+            <span class="ig-pill" id="igConnectionPill"><i></i> CHECKING ACCOUNT</span>
+          </div>
+          <section class="ig-card" id="igAccountPanel" style="margin-bottom:16px">
+            <div class="ig-card-head"><div><h3>Instagram account connection</h3><p class="ig-muted">Connect your professional BeyondKatha account to import profile and recent media.</p></div><span class="ig-muted" id="igAccountName">Not connected</span></div>
+            <div class="ig-actions">
+              <button class="ig-btn primary" id="igConnectAccount">Connect Instagram</button>
+              <button class="ig-btn" id="igSyncAccount" disabled>↻ Sync Instagram</button>
+              <button class="ig-btn" id="igDisconnectAccount" disabled>Disconnect</button>
+            </div>
+            <p class="ig-note" id="igConnectionMessage" role="status" aria-live="polite">Connection status will load when Instagram Studio opens. Use an Instagram Business or Creator account.</p>
+          </section>
+          <div class="ig-overview">
+            <div class="ig-stat"><small>FOLLOWERS</small><strong id="igFollowers">—</strong></div>
+            <div class="ig-stat"><small>REELS TRACKED</small><strong id="igReelsTracked">0</strong></div>
+            <div class="ig-stat"><small>TOTAL REEL VIEWS</small><strong id="igTotalViews">0</strong></div>
+            <div class="ig-stat"><small>PLANNED POSTS</small><strong id="igPostsPlanned">0</strong></div>
+            <div class="ig-stat"><small>PUBLISHED POSTS</small><strong id="igPostsPublished">0</strong></div>
+          </div>
+          <p class="ig-note" id="igInsightsNote">Connect and sync your Instagram Professional account to load current insights. Metrics that Meta does not provide will remain blank rather than being shown as zero.</p>
+            <section class="ig-card">
+              <div class="ig-card-head"><div><h3>Plan an Instagram post</h3><p class="ig-muted">Link Reels to an existing YouTube project when relevant.</p></div></div>
+              <form id="igPostForm" class="ig-form">
+                <label class="full">POST / REEL TITLE<input id="igPostTitle" maxlength="180" required placeholder="Enter content title"></label>
+                <label>FORMAT<select id="igPostType"><option>Reel</option><option>Carousel</option><option>Story</option><option>Post</option></select></label>
+                <label>STATUS<select id="igPostStatus"><option>Idea</option><option>In Production</option><option>Ready</option><option>Scheduled</option><option>Published</option></select></label>
+                <label class="full">SOURCE PROJECT (OPTIONAL)<select id="igPostProject"><option value="">Independent Instagram content</option></select></label>
+                <label class="full">SCHEDULED DATE &amp; TIME<input id="igPostSchedule" type="datetime-local"></label>
+                <label class="full">CAPTION<textarea id="igPostCaption" maxlength="2200" placeholder="Write the Instagram caption…"></textarea></label>
+                <label class="full">HASHTAGS<textarea id="igPostHashtags" maxlength="1000" placeholder="#BeyondKatha #AIStories"></textarea></label>
+                <label class="full">INSTAGRAM POST URL (AFTER PUBLISHING)<input id="igPostUrl" type="url" placeholder="https://www.instagram.com/reel/…"></label>
+                <label class="full">NOTES (OPTIONAL)<textarea id="igPostNotes" maxlength="1000" placeholder="Asset location, cover text, collaboration notes…"></textarea></label>
+              </form>
+              <div class="ig-actions"><button class="ig-btn primary" id="igSavePost" type="button">Save to Instagram planner</button><button class="ig-btn" id="igClearPost" type="button">Clear form</button></div>
+              <div class="ig-note">This planner tracks content and imports profile/media details after account authorization. Direct publishing and Instagram Insights reporting are not enabled in this integration yet.</div>
+            </section>
+          </div>
+          <section class="ig-card" style="margin-top:16px">
+            <div class="ig-card-head"><div><h3>Instagram content tracker</h3><p class="ig-muted">Filter by project to see its planned and published Reels and performance.</p></div><span class="ig-muted" id="igPostCount">0 posts</span></div>
+            <div class="ig-form" style="margin:10px 0 14px"><label class="full">FILTER BY PROJECT<select id="igProjectFilter"><option value="all">All projects</option><option value="">Independent Instagram content</option></select></label></div>
+            <div class="ig-overview" id="igProjectMetrics" style="margin:0 0 14px">
+              <div class="ig-stat"><small>PROJECT POSTS</small><strong id="igProjectPostCount">0</strong></div>
+              <div class="ig-stat"><small>PROJECT VIEWS</small><strong id="igProjectViews">—</strong></div>
+              <div class="ig-stat"><small>PROJECT COMMENTS</small><strong id="igProjectComments">0</strong></div>
+              <div class="ig-stat"><small>PROJECT LIKES</small><strong id="igProjectLikes">0</strong></div>
+            </div>
+            <div id="igPostList" class="ig-post-list"><div class="ig-empty">No Instagram posts have been added yet.</div></div>
+          </section>
+        </section>
+      </section>
+
+      <!-- YOUTUBE CONNECTION MANAGEMENT (GLOBAL, SHOWN ONCE) -->
+      <section class="app-view" id="youtubeConnectionsView">
+        <div class="page-head">
+          <div><div class="eyebrow">INTEGRATIONS</div><h2>YouTube connections</h2><p>Connect each channel identity once and match it to its Studio Nexus workspace.</p></div>
+        </div>
+        <section class="yt-panel" id="youtubeIntegration" aria-label="YouTube connections">
+          <div class="yt-head">
+            <div><div class="yt-eyebrow">YOUTUBE STUDIO BRIDGE / READ ONLY</div><h2>Connected accounts</h2><p>Read-only access for channel details, performance analytics, videos and playlists.</p></div>
+            <span class="yt-pill" id="ytStatusPill"><i class="yt-led"></i><span id="ytStatusText">Not connected</span></span>
+          </div>
+          <div class="yt-toolbar">
+            <div><span class="yt-account-label">GOOGLE ACCOUNT</span><strong class="yt-account-value" id="ytGoogleAccount">Not linked</strong></div>
+            <div class="yt-actions">
+              <button class="primary-yt" id="ytConnect">Connect YouTube</button>
+              <button id="ytSync" disabled>↻ Sync channels</button>
+              <button class="danger-yt hidden" id="ytDisconnect">Disconnect all</button>
+            </div>
+          </div>
+          <div class="yt-message" id="ytMessage" role="status" aria-live="polite">No Google account connected yet. This integration requests read-only access only.</div>
+          <div class="connection-help">Match each YouTube identity to the correct Studio Nexus channel. This mapping is used when you open that channel's workspace.</div>
+          <div class="yt-channel-grid" id="ytChannels"><div class="yt-empty">Your connected YouTube channels will appear here.</div></div>
+        </section>
+      </section>
+
+      <!-- INDIVIDUAL CHANNEL WORKSPACE -->
+      <section class="app-view" id="channelWorkspaceView">
+        <div class="channel-page-head">
+          <button class="back-link" data-view="overviewView">← Overview</button>
+          <div class="channel-page-title"><div class="eyebrow">CHANNEL WORKSPACE</div><h2 id="channelWorkspaceTitle">Channel</h2><p id="channelWorkspaceDesc"></p></div>
+          <span class="channel-page-sync" id="channelWorkspaceHandle"></span>
+        </div>
+        <div class="channel-summary-kpis" id="channelSummaryKpis">
+          <div class="yt-kpi"><small>PROJECTS</small><strong>—</strong></div><div class="yt-kpi"><small>IN PRODUCTION</small><strong>—</strong></div><div class="yt-kpi"><small>SCHEDULED RELEASES</small><strong>—</strong></div><div class="yt-kpi"><small>PUBLISHED</small><strong>—</strong></div>
+        </div>
+        <section class="channel-tab-panel active" id="channelSummaryTab">
+          <div class="overview-columns">
+            <section class="summary-panel"><div class="sectionhead"><h2>Recent projects</h2><button class="text-action" data-channel-projects>View projects ›</button></div><div id="channelOverviewProjects" class="summary-list"><div class="empty">Choose a channel.</div></div></section>
+            <section class="summary-panel"><div class="sectionhead"><h2>Upcoming releases</h2></div><div id="channelOverviewReleases" class="summary-list"><div class="empty">No upcoming releases.</div></div></section>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+</section>
 </main>
-</body>
-</html>
+<script>
+const $=id=>document.getElementById(id);
+function setConnectionStatus(state,label){
+ const el=$('connection');
+ if(el){el.className='status '+state;const text=el.querySelector('.status-label');if(text)text.textContent=label;else el.textContent=label;}
+ const db=$('healthDbState'),sync=$('healthSyncState');
+ if(db){db.className='health-value '+(state==='online'?'good':state==='offline'?'bad':'');db.textContent=state==='online'?'Connected':state==='syncing'?'Checking':'Offline';}
+ if(sync){sync.className='health-value '+(state==='online'?'good':state==='offline'?'bad':'');sync.textContent=state==='online'?'Up to date':state==='syncing'?'Syncing…':'Unavailable';}
+ const time=$('healthSyncTime');if(time&&state==='online')time.textContent='Last successful sync · '+new Date().toLocaleTimeString();
+}
+const DEFAULT_SUPABASE_URL='https://dxqqbraigyljhdcsorof.supabase.co';
+const DEFAULT_SUPABASE_KEY='sb_publishable_v2obGSyol-XxCOYa3zu1Bg_5t5A6EfT';
+let chqClient=null,user=null,channels=[],projects=[],publications=[],filter='All',loadPromise=null,youtubeState={connected:false,channels:[],google_email:null},ytAnalyticsRows=[],ytContentCache={};
+let instagramPosts=[],instagramTasks=[],instagramWeekend=null,igPrefillProjectId=null;
+let activeView='overviewView',activeChannelId=null,activeChannelTab='overview',projectChannelFilter='All',projectStatusFilter='All';
+const defaults=[
+ {name:'Beyond Frame',slug:'beyond-frame',handle:'@BeyondFrameUncovered',desc:'English documentaries, history, science and motivational stories'},
+ {name:'Chinnu Kids World',slug:'chinnu-kids-world',handle:'',desc:'Kannada kids animation with Mittu and Chukki'},
+ {name:'KathaVerse Studios',slug:'kathaverse-studios',handle:'@KathaVerseAnimations',desc:'Indian mythology animation in premium theatrical 3D'},
+ {name:'Nammuru Stories',slug:'nammuru-stories',handle:'@NammaOoruCreations',desc:'Karnataka village life, culture and nostalgic stories'},
+ {name:'BeyondKatha Instagram',slug:'beyondkatha-instagram',handle:'@beyondkathastudio',desc:'Instagram Reels and posts for the BeyondKatha account'}
+];
+const seed=[
+ ['beyond-frame','BF-001','Chhatrapati Shivaji Maharaj’s Great Escape from Agra','Completed','Published',100,'Published'],
+ ['beyond-frame','BF-002','AI History Documentary','Not confirmed','Scheduled',0,'Scheduled'],
+ ['beyond-frame','BF-003','Western Ghats Documentary','Not confirmed','Scheduled',0,'Scheduled'],
+ ['beyond-frame','BF-004_2','11 Days Without Sleep','Not confirmed','Scheduled',0,'Scheduled'],
+ ['beyond-frame','BF-005','The Message From Tomorrow','Not confirmed','Scheduled',0,'Scheduled'],
+ ['beyond-frame','BF-006','Every Fall Builds the Rise','Not confirmed','Scheduled',0,'Scheduled'],
+ ['beyond-frame','BF-007','The Seed That Refused to Die','Not confirmed','Scheduled',0,'Scheduled'],
+ ['chinnu-kids-world','CKW-001','ಬನ್ನಿ ಮಕ್ಕಳೇ, ಎಣಿಸೋಣ!','Completed','Scheduled',100,'Scheduled'],
+ ['kathaverse-studios','KV-001','Hanuman: The Journey to Lanka','Completed','Published',100,'Published'],
+ ['kathaverse-studios','KV-002','Hanuman Enters Lanka','In Production','Pending',81.8,'In Production'],
+ ['kathaverse-studios','KV-003','Title pending','Planned','Pending',0,'Planned'],
+ ['kathaverse-studios','KV-004','Title pending','Planned','Pending',0,'Planned'],
+ ['kathaverse-studios','KV-005','Title pending','Planned','Pending',0,'Planned'],
+ ['kathaverse-studios','KV-006','Title pending','Planned','Pending',0,'Planned']
+];
+const schedules=[
+ ['BF-003','Long video','2026-12-06T10:00:00+05:30'],
+ ['BF-004_2','Short','2026-12-09T18:30:00+05:30'],
+ ['BF-005','Short','2026-12-12T18:30:00+05:30'],
+ ['BF-006','Short','2026-12-15T18:30:00+05:30'],
+ ['BF-007','Short','2026-12-18T18:30:00+05:30'],
+ ['CKW-001','Main video (16:9)','2026-12-06T18:30:00+05:30'],
+ ['CKW-001','Short (9:16)','2026-12-08T18:30:00+05:30']
+];
+function show(id){if(id==='app'&&!user)id='auth';['setup','auth','recovery','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function msg(id,text,cls=''){ $(id).textContent=text;$(id).className='note '+cls; }
+function connect(){
+ const url=localStorage.getItem('chq_url')||DEFAULT_SUPABASE_URL,key=localStorage.getItem('chq_key')||DEFAULT_SUPABASE_KEY;
+ localStorage.setItem('chq_url',url);localStorage.setItem('chq_key',key);
+ $('projectUrl').value=url;$('publishableKey').value=key;
+ if(!url||!key){show('setup');return}
+ if(!window.supabase || !window.supabase.createClient){
+   show('setup');msg('setupMsg','Supabase library did not load. Refresh this page or try another browser/network. No settings were lost.','error');setConnectionStatus('offline','NEXUS OFFLINE');return;
+ }
+ try {
+   chqClient=window.supabase.createClient(url,key);setConnectionStatus('syncing','SYNCING CLOUD');
+   const recoveryRequested =
+     new URLSearchParams(window.location.search).get('recovery')==='1' ||
+     new URLSearchParams(window.location.search).get('type')==='recovery' ||
+     new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery';
+   chqClient.auth.onAuthStateChange((event,session)=>{
+     user=session?.user||null;
+     if(event==='PASSWORD_RECOVERY' || (recoveryRequested && session)){show('recovery');return}
+     if(user)loadData();else{setConnectionStatus('offline','NEXUS OFFLINE');show('auth');}
+   });
+   chqClient.auth.getUser().then(({data,error})=>{
+     if(error && error.name!=='AuthSessionMissingError'){msg('setupMsg','Supabase connection error: '+error.message,'error');show('setup');setConnectionStatus('offline','NEXUS OFFLINE');return}
+     user=data?.user||null;
+     if(recoveryRequested){if(user)show('recovery');else{show('auth');msg('authMsg','Recovery link was not accepted. Request a fresh password reset email.','error')}}
+     else if(user)loadData();else{setConnectionStatus('offline','NEXUS OFFLINE');show('auth');}
+   }).catch(e=>{msg('setupMsg','Connection error: '+(e.message||String(e)),'error');show('setup');setConnectionStatus('offline','NEXUS OFFLINE')});
+ } catch(e) {
+   show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');setConnectionStatus('offline','NEXUS OFFLINE');
+ }
+}
+$('saveConfig').onclick=()=>{try{let u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k){msg('setupMsg','Enter a valid project URL and publishable key.','error');return}localStorage.setItem('chq_url',u);localStorage.setItem('chq_key',k);connect()}catch(e){msg('setupMsg','Setup error: '+(e.message||String(e)),'error')}};
+$('signIn').onclick=async()=>{
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){msg('authMsg','Enter your email and password.','error');return}
+ const {error}=await chqClient.auth.signInWithPassword({email,password});
+ msg('authMsg',error?error.message:'Signed in. Loading your dashboard...',error?'error':'success');
+};
+$('forgotPassword').onclick=async()=>{
+ const email=$('email').value.trim();
+ if(!email){msg('authMsg','Enter your email address first.','error');return}
+ const redirectTo=window.location.origin+window.location.pathname+'?recovery=1';
+ const {error}=await chqClient.auth.resetPasswordForEmail(email,{redirectTo});
+ msg('authMsg',error?'Could not send recovery email: '+error.message:'Password recovery email sent. Open its link to set a new password.',error?'error':'success');
+};
+$('saveNewPassword').onclick=async()=>{
+ const password=$('newPassword').value,confirm=$('confirmPassword').value;
+ if(password.length<8){msg('recoveryMsg','Use a password with at least 8 characters.','error');return}
+ if(password!==confirm){msg('recoveryMsg','The passwords do not match.','error');return}
+ const {error}=await chqClient.auth.updateUser({password});
+ if(error){msg('recoveryMsg','Could not update password: '+error.message,'error');return}
+ msg('recoveryMsg','Password updated. You can now open your dashboard.','success');
+ await chqClient.auth.signOut();
+ show('auth');
+ msg('authMsg','Password updated. Sign in with your new password.','success');
+};
+$('signUp').onclick=async()=>{
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){msg('authMsg','Enter your email and password.','error');return}
+ if(password.length<8){msg('authMsg','Use a password with at least 8 characters.','error');return}
+ const {data,error}=await chqClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.href.split('#')[0]}});
+ if(error){msg('authMsg',error.message,'error');return}
+ msg('authMsg',data.session?'Account created. Opening your dashboard...':'Account created. Check your email to confirm the address, then return here to sign in.','success');
+};
+$('signOut').onclick=async()=>{const {error}=await chqClient.auth.signOut();if(error)alert('Could not sign out: '+error.message)};
+$('refresh').onclick=loadData;
+function setAppView(viewId){
+ activeView=viewId;
+ document.querySelectorAll('.app-view').forEach(view=>view.classList.toggle('active',view.id===viewId));
+ document.querySelectorAll('.rail-link[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===viewId));
+ document.querySelectorAll('.quick-channel[data-channel-open]').forEach(button=>button.classList.toggle('active',button.dataset.channelOpen===activeChannelId && viewId==='channelWorkspaceView'));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openChannelWorkspace(channelId){
+ if(!channels.some(c=>c.id===channelId))return;
+ activeChannelId=channelId;activeChannelTab='overview';
+ renderChannelWorkspace();setAppView('channelWorkspaceView');setChannelTab('overview');
+}
+function setChannelTab(tab){
+ activeChannelTab=tab;
+ document.querySelectorAll('[data-channel-tab]').forEach(button=>button.classList.toggle('active',button.dataset.channelTab===tab));
+ document.querySelectorAll('.channel-tab-panel').forEach(panel=>panel.classList.toggle('active',panel.id===(tab==='overview'?'channelSummaryTab':'channelYouTubeTab')));
+ 
+}
+document.addEventListener('click',event=>{
+ const projectButton=event.target.closest('[data-project-open]');
+ if(projectButton){openProjectDetail(projectButton.dataset.projectOpen);return;}
+ const viewButton=event.target.closest('[data-view]');
+ if(viewButton){setAppView(viewButton.dataset.view);if(viewButton.dataset.view==='youtubeStudioView')openYouTubeStudio();if(viewButton.dataset.view==='instagramStudioView')openInstagramStudio();return;}
+ const channelButton=event.target.closest('[data-channel-open]');
+ if(channelButton){openChannelWorkspace(channelButton.dataset.channelOpen);return;}
+ const tabButton=event.target.closest('[data-channel-tab]');
+ if(tabButton){setChannelTab(tabButton.dataset.channelTab);return;}
+ const channelProjectsButton=event.target.closest('[data-channel-projects]');
+ if(channelProjectsButton){projectChannelFilter=activeChannelId||'All';$('projectChannelFilter').value=projectChannelFilter;renderProjectWorkspace();setAppView('projectsView');return;}
+ const igProjectButton=event.target.closest('[data-project-to-instagram]');
+ if(igProjectButton){igPrefillProjectId=igProjectButton.dataset.projectToInstagram;setAppView('instagramStudioView');openInstagramStudio();return;}
+});
+$('projectChannelFilter').onchange=()=>{projectChannelFilter=$('projectChannelFilter').value;renderProjectWorkspace();};
+$('projectStatusFilter').onchange=()=>{projectStatusFilter=$('projectStatusFilter').value;renderProjectWorkspace();};
+async function loadData(){
+ if(!user){show('auth');return}
+ if(loadPromise)return loadPromise;
+ loadPromise=(async()=>{
+ setConnectionStatus('syncing','NEXUS SYNCING');
+ try{
+  let r=await chqClient.from('channels').select('*').order('name');if(r.error)throw r.error;channels=r.data||[];
+  if(!channels.length){
+   const rows=defaults.map(c=>({...c,user_id:user.id}));
+   r=await chqClient.from('channels').insert(rows).select();if(r.error)throw r.error;channels=r.data||[];
+  }
+  r=await chqClient.from('projects').select('*').order('project_code');if(r.error)throw r.error;projects=r.data||[];
+  if(!projects.length){
+   const rows=seed.map(s=>({channel_id:channels.find(c=>c.slug===s[0]).id,project_code:s[1],title:s[2],production_status:s[3],publishing_status:s[4],progress:s[5],metadata:{initial_status:s[6]}}));
+   r=await chqClient.from('projects').insert(rows).select();if(r.error)throw r.error;projects=r.data||[];
+  }
+  r=await chqClient.from('project_publications').select('*').order('scheduled_at');if(r.error)throw r.error;publications=r.data||[];
+  if(!publications.length){
+   const rows=schedules.map(s=>{const p=projects.find(p=>p.project_code===s[0]);return {project_id:p.id,format:s[1],scheduled_at:s[2],status:'Scheduled'}});
+   r=await chqClient.from('project_publications').insert(rows).select();if(r.error)throw r.error;publications=r.data||[];
+  }
+  setConnectionStatus('online','CLOUD CONNECTED');$('lastSync').textContent='Last synced '+new Date().toLocaleTimeString();render();setAppView('overviewView');show('app');await refreshYouTubeStatus();
+  try{await loadInstagramWorkspaceData(true);renderInstagramOverview();}catch(igErr){console.warn('Instagram planner data could not be loaded:',igErr);}
+  try{const syncResult=await chqClient.functions.invoke('youtube-integration',{body:{action:'sync_my_publishing_status'}});if(!syncResult.error&&!syncResult.data?.error)await refreshPublishingBoardData();}catch(e){console.warn('Initial YouTube publish-state sync skipped:',e);}
+ }catch(e){setConnectionStatus('offline','NEXUS OFFLINE');alert('Could not load cloud data: '+e.message+'\nCheck that the SQL setup completed and you are signed in.') }
+ })();
+ try{return await loadPromise}finally{loadPromise=null}
+}
+let liveBoardRefreshTimer=null;
+function startLiveBoardRefresh(){
+ if(liveBoardRefreshTimer)return;
+ liveBoardRefreshTimer=setInterval(()=>{if(user&&!document.hidden&&!loadPromise)refreshPublishingBoardData();},60000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)refreshPublishingBoardData();});
+startLiveBoardRefresh();
+
+function ytMessage(text,kind=''){const el=$('ytMessage');if(el){el.textContent=text;el.className='yt-message'+(kind?' '+kind:'')}}
+function ytAnalyticsMessage(text,kind=''){const el=$('ytAnalyticsMessage');if(el){el.textContent=text;el.className='yt-message'+(kind?' '+kind:'')}}
+function ytNumber(value){const n=Number(value||0);return Number.isFinite(n)?n:0}
+function ytFmt(value){return Math.round(ytNumber(value)).toLocaleString('en-IN')}
+function localDateValue(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function initYouTubeDates(){const today=new Date(),value=localDateValue(today);if($('ytStartDate')&&!$('ytStartDate').value)$('ytStartDate').value=value;if($('ytEndDate')&&!$('ytEndDate').value)$('ytEndDate').value=value;$('ytStartDate').max=value;$('ytEndDate').max=value}
+function consumeYouTubeCallback(){
+ const url=new URL(window.location.href),status=url.searchParams.get('youtube'),message=url.searchParams.get('message');
+ if(!status)return;
+ setAppView('youtubeConnectionsView');
+ if(status==='connected')ytMessage('Google authorization completed. '+(message||'YouTube connection saved.'),'success');
+ else ytMessage('Google connection failed: '+(message||'Unknown authorization error.'),'error');
+ url.searchParams.delete('youtube');url.searchParams.delete('message');
+ history.replaceState({},'',url.pathname+(url.search?url.search:'')+url.hash);
+}
+function renderYouTube(){
+ const connected=!!youtubeState.connected,ytChannels=youtubeState.channels||[];
+ const pill=$('ytStatusPill');pill.className='yt-pill'+(connected?' connected':'');$('ytStatusText').textContent=connected?'CONNECTED':'NOT CONNECTED';
+ $('ytGoogleAccount').textContent=youtubeState.google_email||'Not linked';
+ $('ytConnect').classList.remove('hidden');$('ytConnect').textContent=connected?'＋ Connect another channel':'Connect YouTube';$('ytSync').disabled=!connected;$('ytDisconnect').classList.toggle('hidden',!connected);$('ytDisconnect').textContent='Disconnect all';
+ ['ytChannelSelect','ytStartDate','ytEndDate','ytLoadAnalytics','ytLoadContent'].forEach(id=>$(id).disabled=!connected);
+ if(!connected){
+  $('ytChannels').innerHTML='<div class="yt-empty">Your connected YouTube channels will appear here.</div>';
+  $('ytChannelSelect').innerHTML='<option value="">Connect YouTube first</option>';
+  return;
+ }
+ const oldSelection=$('ytChannelSelect').value;
+ $('ytChannelSelect').innerHTML=ytChannels.map(c=>`<option value="${esc(c.channel_id)}">${esc(c.channel_title)}</option>`).join('')||'<option value="">No channels found</option>';
+ if(ytChannels.some(c=>c.channel_id===oldSelection))$('ytChannelSelect').value=oldSelection;
+ else if(ytChannels.length){const mapped=ytChannels.find(c=>c.studio_channel_id);$('ytChannelSelect').value=(mapped||ytChannels[0]).channel_id;}
+ $('ytChannels').innerHTML=ytChannels.map(c=>{
+  const selectOptions='<option value="">Not mapped</option>'+channels.map(sc=>`<option value="${esc(sc.id)}" ${c.studio_channel_id===sc.id?'selected':''}>${esc(sc.name)}</option>`).join('');
+  const image=c.thumbnail_url?`<img class="yt-avatar" src="${esc(c.thumbnail_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="yt-avatar yt-avatar-fallback">▶</div>';
+  return `<article class="yt-channel"><div class="yt-channel-top">${image}<div class="yt-title"><strong>${esc(c.channel_title)}</strong><small>${esc(c.custom_url||c.channel_id)}</small></div></div><div class="yt-stats"><span><b>${ytFmt(c.subscriber_count)}</b> subscribers</span><span><b>${ytFmt(c.view_count)}</b> views</span><span><b>${ytFmt(c.video_count)}</b> videos</span></div><div class="yt-map-row"><select aria-label="Map ${esc(c.channel_title)} to Studio Nexus channel" data-yt-map="${esc(c.channel_id)}">${selectOptions}</select><button class="yt-map-button" data-yt-map-save="${esc(c.channel_id)}">Save map</button></div></article>`;
+ }).join('')||'<div class="yt-empty">Google connected, but no channels were returned for this account.</div>';
+}
+async function refreshYouTubeStatus(){
+ if(!chqClient||!user)return;
+ consumeYouTubeCallback();
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'status'}});
+  if(error)throw error;
+  youtubeState=data||{connected:false,channels:[]};
+  renderYouTube();
+  if(youtubeState.connected)ytMessage('Connected to '+(youtubeState.google_email||'Google account')+'. '+(youtubeState.channels||[]).length+' YouTube channel(s) available. Use Connect another channel to add a Brand Account.','success');
+  else if(!$('ytMessage').classList.contains('success')&&!$('ytMessage').classList.contains('error'))ytMessage('No Google account connected yet. This integration requests read-only access only.');
+  if(youtubeState.connected && activeView==='youtubeStudioView'){initYouTubeDates();openYouTubeStudio();}
+ }catch(e){
+  const details=e?.message||'Could not read connection status.';
+  youtubeState={connected:false,channels:[],google_email:null};renderYouTube();ytMessage('YouTube status could not be loaded. '+details,'error');
+ }
+}
+$('ytConnect').onclick=async()=>{
+ const btn=$('ytConnect');btn.disabled=true;ytMessage('Preparing secure Google authorization…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'start'}});
+  if(error)throw error;
+  if(!data?.authorization_url)throw new Error(data?.error||'Google authorization URL was not returned.');
+  const authUrl=new URL(data.authorization_url);
+  if(authUrl.origin!=='https://accounts.google.com')throw new Error('Unexpected Google authorization destination.');
+  window.location.assign(authUrl.toString());
+ }catch(e){ytMessage('Could not start YouTube connection: '+(e.message||String(e)),'error');btn.disabled=false;}
+};
+$('ytSync').onclick=async()=>{
+ const btn=$('ytSync');btn.disabled=true;ytMessage('Syncing YouTube channels…');
+ try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'sync'}});if(error)throw error;youtubeState=data||youtubeState;renderYouTube();ytMessage('Channel list refreshed. '+(youtubeState.channels||[]).length+' channel(s) found.','success');}
+ catch(e){ytMessage('Channel sync failed: '+(e.message||String(e)),'error');}
+ finally{btn.disabled=!youtubeState.connected;}
+};
+$('ytDisconnect').onclick=async()=>{
+ if(!confirm('Disconnect all YouTube channel identities from Studio Nexus? This revokes saved connections and removes synced YouTube channel data from this dashboard.'))return;
+ const btn=$('ytDisconnect');btn.disabled=true;ytMessage('Disconnecting YouTube…');
+ try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'disconnect'}});if(error)throw error;youtubeState={connected:false,channels:[],google_email:null,connection_count:0};renderYouTube();ytAnalyticsRows=[];ytContentCache={};renderYouTubeAnalytics(null);renderYouTubeContent(null);ytMessage('All YouTube connections disconnected.','success');}
+ catch(e){ytMessage('Disconnect failed: '+(e.message||String(e)),'error');}
+ finally{btn.disabled=false;}
+};
+document.addEventListener('click',async event=>{
+ const mapButton=event.target.closest('[data-yt-map-save]');if(!mapButton)return;
+ const channelId=mapButton.dataset.ytMapSave,select=document.querySelector(`[data-yt-map="${CSS.escape(channelId)}"]`);
+ if(!select)return;mapButton.disabled=true;
+ try{const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'map',channel_id:channelId,studio_channel_id:select.value||null}});if(error)throw error;
+  youtubeState.channels=(youtubeState.channels||[]).map(c=>c.channel_id===channelId?{...c,studio_channel_id:data.channel.studio_channel_id}:c);renderYouTube();ytMessage('Channel mapping saved.','success');if(activeView==='youtubeStudioView')openYouTubeStudio();
+ }catch(e){ytMessage('Could not save channel mapping: '+(e.message||String(e)),'error');}finally{mapButton.disabled=false;}
+});
+function renderYouTubeAnalytics(data){
+ const kpi=$('ytAnalyticsKpis'),table=$('ytAnalyticsTable');
+ if(!data||!data.rows||!data.rows.length){kpi.innerHTML=['VIEWS','WATCH TIME','SUBSCRIBERS GAINED','ENGAGEMENT'].map(label=>`<div class="yt-kpi"><small>${label}</small><strong>—</strong></div>`).join('');table.innerHTML='<div class="yt-empty">No analytics rows returned for this channel and date range.</div>';return;}
+ const headers=(data.column_headers||[]).map(h=>h.name),idx=name=>headers.indexOf(name),sum=name=>data.rows.reduce((v,row)=>v+ytNumber(row[idx(name)]),0);
+ const views=sum('views'),minutes=sum('estimatedMinutesWatched'),gained=sum('subscribersGained'),engagement=sum('likes')+sum('comments')+sum('shares');
+ kpi.innerHTML=[['VIEWS',ytFmt(views)],['WATCH TIME',ytFmt(minutes/60)+' hrs'],['SUBSCRIBERS GAINED','+'+ytFmt(gained)],['ENGAGEMENT',ytFmt(engagement)]].map(([label,value])=>`<div class="yt-kpi"><small>${label}</small><strong>${value}</strong></div>`).join('');
+ const displayHeaders=['day','views','estimatedMinutesWatched','averageViewDuration','likes','comments','shares','subscribersGained','subscribersLost'];
+ const labels={day:'DATE',views:'VIEWS',estimatedMinutesWatched:'WATCH MINUTES',averageViewDuration:'AVG VIEW SEC',likes:'LIKES',comments:'COMMENTS',shares:'SHARES',subscribersGained:'SUBS +',subscribersLost:'SUBS −'};
+ const present=displayHeaders.filter(h=>idx(h)>=0),rows=data.rows.slice(-14).reverse();
+ table.innerHTML=`<table class="yt-table"><thead><tr>${present.map(h=>`<th>${labels[h]||h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+present.map(h=>`<td>${h==='day'?esc(row[idx(h)]):ytFmt(row[idx(h)])}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+}
+let ytLastAutoAnalyticsKey='';
+async function loadYouTubeAnalytics(automatic=false){
+ const channelId=$('ytChannelSelect').value,startDate=$('ytStartDate').value,endDate=$('ytEndDate').value;
+ if(!channelId||!startDate||!endDate){if(!automatic)ytAnalyticsMessage('Select a channel and both dates first.','error');return;}
+ if(startDate>endDate){ytAnalyticsMessage('Start date must be on or before the end date.','error');return;}
+ const key=channelId+'|'+startDate+'|'+endDate;
+ if(automatic&&ytLastAutoAnalyticsKey===key)return;
+ if(automatic)ytLastAutoAnalyticsKey=key;
+ const btn=$('ytLoadAnalytics');btn.disabled=true;
+ ytAnalyticsMessage(automatic?'Loading today’s YouTube Analytics automatically…':'Fetching YouTube Analytics report…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'analytics',channel_id:channelId,start_date:startDate,end_date:endDate}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  renderYouTubeAnalytics(data);
+  if(data?.rows?.length){ytAnalyticsMessage(`Analytics loaded for ${data.channel_title||'selected channel'} · ${startDate} to ${endDate}.`,'success');}
+  else{ytAnalyticsMessage(`No daily report rows were returned for ${startDate} to ${endDate}. YouTube Analytics usually lags 48–72 hours. Try a range ending a few days earlier to view the latest processed data.`,'warning');}
+ }catch(e){ytAnalyticsMessage('Analytics request failed: '+(e.message||String(e)),'error');renderYouTubeAnalytics(null);}
+ finally{btn.disabled=!youtubeState.connected;}
+}
+$('ytLoadAnalytics').onclick=()=>loadYouTubeAnalytics(false);
+
+function ytWhen(value){if(!value)return 'Date unavailable';const date=new Date(value);return Number.isNaN(date.getTime())?'Date unavailable':date.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST'}
+function renderYouTubeContent(data){
+ const kpi=$('ytContentKpis'),uploaded=$('ytUploadedList'),scheduled=$('ytScheduledList'),playlistEl=$('ytPlaylistList'),more=$('ytContentMore');
+ if(!data){kpi.innerHTML=[['TOTAL UPLOADS','—'],['PUBLISHED','—'],['SCHEDULED','—'],['PRIVATE / UNLISTED','—'],].map(([a,b])=>`<div class="yt-kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');uploaded.innerHTML='<div class="yt-empty">Load channel content to view uploaded videos and dates.</div>';scheduled.innerHTML='<div class="yt-empty">Scheduled videos will appear here.</div>';playlistEl.innerHTML='<div class="yt-empty">Your channel playlists will appear here.</div>';more.classList.add('hidden');return;}
+ const c=data.counts||{};kpi.innerHTML=[['TOTAL UPLOADS',ytFmt(c.total_uploaded)],['PUBLISHED',ytFmt(c.published)],['SCHEDULED',ytFmt(c.scheduled)],['PRIVATE / UNLISTED',ytFmt((c.private_unpublished||0)+(c.unlisted||0))],].map(([a,b])=>`<div class="yt-kpi"><small>${a}</small><strong>${b}</strong></div>`).join('');
+ const videos=data.videos||[];
+ uploaded.innerHTML=videos.length?videos.map(v=>{const state=v.state||'Unknown',cls=state==='Published'?'published':state==='Scheduled'?'scheduled':(state==='Private / unpublished'||state==='Unlisted')?'private':'';const date=v.published_at?`Published ${ytWhen(v.published_at)}`:`Uploaded ${ytWhen(v.uploaded_at)}`;const thumb=v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="yt-avatar yt-avatar-fallback">▶</div>';return `<div class="yt-video-row">${thumb}<div><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a><small>${esc(date)} · ${ytFmt(v.view_count)} views</small></div><span class="yt-state ${cls}">${esc(state)}</span></div>`}).join(''):'<div class="yt-empty">No uploaded videos were returned for this channel.</div>';
+ const planned=data.scheduled_videos||[];
+ scheduled.innerHTML=planned.length?planned.map(v=>{const thumb=v.thumbnail_url?`<img src="${esc(v.thumbnail_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="yt-avatar yt-avatar-fallback">▶</div>';return `<div class="yt-video-row">${thumb}<div><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a><small>Scheduled for ${esc(ytWhen(v.scheduled_at))}</small></div><span class="yt-state scheduled">Scheduled</span></div>`}).join(''):'<div class="yt-empty">No scheduled videos found.</div>';
+ const playlists=data.playlists||[];
+ playlistEl.innerHTML=playlists.length?`<div class="yt-playlist-list">${playlists.map(p=>`<div class="yt-playlist-row"><div><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a><small>${esc(p.privacy_status||'unknown')} · Created ${esc(ytWhen(p.published_at))}</small></div><span class="yt-state">${ytFmt(p.video_count)} videos</span></div>`).join('')}</div>`:'<div class="yt-empty">No user-created playlists were returned.</div>';
+ const warnings=[];if(data.has_more_uploads)warnings.push('Only the first 2,500 upload entries were checked.');if(data.has_more_playlists)warnings.push('Only the first 500 playlists were checked.');
+ more.textContent=warnings.join(' ');more.classList.toggle('hidden',!warnings.length);
+ $('ytContentChannelLabel').textContent=(data.channel_title||'Selected channel')+' · Updated '+ytWhen(data.fetched_at);
+}
+function linkedYouTubeChannelForStudio(studioChannelId){return (youtubeState.channels||[]).find(c=>c.studio_channel_id===studioChannelId)||null;}
+async function openYouTubeStudio(){
+ const channelId=$('ytChannelSelect')?.value;
+ const selected=(youtubeState.channels||[]).find(c=>c.channel_id===channelId);
+ if(!selected){ytAnalyticsMessage('Connect a YouTube channel in YouTube Connections to begin.','warning');renderYouTubeAnalytics(null);renderYouTubeContent(null);$('ytGlobalChannelNote').textContent='No connected YouTube channel selected.';return;}
+ $('ytGlobalChannelNote').textContent=(selected.studio_channel_id?'Mapped to '+(channels.find(c=>c.id===selected.studio_channel_id)?.name||'Studio Nexus channel'):'Not mapped to a Studio Nexus channel')+' · '+(selected.custom_url||selected.channel_id);
+ $('ytContentChannelLabel').textContent=selected.channel_title+' · Loading channel library…';
+ initYouTubeDates();
+ await loadYouTubeAnalytics(true);
+ await loadYouTubeContent(true);
+}
+async function fetchYouTubeContent(channelId){
+ if(ytContentCache[channelId])return ytContentCache[channelId];
+ const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'channel_content',channel_id:channelId}});
+ if(error)throw error;if(data?.error)throw new Error(data.error);
+ ytContentCache[channelId]=data;return data;
+}
+async function loadYouTubeContent(automatic=false){
+ const channelId=$('ytChannelSelect').value;
+ if(!channelId){if(!automatic)ytAnalyticsMessage('Select a connected YouTube channel first.','warning');return;}
+ const btn=$('ytLoadContent');btn.disabled=true;btn.textContent='Loading channel content…';
+ $('ytContentChannelLabel').textContent='Retrieving uploads, scheduled videos and playlists…';
+ try{const data=await fetchYouTubeContent(channelId);renderYouTubeContent(data);}
+ catch(e){$('ytContentChannelLabel').textContent='Could not load channel content.';const m=e?.message||String(e);$('ytUploadedList').innerHTML=`<div class="yt-empty">${esc(m)}</div>`;}
+ finally{btn.disabled=!youtubeState.connected;btn.textContent='Load channel content';}
+}
+$('ytLoadContent').onclick=()=>loadYouTubeContent(false);
+$('ytChannelSelect').onchange=()=>{ytLastAutoAnalyticsKey='';openYouTubeStudio();};
+initYouTubeDates();
+
+ function progressFor(p){
+  const production={
+    'Not confirmed':0,
+    'Planned':10,
+    'In Production':50,
+    'Completed':70
+  };
+
+  const publishing={
+    'Pending':0,
+    'Scheduled':20,
+    'Published':30
+  };
+
+  return Math.min(100,
+    (production[p.production_status] ?? 0) +
+    (publishing[p.publishing_status] ?? 0)
+  );
+}
+ function statusWarning(p){
+  if(p.publishing_status==='Published' && p.production_status!=='Completed'){
+    return 'Warning: Published before production completed';
+  }
+
+  if(p.publishing_status==='Scheduled' && p.production_status!=='Completed'){
+    return 'Warning: Scheduled before production completed';
+  }
+
+  return '';
+}
+function getChannelProjects(channelId){return projects.filter(p=>p.channel_id===channelId);}
+function getChannelPublications(channelId){return publications.filter(pub=>{const project=projects.find(p=>p.id===pub.project_id);return project&&project.channel_id===channelId;});}
+function projectNextScheduledHtml(project){
+ const rows=publications.filter(pub=>pub.project_id===project.id&&pub.status==='Scheduled'&&pub.scheduled_at).sort((a,b)=>new Date(a.scheduled_at)-new Date(b.scheduled_at));
+ if(!rows.length)return project.publishing_status==='Scheduled'?'<div class="project-card-schedule"><small>NEXT RELEASE</small>Scheduled · date/time not recorded</div>':'';
+ const next=rows[0],d=new Date(next.scheduled_at);
+ const when=Number.isNaN(d.getTime())?'Date unavailable':d.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST';
+ return `<div class="project-card-schedule"><small>NEXT RELEASE · ${esc(next.format||'Publication')}</small>${esc(when)}${rows.length>1?` · +${rows.length-1} more`:''}</div>`;
+}
+function formatSchedule(pub){
+ const project=projects.find(p=>p.id===pub.project_id);if(!project)return '';
+ const date=pub.scheduled_at?new Date(pub.scheduled_at):null;
+ const when=date&&!Number.isNaN(date.getTime())?date.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST':'Date not set';
+ return `<div class="summary-row"><div class="summary-row-main"><strong>${esc(project.project_code)} · ${esc(project.title)}</strong><small>${esc(channels.find(c=>c.id===project.channel_id)?.name||'Channel')} · ${esc(pub.format||'Publication')}</small></div><span class="summary-meta">${esc(when)}</span></div>`;
+}
+function renderScheduleList(containerId,pubs,limit=null){
+ const target=$(containerId);if(!target)return;
+ const rows=[...pubs].filter(pub=>pub.status==='Scheduled').sort((a,b)=>new Date(a.scheduled_at||0)-new Date(b.scheduled_at||0));
+ const selected=limit?rows.slice(0,limit):rows;
+ target.innerHTML=selected.map(pub=>{
+  const project=projects.find(x=>x.id===pub.project_id);if(!project)return '';
+  const d=pub.scheduled_at?new Date(pub.scheduled_at):null;
+  const day=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-IN',{day:'2-digit',timeZone:'Asia/Kolkata'}):'--';
+  const month=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-IN',{month:'short',timeZone:'Asia/Kolkata'}).toUpperCase():'TBD';
+  const time=d&&!Number.isNaN(d.getTime())?d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST':'Time not set';
+  const dateLabel=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'Date not set';
+  return `<div class="schedule-item"><div class="schedule-date"><strong>${day}</strong><span>${month}</span></div><div class="schedule-info"><h4>${esc(project.project_code)} · ${esc(project.title)}</h4><p>${esc(channels.find(c=>c.id===project.channel_id)?.name||'Channel')} · ${esc(pub.format||'Publication')} · ${dateLabel}</p></div><div class="schedule-time">${time}<br><span class="tag publishing">Scheduled</span></div></div>`;
+ }).join('')||'<div class="empty">No upcoming scheduled releases.</div>';
+}
+function renderProjectCards(containerId,list){
+ const target=$(containerId);if(!target)return;
+ target.innerHTML=list.map(p=>{
+  const score=progressFor(p);
+  const barColor=score===100?'#48d597':score>=76?'#62a9ee':score>=51?'#d9ad54':score>=26?'#e9a23b':'#ef7777';
+  const warning=statusWarning(p);
+  const pubClass=p.publishing_status==='Published'?'published':p.publishing_status==='Scheduled'?'publishing':'';
+  return `<article class="project-card"><div class="project-top"><div class="project-identity"><span class="project-code">${esc(p.project_code)}</span><h4>${esc(p.title)}</h4>${warning?`<small class="project-warning">⚠ ${esc(warning)}</small>`:''}</div><div class="project-tags"><span class="tag production">${esc(p.production_status)}</span><span class="tag ${pubClass}">${esc(p.publishing_status)}</span></div></div>${projectNextScheduledHtml(p)}<div class="project-track"><div class="track-meta"><span>WORKFLOW COMPLETION</span><strong>${score}%</strong></div><div class="progress"><span style="width:${score}%;background:${barColor};color:${barColor}"></span></div></div><div class="project-controls"><label><small>PRODUCTION PHASE</small><select data-prod="${p.id}">${['Not confirmed','Planned','In Production','Completed'].map(v=>`<option ${p.production_status===v?'selected':''}>${v}</option>`).join('')}</select></label><label><small>PUBLISHING STATE</small><select data-pub="${p.id}">${['Pending','Scheduled','Published'].map(v=>`<option ${p.publishing_status===v?'selected':''}>${v}</option>`).join('')}</select></label></div><div class="project-open-row"><button class="project-open-btn" data-project-open="${p.id}">Open project &amp; YouTube analytics →</button></div></article>`;
+ }).join('')||'<div class="empty">No projects found for this selection.</div>';
+ target.querySelectorAll('[data-prod]').forEach(select=>select.onchange=()=>updateProject(select.dataset.prod,{production_status:select.value}));
+ target.querySelectorAll('[data-pub]').forEach(select=>select.onchange=()=>updateProject(select.dataset.pub,{publishing_status:select.value}));
+}
+function renderProjectWorkspace(){
+ const channelId=projectChannelFilter;
+ const status=projectStatusFilter;
+ const list=projects.filter(p=>(channelId==='All'||p.channel_id===channelId)&&(status==='All'||p.production_status===status));
+ renderProjectCards('projectList',list);
+}
+function renderOverview(){
+ const now=Date.now();
+ const scheduled=publications.filter(p=>p.status==='Scheduled'&&p.scheduled_at&&new Date(p.scheduled_at).getTime()>=now);
+ $('kChannels').textContent=String(channels.length).padStart(2,'0');
+ $('kProjects').textContent=String(projects.length).padStart(2,'0');
+ $('kProduction').textContent=String(projects.filter(p=>p.production_status==='In Production').length).padStart(2,'0');
+ $('kUpcoming').textContent=String(scheduled.length).padStart(2,'0');
+ const active=projects.filter(p=>p.production_status==='In Production');
+ $('overviewProductionList').innerHTML=active.length?active.map(p=>`<div class="summary-row"><div class="summary-row-main"><strong>${esc(p.project_code)} · ${esc(p.title)}</strong><small>${esc(channels.find(c=>c.id===p.channel_id)?.name||'Channel')} · ${esc(p.publishing_status||'Pending')}</small></div><span class="summary-meta">${Math.round(progressFor(p))}%</span></div>`).join(''):'<div class="empty">No projects are currently in production.</div>';
+ renderScheduleList('overviewReleaseList',scheduled,4);
+}
+function renderChannelWorkspace(){
+ const channel=channels.find(c=>c.id===activeChannelId);if(!channel)return;
+ const list=getChannelProjects(channel.id),pubs=getChannelPublications(channel.id);
+ $('channelWorkspaceTitle').textContent=channel.name;
+ $('channelWorkspaceDesc').textContent=channel.desc||'Channel workspace';
+ $('channelWorkspaceHandle').textContent=channel.handle||'';
+ const upcoming=pubs.filter(pub=>pub.status==='Scheduled'&&pub.scheduled_at&&new Date(pub.scheduled_at).getTime()>=Date.now());
+ const counts=[['PROJECTS',list.length],['IN PRODUCTION',list.filter(p=>p.production_status==='In Production').length],['UPCOMING RELEASES',upcoming.length],['PUBLISHED',list.filter(p=>p.publishing_status==='Published').length]];
+ $('channelSummaryKpis').innerHTML=counts.map(([label,value])=>`<div class="yt-kpi"><small>${label}</small><strong>${ytFmt(value)}</strong></div>`).join('');
+ const recent=[...list].sort((a,b)=>String(b.updated_at||b.created_at||'').localeCompare(String(a.updated_at||a.created_at||''))).slice(0,5);
+ $('channelOverviewProjects').innerHTML=recent.length?recent.map(p=>`<div class="summary-row"><button class="summary-project-button" data-project-open="${p.id}"><span class="summary-row-main"><strong>${esc(p.project_code)} · ${esc(p.title)}</strong><small>${esc(p.production_status)} · ${esc(p.publishing_status)}</small></span><span class="summary-meta">${Math.round(progressFor(p))}% ›</span></button></div>`).join(''):'<div class="empty">No projects are registered for this channel.</div>';
+ renderScheduleList('channelOverviewReleases',upcoming,5);
+}
+async function refreshPublishingBoardData(){
+ if(!user||!chqClient)return;
+ try{
+  const [projectResult,publicationResult]=await Promise.all([
+   chqClient.from('projects').select('*').order('project_code'),
+   chqClient.from('project_publications').select('*').order('scheduled_at')
+  ]);
+  if(projectResult.error||publicationResult.error)return;
+  projects=projectResult.data||[];publications=publicationResult.data||[];
+  try{await loadInstagramWorkspaceData(false);}catch(igErr){console.warn('Instagram live refresh skipped:',igErr);}
+  render();
+  const activeProject=projects.find(p=>p.id===activeProjectId);
+  if(activeView==='projectDetailView'&&activeProject){
+   renderProjectOverview(activeProject);
+   renderProjectVideoLinks();
+   renderProjectPublicationOptions();
+  }
+  if(activeView==='instagramStudioView')renderInstagramStudio();
+  $('lastSync').textContent='Live board updated '+new Date().toLocaleTimeString();
+ }catch(e){console.warn('Live publishing refresh failed:',e);}
+}
+
+function render(){
+ $('accountEmail').textContent=user?.email||'Signed-in Studio Nexus account';
+ $('quickChannels').innerHTML=channels.map(c=>{
+  const count=getChannelProjects(c.id).length;
+  const inProduction=getChannelProjects(c.id).filter(p=>p.production_status==='In Production').length;
+  return `<button class="quick-channel ${activeChannelId===c.id&&activeView==='channelWorkspaceView'?'active':''}" data-channel-open="${esc(c.id)}"><span class="quick-logo">${c.name==='Beyond Frame'?'▶':c.name==='Chinnu Kids World'?'✿':c.name==='Nammuru Stories'?'⌂':c.name==='BeyondKatha Instagram'?'◎':'✦'}</span><span class="quick-channel-text"><strong>${esc(c.name)}</strong><small>${count} projects · ${inProduction} active</small></span><span class="quick-chevron">›</span></button>`;
+ }).join('');
+ const select=$('projectChannelFilter'),old=select.value;
+ select.innerHTML='<option value="All">All channels</option>'+channels.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+ select.value=channels.some(c=>c.id===old)?old:projectChannelFilter;
+ projectChannelFilter=select.value;
+ renderOverview();renderProjectWorkspace();renderInstagramOverview();
+ renderScheduleList('scheduleList',publications);
+ if(activeChannelId)renderChannelWorkspace();
+ document.querySelectorAll('.rail-link[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===activeView));
+ document.querySelectorAll('.quick-channel[data-channel-open]').forEach(button=>button.classList.toggle('active',button.dataset.channelOpen===activeChannelId&&activeView==='channelWorkspaceView'));
+}
+
+async function updateProject(id,patch){
+  const current=projects.find(p=>p.id===id);
+  if(!current)return;
+
+  const updated={...current,...patch};
+  updated.progress=progressFor(updated);
+
+  const {error}=await chqClient
+    .from('projects')
+    .update({...patch,progress:updated.progress})
+    .eq('id',id);
+
+  if(error){
+    alert('Save failed: '+error.message);
+    loadData();
+    return;
+  }
+
+  projects=projects.map(p=>p.id===id?updated:p);
+  $('lastSync').textContent='Saved to cloud '+new Date().toLocaleTimeString();
+  render();
+ }
+let activeProjectId=null,activeProjectVideoLinks=[];
+function projectDateDefaults(){const today=localDateValue(new Date());$('projectAnalyticsStart').value=today;$('projectAnalyticsEnd').value=today;$('projectAnalyticsStart').max=today;$('projectAnalyticsEnd').max=today;}
+function projectAnalyticsMessage(text,kind=''){const el=$('projectAnalyticsMessage');el.textContent=text;el.className='yt-message'+(kind?' '+kind:'');}
+function renderProjectOverview(project){
+ const channel=channels.find(c=>c.id===project.channel_id);
+ const pubs=publications.filter(x=>x.project_id===project.id);
+ const upcoming=pubs.filter(x=>x.status==='Scheduled').sort((a,b)=>new Date(a.scheduled_at||0)-new Date(b.scheduled_at||0));
+ const published=pubs.filter(x=>x.status==='Published');
+ $('projectDetailSubtitle').textContent=(channel?.name||'Channel')+' · '+project.project_code;
+ $('projectDetailStatus').innerHTML=`<span class="tag production">${esc(project.production_status)}</span><span class="tag ${project.publishing_status==='Published'?'published':project.publishing_status==='Scheduled'?'publishing':''}">${esc(project.publishing_status)}</span>`;
+ $('projectDetailOverview').innerHTML=[
+  ['CHANNEL',channel?.name||'Unknown channel'],
+  ['PRODUCTION',project.production_status||'Not confirmed'],
+  ['PUBLISHING',project.publishing_status||'Pending'],
+  ['WORKFLOW',Math.round(progressFor(project))+'%'],
+  ['SCHEDULED RELEASES',String(upcoming.length)],
+  ['PUBLISHED RECORDS',String(published.length)]
+ ].map(([label,value])=>`<div class="project-detail-fact"><small>${label}</small><strong>${esc(value)}</strong></div>`).join('');
+ const scheduleTarget=$('projectScheduleList');
+ const scheduleRows=pubs.filter(pub=>pub.status==='Scheduled'||pub.status==='Published').sort((a,b)=>new Date(a.scheduled_at||a.published_at||0)-new Date(b.scheduled_at||b.published_at||0));
+ scheduleTarget.innerHTML=scheduleRows.length?scheduleRows.map(pub=>{
+  const isPublished=pub.status==='Published';
+  const stamp=isPublished?(pub.published_at||pub.scheduled_at):(pub.scheduled_at||null);
+  const d=stamp?new Date(stamp):null;
+  const date=d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'Date not set';
+  const time=d&&!Number.isNaN(d.getTime())?d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST':'Time not set';
+  const source=pub.youtube_video_id?'YouTube confirmed':'Studio Nexus plan · YouTube video not linked';
+  return `<div class="project-schedule-row"><div class="project-schedule-main"><strong>${esc(pub.format||'Publication')}</strong><small>${esc(pub.platform||'YouTube')} · ${isPublished?'Published':'Scheduled'} · ${esc(source)}</small></div><div class="project-schedule-when">${esc(date)}<br>${esc(time)}</div></div>`;
+ }).join(''):'<div class="yt-empty">No publishing slots recorded for this project.</div>';
+}
+async function getProjectVideoLinks(projectId){
+ const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'project_videos',project_id:projectId}});
+ if(error)throw error;if(data?.error)throw new Error(data.error);
+ return data.videos||[];
+}
+function renderProjectVideoLinks(){
+ const list=$('projectVideoLinks');
+ list.innerHTML=activeProjectVideoLinks.length?activeProjectVideoLinks.map(v=>{
+  const slot=publications.find(p=>p.id===v.publication_id);
+  const state=v.privacy_status==='public'?'Published':(v.scheduled_at?'Scheduled':(v.privacy_status||'YouTube video'));
+  const stamp=v.privacy_status==='public'?(v.published_at?' · Published '+ytWhen(v.published_at):''):(v.scheduled_at?' · YouTube schedule '+ytWhen(v.scheduled_at):'');
+  const slotText=slot?' · '+(slot.format||'Release slot'):'';
+  const synced=v.last_synced_at?' · Synced '+ytWhen(v.last_synced_at):'';
+  const error=v.sync_error?' · Sync issue: '+v.sync_error:'';
+  return `<div class="project-video-link"><div><a href="${esc(v.video_url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a><small>${esc(state)}${esc(slotText)}${esc(stamp)}${esc(synced)}${esc(error)}</small></div><button data-project-unlink="${esc(v.id)}">Remove link</button></div>`;
+ }).join(''):'<div class="yt-empty">No YouTube videos linked to this project yet. Select a video above to connect its performance to this project.</div>';
+}
+function renderProjectPublicationOptions(){
+ const select=$('projectPublicationSelect');if(!select)return;
+ const assigned=new Set(activeProjectVideoLinks.map(v=>v.publication_id).filter(Boolean));
+ const slots=publications.filter(p=>p.project_id===activeProjectId&&String(p.platform||'').toLowerCase()==='youtube'&&(!assigned.has(p.id)));
+ select.innerHTML='<option value="">Project only · no release slot</option>'+slots.map(p=>{
+  const when=p.scheduled_at?' · '+ytWhen(p.scheduled_at):'';
+  return `<option value="${esc(p.id)}">${esc(p.format||'YouTube release')}${esc(when)} · ${esc(p.status||'Pending')}</option>`;
+ }).join('');
+}
+function renderProjectVideoOptions(data){
+ const select=$('projectVideoSelect');
+ const linkedIds=new Set(activeProjectVideoLinks.map(v=>v.youtube_video_id));
+ const videos=(data?.videos||[]).filter(v=>!linkedIds.has(v.video_id));
+ select.innerHTML='<option value="">Choose a video or Short…</option>'+videos.map(v=>{
+  const scheduled=v.scheduled_at?' · YouTube schedule '+ytWhen(v.scheduled_at):'';
+  return `<option value="${esc(v.video_id)}">${esc(v.title)} · ${esc(v.state||'Uploaded')}${esc(scheduled)}</option>`;
+ }).join('');
+ select.disabled=!videos.length;
+ $('projectVideoLink').disabled=!videos.length;
+ if(!videos.length)select.innerHTML='<option value="">All available channel videos are linked</option>';
+ renderProjectPublicationOptions();
+}
+function renderProjectAnalytics(data){
+ const kpi=$('projectAnalyticsKpis'),table=$('projectAnalyticsTable');
+ if(!data||!data.rows||!data.rows.length){
+  kpi.innerHTML=['VIEWS','WATCH TIME','SUBSCRIBERS GAINED','ENGAGEMENT'].map(label=>`<div class="yt-kpi"><small>${label}</small><strong>—</strong></div>`).join('');
+  table.innerHTML='<div class="yt-empty">No analytics rows were returned for the linked videos and selected date range.</div>';return;
+ }
+ const headers=(data.column_headers||[]).map(h=>h.name),idx=name=>headers.indexOf(name),sum=name=>data.rows.reduce((total,row)=>total+ytNumber(idx(name)>=0?row[idx(name)]:0),0);
+ const views=sum('views'),minutes=sum('estimatedMinutesWatched'),gained=sum('subscribersGained'),engagement=sum('likes')+sum('comments')+sum('shares');
+ kpi.innerHTML=[['VIEWS',ytFmt(views)],['WATCH TIME',ytFmt(minutes/60)+' hrs'],['SUBSCRIBERS GAINED','+'+ytFmt(gained)],['ENGAGEMENT',ytFmt(engagement)]].map(([label,value])=>`<div class="yt-kpi"><small>${label}</small><strong>${value}</strong></div>`).join('');
+ const columns=['day','views','estimatedMinutesWatched','averageViewDuration','likes','comments','shares','subscribersGained','subscribersLost'];
+ const names={day:'DATE',views:'VIEWS',estimatedMinutesWatched:'WATCH MINUTES',averageViewDuration:'AVG VIEW SEC',likes:'LIKES',comments:'COMMENTS',shares:'SHARES',subscribersGained:'SUBS +',subscribersLost:'SUBS −'};
+ const visible=columns.filter(h=>idx(h)>=0),rows=data.rows.slice(-14).reverse();
+ table.innerHTML=`<table class="yt-table"><thead><tr>${visible.map(h=>`<th>${names[h]}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+visible.map(h=>`<td>${h==='day'?esc(row[idx(h)]):ytFmt(row[idx(h)])}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+}
+async function loadProjectAnalytics(automatic=false){
+ if(!activeProjectId)return;
+ const start=$('projectAnalyticsStart').value,end=$('projectAnalyticsEnd').value;
+ if(!start||!end||start>end){projectAnalyticsMessage('Choose a valid date range.','error');return;}
+ const btn=$('projectAnalyticsLoad');btn.disabled=true;projectAnalyticsMessage(automatic?'Loading YouTube analytics for this project…':'Fetching project analytics…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'project_analytics',project_id:activeProjectId,start_date:start,end_date:end}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  renderProjectAnalytics(data);
+  if(data?.no_videos_linked){projectAnalyticsMessage('Link a YouTube video or Short to this project first.','warning');}
+  else if(data?.rows?.length){projectAnalyticsMessage(`Project analytics · ${data.linked_videos.length} linked video(s) · ${start} to ${end}.`,'success');}
+  else{projectAnalyticsMessage(`No daily rows returned for ${start} to ${end}. YouTube Analytics data is delayed; try a date range ending 2–3 days earlier.`,'warning');}
+ }catch(e){projectAnalyticsMessage('Project analytics request failed: '+(e.message||String(e)),'error');renderProjectAnalytics(null);}
+ finally{btn.disabled=false;}
+}
+async function loadProjectVideoLinks(){
+ const links=await getProjectVideoLinks(activeProjectId);activeProjectVideoLinks=links;renderProjectVideoLinks();
+ const project=projects.find(p=>p.id===activeProjectId),linked=project?linkedYouTubeChannelForStudio(project.channel_id):null;
+ if(!linked){$('projectYoutubeUnavailable').classList.remove('hidden');$('projectYoutubeTools').classList.add('hidden');return;}
+ $('projectYoutubeUnavailable').classList.add('hidden');$('projectYoutubeTools').classList.remove('hidden');
+ const content=await fetchYouTubeContent(linked.channel_id);renderProjectVideoOptions(content);
+}
+$('projectInstagramPlanBtn').onclick=()=>{if(!activeProjectId)return;igPrefillProjectId=activeProjectId;setAppView('instagramStudioView');openInstagramStudio();};
+async function openProjectDetail(projectId){
+ const project=projects.find(p=>p.id===projectId);if(!project)return;
+ activeProjectId=projectId;activeProjectVideoLinks=[];
+ $('projectDetailTitle').textContent=project.title;
+ renderProjectOverview(project);projectDateDefaults();renderProjectAnalytics(null);
+ $('projectVideoLinks').innerHTML='<div class="yt-empty">Loading linked YouTube videos…</div>';
+ $('projectVideoSelect').innerHTML='<option value="">Loading channel videos…</option>';$('projectVideoSelect').disabled=true;$('projectVideoLink').disabled=true;
+ $('projectPublicationSelect').innerHTML='<option value="">Project only · no release slot</option>';renderProjectPublicationOptions();
+ $('projectYoutubeUnavailable').classList.add('hidden');$('projectYoutubeTools').classList.remove('hidden');
+ setAppView('projectDetailView');
+ try{await loadProjectVideoLinks();await loadProjectAnalytics(true);}
+ catch(e){$('projectVideoLinks').innerHTML=`<div class="yt-empty">Could not load project video links: ${esc(e.message||String(e))}</div>`;projectAnalyticsMessage('Could not load project YouTube details: '+(e.message||String(e)),'error');}
+}
+$('projectVideoLink').onclick=async()=>{
+ const project=projects.find(p=>p.id===activeProjectId),linked=project?linkedYouTubeChannelForStudio(project.channel_id):null,videoId=$('projectVideoSelect').value;
+ if(!project||!linked||!videoId)return;
+ const btn=$('projectVideoLink');btn.disabled=true;btn.textContent='Linking…';
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'link_project_video',project_id:activeProjectId,channel_id:linked.channel_id,video_id:videoId,publication_id:$('projectPublicationSelect').value||null}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  activeProjectVideoLinks=await getProjectVideoLinks(activeProjectId);renderProjectVideoLinks();
+  await refreshPublishingBoardData();
+  const content=await fetchYouTubeContent(linked.channel_id);renderProjectVideoOptions(content);
+  await loadProjectAnalytics(true);
+ }catch(e){projectAnalyticsMessage('Could not link YouTube video: '+(e.message||String(e)),'error');}
+ finally{btn.disabled=false;btn.textContent='＋ Link video';}
+};
+$('projectAnalyticsLoad').onclick=()=>loadProjectAnalytics(false);
+document.addEventListener('click',async event=>{
+ const remove=event.target.closest('[data-project-unlink]');if(!remove)return;
+ if(!activeProjectId)return;
+ remove.disabled=true;
+ try{
+  const {data,error}=await chqClient.functions.invoke('youtube-integration',{body:{action:'unlink_project_video',project_id:activeProjectId,link_id:remove.dataset.projectUnlink}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  activeProjectVideoLinks=await getProjectVideoLinks(activeProjectId);renderProjectVideoLinks();
+  await refreshPublishingBoardData();
+  const project=projects.find(p=>p.id===activeProjectId),linked=project?linkedYouTubeChannelForStudio(project.channel_id):null;
+  if(linked)renderProjectVideoOptions(await fetchYouTubeContent(linked.channel_id));
+  await loadProjectAnalytics(true);
+ }catch(e){projectAnalyticsMessage('Could not remove video link: '+(e.message||String(e)),'error');remove.disabled=false;}
+});
+
+
+// Instagram Studio: BeyondKatha weekend planner and post tracker.
+const IG_WEEKEND_TEMPLATES=[
+ {key:'review',day:'sat',offset:0,title:"Review last week's Instagram insights and comments",category:'Analytics'},
+ {key:'select-clips',day:'sat',offset:0,title:'Choose clips from Beyond Frame and KathaVerse projects',category:'Planning'},
+ {key:'edit-reels',day:'sat',offset:0,title:'Edit 1–2 vertical Reels for BeyondKatha',category:'Editing'},
+ {key:'captions',day:'sun',offset:1,title:'Prepare captions, hashtags and Reel cover text',category:'Caption & hashtags'},
+ {key:'publish',day:'sun',offset:1,title:'Schedule or publish posts and check the profile',category:'Publishing'},
+ {key:'engage',day:'sun',offset:1,title:'Reply to comments and plan next weekend',category:'Engagement'}
+];
+function igDateIso(d){return d.toISOString().slice(0,10);}
+function igISTToday(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=k=>parts.find(p=>p.type===k)?.value;return get('year')+'-'+get('month')+'-'+get('day');}
+function igWeekendRange(){
+ const today=new Date(igISTToday()+'T00:00:00Z');
+ const day=today.getUTCDay();let delta=(6-day+7)%7;if(day===0)delta=-1;
+ const sat=new Date(today);sat.setUTCDate(today.getUTCDate()+delta);
+ const sun=new Date(sat);sun.setUTCDate(sat.getUTCDate()+1);
+ return {start:igDateIso(sat),sat,sun,end:igDateIso(sun)};
+}
+function igISTDateTimeInput(value){if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);const get=k=>parts.find(p=>p.type===k)?.value;return get('year')+'-'+get('month')+'-'+get('day')+'T'+get('hour')+':'+get('minute');}
+function igInputToISO(value){return value?new Date(value+':00+05:30').toISOString():null;}
+function igDateTime(value){if(!value)return 'Not scheduled';const d=new Date(value);return Number.isNaN(d.getTime())?'Date unavailable':d.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST';}
+function igWeekendLabel(range){return range.sat.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'})+' – '+range.sun.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})+' · IST';}
+async function ensureInstagramWeekendPlan(range){
+ const rows=IG_WEEKEND_TEMPLATES.map(t=>{const d=new Date(range.sat);d.setDate(d.getDate()+t.offset);return {user_id:user.id,weekend_start:range.start,task_date:igDateIso(d),template_key:t.key,task_title:t.title,category:t.category,status:'To do'};});
+ const {error}=await chqClient.from('instagram_tasks').upsert(rows,{onConflict:'user_id,weekend_start,template_key',ignoreDuplicates:true});
+ if(error)throw error;
+}
+async function loadInstagramWorkspaceData(){
+ if(!user||!chqClient)return;
+ const postResult=await chqClient.from('instagram_posts').select('*').order('scheduled_at',{ascending:false}).order('created_at',{ascending:false});
+ if(postResult.error)throw postResult.error;
+ instagramTasks=[];instagramPosts=postResult.data||[];
+}
+
+function igTaskCounts(){const done=instagramTasks.filter(t=>t.status==='Done').length;return {done,total:instagramTasks.length};}
+function renderInstagramOverview(){
+ const el=$('igOverviewSummary');if(!el)return;
+ const c=igTaskCounts(),planned=instagramPosts.filter(p=>p.status==='Scheduled').length;
+ el.textContent=`BeyondKatha · ${c.done}/${c.total} weekend tasks done · ${planned} post(s) scheduled`;
+}
+function renderInstagramStudio(){
+ const account=instagramAccountState.accounts?.[0]||{};
+ const followers=Number(account.followers_count||0);
+ const reels=instagramPosts.filter(p=>(p.content_type||'').toLowerCase()==='reel'&&p.status==='Published');
+ const measuredReels=reels.filter(p=>p.metrics_updated_at);
+ const views=measuredReels.reduce((sum,p)=>sum+Number(p.views||0),0);
+ $('igFollowers').textContent=followers?followers.toLocaleString('en-IN'):'—';
+ $('igReelsTracked').textContent=String(reels.length);
+ $('igTotalViews').textContent=measuredReels.length?views.toLocaleString('en-IN'):'—';
+ const plannedCount=instagramPosts.filter(p=>['Idea','In Production','Ready','Scheduled'].includes(p.status)).length;
+ const publishedCount=instagramPosts.filter(p=>p.status==='Published').length;
+ $('igPostsPlanned').textContent=String(plannedCount);
+ $('igPostsPublished').textContent=String(publishedCount);
+ const projectOptions='<option value="">Independent Instagram content</option>'+projects.map(p=>`<option value="${esc(p.id)}">${esc(p.project_code)} · ${esc(p.title)}</option>`).join('');
+ const projectSelect=$('igPostProject'),oldProject=projectSelect.value;projectSelect.innerHTML=projectOptions;
+ if(igPrefillProjectId&&projects.some(p=>p.id===igPrefillProjectId))projectSelect.value=igPrefillProjectId;else if(projects.some(p=>p.id===oldProject))projectSelect.value=oldProject;
+ if(igPrefillProjectId){const proj=projects.find(p=>p.id===igPrefillProjectId);if(proj&&!$('igPostTitle').value)$('igPostTitle').value=proj.title;}
+ const filter=$('igProjectFilter'),previousFilter=filter.value;
+ filter.innerHTML='<option value="all">All projects</option>'+projectOptions;
+ if(previousFilter==='all'||previousFilter===''||projects.some(p=>p.id===previousFilter))filter.value=previousFilter;else filter.value='all';
+ const selectedProject=filter.value;
+ const visiblePosts=instagramPosts.filter(p=>selectedProject==='all'||(selectedProject===''?!p.project_id:p.project_id===selectedProject));
+ const projectHasMetrics=visiblePosts.some(p=>p.metrics_updated_at);
+ const sumField=key=>visiblePosts.reduce((sum,p)=>sum+Number(p[key]||0),0);
+ $('igProjectPostCount').textContent=String(visiblePosts.length);
+ $('igProjectViews').textContent=projectHasMetrics?sumField('views').toLocaleString('en-IN'):'—';
+ $('igProjectComments').textContent=projectHasMetrics?sumField('comments').toLocaleString('en-IN'):'—';
+ $('igProjectLikes').textContent=sumField('likes').toLocaleString('en-IN');
+ $('igPostCount').textContent=visiblePosts.length+' post'+(visiblePosts.length===1?'':'s');
+ $('igPostList').innerHTML=visiblePosts.length?visiblePosts.map(p=>{
+  const project=projects.find(x=>x.id===p.project_id),status=p.status||'Idea',cls=status==='Published'?'published':status==='Scheduled'?'scheduled':'';
+  const stamp=status==='Published'&&p.published_at?'Published '+igDateTime(p.published_at):p.scheduled_at?'Scheduled '+igDateTime(p.scheduled_at):'No date set';
+  const metrics=[['views',p.views],['reach',p.reach],['likes',p.likes],['comments',p.comments],['shares',p.shares],['saves',p.saves]];
+  return `<article class="ig-post" data-ig-post="${esc(p.id)}"><div class="ig-post-top"><div><div class="ig-post-title">${esc(p.title)}</div><div class="ig-post-meta">${esc(p.content_type||'Reel')} · ${esc(project?project.project_code+' · '+project.title:'Independent content')}<br>${esc(stamp)}${p.instagram_url?' · <a href="'+esc(p.instagram_url)+'" target="_blank" rel="noopener noreferrer">Open on Instagram</a>':''}</div></div><span class="ig-status ${cls}">${esc(status)}</span></div><details><summary>Update status, schedule and insights</summary><div class="ig-form" style="margin-top:10px"><label>STATUS<select data-ig-post-status="${esc(p.id)}">${['Idea','In Production','Ready','Scheduled','Published'].map(v=>`<option ${status===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="full">SOURCE PROJECT<select data-ig-post-project="${esc(p.id)}">${'<option value="">Independent Instagram content</option>'+projects.map(x=>`<option value="${esc(x.id)}" ${p.project_id===x.id?'selected':''}>${esc(x.project_code)} · ${esc(x.title)}</option>`).join('')}</select></label><label>DATE &amp; TIME<input data-ig-post-date="${esc(p.id)}" type="datetime-local" value="${p.scheduled_at?igISTDateTimeInput(p.scheduled_at):''}"></label><label class="full">INSTAGRAM URL<input data-ig-post-url="${esc(p.id)}" type="url" value="${esc(p.instagram_url||'')}" placeholder="https://www.instagram.com/reel/…"></label></div><div class="ig-metrics">${metrics.map(([key,value])=>`<label class="ig-form" style="display:block"><span style="color:#91a8bd;font-size:10px;font-weight:800">${key.toUpperCase()}</span><input type="number" min="0" step="1" data-ig-metric="${key}" data-post-id="${esc(p.id)}" value="${Number(value||0)}"></label>`).join('')}</div><div class="ig-actions"><button class="ig-btn primary" data-ig-save-post="${esc(p.id)}">Save updates</button></div></details></article>`;
+ }).join(''):'<div class="ig-empty">No Instagram posts yet. Add your first Reel or post using the planner above.</div>';
+ renderInstagramOverview();
+}
+let instagramAccountState={connected:false,accounts:[]};
+function igConnectionMessage(text,kind=''){const el=$('igConnectionMessage');if(el){el.textContent=text;el.className='ig-note'+(kind?' '+kind:'');}}
+function renderInstagramConnection(){
+ const connected=!!instagramAccountState.connected,accounts=instagramAccountState.accounts||[];
+ $('igConnectionPill').innerHTML='<i></i> '+(connected?'ACCOUNT CONNECTED':'NOT CONNECTED');
+ $('igAccountName').textContent=connected?(accounts.map(a=>'@'+(a.username||'Instagram account')).join(', ')||'Connected'):'Not connected';
+ $('igConnectAccount').textContent=connected?'Reconnect Instagram':'Connect Instagram';
+ $('igSyncAccount').disabled=!connected;$('igDisconnectAccount').disabled=!connected;
+}
+async function refreshInstagramConnection(){
+ if(!user||!chqClient)return;
+ igConnectionMessage('Checking Instagram connection…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'status'}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  instagramAccountState={connected:!!data?.connected,accounts:data?.accounts||[]};renderInstagramConnection();
+  igConnectionMessage(instagramAccountState.connected?'Connected. Use Sync Instagram to import your profile and recent media.':'No Instagram account connected yet. Connect your professional Business or Creator account. ',instagramAccountState.connected?'success':'');
+ }catch(e){igConnectionMessage('Could not check Instagram connection: '+(e.message||String(e)),'error');}
+}
+$('igConnectAccount').onclick=async()=>{
+ const btn=$('igConnectAccount');btn.disabled=true;igConnectionMessage('Preparing Instagram authorization…');
+ try{
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'start'}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  if(!data?.authorization_url)throw new Error('Instagram authorization URL was not returned.');
+  const authUrl=new URL(data.authorization_url);
+  if(!(authUrl.origin==='https://www.facebook.com'&&authUrl.pathname==='/dialog/oauth'))throw new Error('Unexpected Instagram authorization destination.');
+  window.location.assign(authUrl.toString());
+ }catch(e){igConnectionMessage('Could not start Instagram connection: '+(e.message||String(e)),'error');btn.disabled=false;}
+};
+$('igSyncAccount').onclick=async()=>{
+ const btn=$('igSyncAccount');btn.disabled=true;igConnectionMessage('Syncing Instagram profile and recent media…');
+ try{
+  const account=instagramAccountState.accounts?.[0];
+  if(!account?.id)throw new Error('No connected Instagram account ID was found. Refresh the connection status and try again.');
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'sync',connection_id:account.id}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  await refreshInstagramConnection();
+  igConnectionMessage('Instagram sync completed. Imported '+(data?.imported_media??0)+' of '+(data?.fetched_media??0)+' media item(s).','success');
+  await loadInstagramWorkspaceData();renderInstagramStudio();
+ }catch(e){
+  let detail=e.message||String(e);
+  try{if(e.context?.clone){const payload=await e.context.clone().json();if(payload?.error)detail=payload.error;}}catch(_){}
+  igConnectionMessage('Instagram sync failed: '+detail,'error');
+ }
+ finally{btn.disabled=!instagramAccountState.connected;}
+};
+$('igDisconnectAccount').onclick=async()=>{
+ if(!confirm('Disconnect Instagram from Studio Nexus? Imported media and planner posts will remain saved.'))return;
+ const btn=$('igDisconnectAccount');btn.disabled=true;igConnectionMessage('Disconnecting Instagram…');
+ try{
+  const account=instagramAccountState.accounts?.[0];
+  if(!account?.id)throw new Error('No connected Instagram account ID was found. Refresh the connection status and try again.');
+  const {data,error}=await chqClient.functions.invoke('instagram-integration',{body:{action:'disconnect',connection_id:account.id}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  instagramAccountState={connected:false,accounts:[]};renderInstagramConnection();igConnectionMessage('Instagram disconnected.','success');
+ }catch(e){igConnectionMessage('Could not disconnect Instagram: '+(e.message||String(e)),'error');btn.disabled=false;}
+};
+async function openInstagramStudio(){
+ renderInstagramConnection();
+ await Promise.allSettled([refreshInstagramConnection(),(async()=>{try{await loadInstagramWorkspaceData();renderInstagramStudio();}catch(e){igConnectionMessage('Could not load Instagram planner: '+(e.message||String(e)),'error');}})()]);
+}
+$('igReloadTasks').onclick=async()=>{try{await loadInstagramWorkspaceData(true);renderInstagramStudio();}catch(e){alert('Could not refresh Instagram tasks: '+e.message)}};
+$('igProjectFilter').onchange=()=>renderInstagramStudio();
+$('igSavePost').onclick=async()=>{
+ const title=$('igPostTitle').value.trim();if(!title){alert('Enter a post title.');return;}
+ const status=$('igPostStatus').value,scheduledLocal=$('igPostSchedule').value;
+ const row={user_id:user.id,project_id:$('igPostProject').value||null,title,content_type:$('igPostType').value,status,scheduled_at:igInputToISO(scheduledLocal),caption:$('igPostCaption').value.trim()||null,hashtags:$('igPostHashtags').value.trim()||null,instagram_url:$('igPostUrl').value.trim()||null,notes:$('igPostNotes').value.trim()||null,updated_at:new Date().toISOString()};
+ if(status==='Published')row.published_at=new Date().toISOString();
+ const {error}=await chqClient.from('instagram_posts').insert(row);
+ if(error){alert('Could not save Instagram post: '+error.message);return;}
+ $('igPostForm').reset();igPrefillProjectId=null;await loadInstagramWorkspaceData(false);renderInstagramStudio();
+};
+$('igClearPost').onclick=()=>{$('igPostForm').reset();igPrefillProjectId=null;};
+document.addEventListener('click',async event=>{
+ const save=event.target.closest('[data-ig-save-post]');if(!save)return;
+ const id=save.dataset.igSavePost,card=save.closest('[data-ig-post]');if(!card)return;
+ const status=card.querySelector('[data-ig-post-status]').value,local=card.querySelector('[data-ig-post-date]').value,url=card.querySelector('[data-ig-post-url]').value.trim(),projectId=card.querySelector('[data-ig-post-project]').value||null;
+ const metrics={};card.querySelectorAll('[data-ig-metric]').forEach(input=>metrics[input.dataset.igMetric]=Math.max(0,Number(input.value||0)));
+ const patch={status,project_id:projectId,scheduled_at:igInputToISO(local),instagram_url:url||null,views:metrics.views,reach:metrics.reach,likes:metrics.likes,comments:metrics.comments,shares:metrics.shares,saves:metrics.saves,metrics_updated_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+ if(status==='Published')patch.published_at=instagramPosts.find(p=>p.id===id)?.published_at||new Date().toISOString();
+ save.disabled=true;const {error}=await chqClient.from('instagram_posts').update(patch).eq('id',id).eq('user_id',user.id);
+ if(error){alert('Could not save Instagram post: '+error.message);save.disabled=false;return;}
+ await loadInstagramWorkspaceData(false);renderInstagramStudio();
+});
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+connect();
+</script>
+</body></html>
