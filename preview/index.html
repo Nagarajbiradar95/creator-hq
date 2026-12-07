@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator HQ | Dashboard Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--surface:#121a2b;--surface2:#172238;--line:#26344c;--text:#edf3fc;--muted:#91a0b8;--blue:#6ca8ff;--blue2:#315fba;--green:#56c99a;--amber:#e6bd70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{max-width:1440px;margin:auto;min-height:70px;padding:0 28px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#8bbaff,#396cc8);display:grid;place-items:center;color:#071225;font-weight:900;font-size:17px}.brand strong{font-size:15px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:5px;flex:1;overflow:auto}nav a{color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:9px;white-space:nowrap;font-size:12px;font-weight:650}nav a.active{background:#1b2d4a;color:#dceaff}nav a:hover{color:var(--text);background:#17243a}
+.top-right{display:flex;align-items:center;gap:10px;white-space:nowrap}.preview{font-size:10px;color:#f1d69e;background:#302719;border:1px solid #5e4928;border-radius:30px;padding:5px 9px}.avatar{width:30px;height:30px;border-radius:50%;background:#263a59;display:grid;place-items:center;font-size:11px;font-weight:800}
+main{max-width:1440px;margin:auto;padding:30px 28px 60px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.intro h1{font-size:27px;letter-spacing:-.04em;margin:5px 0}.intro p{margin:0;color:var(--muted);font-size:13px}.date{color:var(--muted);font-size:11px}
+.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 13px;border-radius:9px;font-size:11px;font-weight:700}.btn.primary{background:var(--blue2);border-color:#4f83d8}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:25px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.ico{width:29px;height:29px;border-radius:9px;background:#1d3150;color:#9dc4ff;display:grid;place-items:center;font-size:15px}.stat strong{display:block;font-size:25px;line-height:1.2;margin:12px 0 4px;letter-spacing:-.03em}.stat small{color:#7586a0;font-size:10px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}.section-title h2{font-size:14px;margin:0;letter-spacing:-.01em}.section-title a{font-size:11px;color:var(--blue);text-decoration:none}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.channel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;gap:13px;align-items:flex-start}.channel-icon{width:39px;height:39px;flex:0 0 auto;border-radius:11px;background:#1b2d49;display:grid;place-items:center;font-size:18px}.channel h3{font-size:13px;margin:1px 0 3px}.channel p{font-size:11px;color:var(--muted);margin:0}.channel .meta{font-size:10px;color:#7f91ab;margin-top:9px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:15px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel-head h3{font-size:13px;margin:0}.pill{font-size:9px;color:#a9c9ff;background:#1a2c48;padding:4px 8px;border-radius:20px}
+.project{display:grid;grid-template-columns:minmax(0,1fr) 110px 82px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #243149}.project:first-of-type{border-top:0}.project-code{color:var(--blue);font-size:9px;font-weight:800;letter-spacing:.12em}.project h4{font-size:12px;margin:3px 0}.project p{font-size:10px;color:var(--muted);margin:0}.status{font-size:10px;color:#9bd9bc;background:#173329;border-radius:20px;padding:5px 8px;justify-self:start}.status.pending{color:#e8ca8d;background:#342b1d}.progress{height:5px;border-radius:9px;background:#26334a;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:var(--blue);border-radius:9px}.project .percent{font-size:10px;color:var(--muted);text-align:right}
+.schedule{display:grid;gap:9px}.event{display:grid;grid-template-columns:47px 1fr;gap:11px;padding:10px;border:1px solid #26344c;border-radius:10px;background:#141f32}.event-date{background:#1d3150;border-radius:8px;display:grid;place-content:center;text-align:center;color:#c5dcff}.event-date b{font-size:17px;line-height:1.1}.event-date span{font-size:8px;text-transform:uppercase;letter-spacing:.12em}.event h4{font-size:11px;margin:1px 0 3px}.event p{font-size:10px;color:var(--muted);margin:0}.event .type{font-size:9px;color:#8fb9ff;margin-top:5px}
+.note{margin-top:18px;border:1px dashed #394a66;border-radius:10px;padding:11px 13px;color:var(--muted);font-size:10px}
+@media(max-width:900px){.top{padding:0 16px;gap:15px}.top-right{display:none}main{padding:24px 16px 45px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.channels{grid-template-columns:1fr}.content-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.top{flex-wrap:wrap;padding:12px 14px;gap:10px}.brand{width:100%}nav{width:100%;order:2}main{padding:20px 13px 40px}.intro{align-items:flex-start;flex-direction:column}.intro h1{font-size:23px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.project{grid-template-columns:minmax(0,1fr) 74px}.project .percent{display:none}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><div class="mark">C</div><div><strong>Creator HQ</strong><small>Content command centre</small></div></div>
+ <nav aria-label="Main navigation"><a class="active" href="#overview">Overview</a><a href="#projects">Projects</a><a href="#publishing">Publishing</a><a href="#youtube">YouTube</a><a href="#instagram">Instagram</a><a href="#settings">Settings</a></nav>
+ <div class="top-right"><span class="preview">DESIGN PREVIEW</span><div class="avatar">CH</div></div>
+</div></header>
+<main id="overview">
+ <div class="intro"><div><div class="eyebrow">Workspace overview</div><h1>Good afternoon</h1><p>Your channels, projects and publishing plan in one place.</p></div><div class="date">Monday, 7 December 2026 · IST</div></div>
+ <section class="stats">
+  <article class="stat"><div class="stat-top">Active projects <span class="ico">▦</span></div><strong>—</strong><small>Live count loads from your workspace</small></article>
+  <article class="stat"><div class="stat-top">Posts published <span class="ico">↗</span></div><strong>—</strong><small>YouTube and Instagram combined</small></article>
+  <article class="stat"><div class="stat-top">Upcoming posts <span class="ico">◷</span></div><strong>—</strong><small>Next scheduled releases</small></article>
+  <article class="stat"><div class="stat-top">Total views <span class="ico">◉</span></div><strong>—</strong><small>Only verified platform metrics</small></article>
+ </section>
+ <div class="section-title" id="youtube"><h2>Your channels</h2><a href="#settings">Manage connections →</a></div>
+ <section class="channels">
+  <article class="channel"><div class="channel-icon">▶</div><div><h3>Beyond Frame</h3><p>Documentaries, science, history and motivation</p><div class="meta">YouTube · @BeyondFrameUncovered</div></div></article>
+  <article class="channel"><div class="channel-icon">♫</div><div><h3>Chinnu Kids World</h3><p>Kannada stories, songs and kids animation</p><div class="meta">YouTube · Kannada kids content</div></div></article>
+  <article class="channel"><div class="channel-icon">ॐ</div><div><h3>KathaVerse Studios</h3><p>Cinematic Indian mythology and animation</p><div class="meta">YouTube · @KathaVerseAnimations</div></div></article>
+ </section>
+ <div class="section-title" id="projects"><h2>Recent projects</h2><a href="#projects">View all projects →</a></div>
+ <section class="content-grid">
+  <div class="panel"><div class="panel-head"><h3>Project activity</h3><span class="pill">RECENT</span></div>
+   <article class="project"><div><span class="project-code">CKW-001</span><h4>ಬನ್ನಿ ಮಕ್ಕಳೇ, ಎಣಿಸೋಣ!</h4><p>Chinnu Kids World · Final video approved</p><div class="progress"><span style="width:100%"></span></div></div><span class="status">Completed</span><span class="percent">100%</span></article>
+   <article class="project"><div><span class="project-code">KV-002</span><h4>Hanuman Enters Lanka</h4><p>KathaVerse Studios · 18 of 22 shots reviewed</p><div class="progress"><span style="width:81.8%"></span></div></div><span class="status pending">In production</span><span class="percent">81.8%</span></article>
+   <article class="project"><div><span class="project-code">BF-013</span><h4>Is It Safe to Sleep With Earbuds?</h4><p>Beyond Frame · Production review</p><div class="progress"><span style="width:100%"></span></div></div><span class="status">Completed</span><span class="percent">100%</span></article>
+  </div>
+  <aside class="panel" id="publishing"><div class="panel-head"><h3>Publishing schedule</h3><span class="pill">UP NEXT</span></div>
+   <div class="schedule">
+    <article class="event"><div class="event-date"><b>08</b><span>Dec</span></div><div><h4>You Were Born to Sail</h4><p>Beyond Frame · 6:30 PM IST</p><div class="type">YouTube Shorts + Instagram Reels</div></div></article>
+    <article class="event"><div class="event-date"><b>08</b><span>Dec</span></div><div><h4>Counting rhyme · Short</h4><p>Chinnu Kids World · 6:30 PM IST</p><div class="type">YouTube Shorts</div></div></article>
+    <article class="event"><div class="event-date"><b>12</b><span>Dec</span></div><div><h4>Next Beyond Frame release</h4><p>Beyond Frame · Planned slot</p><div class="type">YouTube Shorts</div></div></article>
+   </div>
+  </aside>
+ </section>
+ <div class="note" id="instagram"><strong>Preview only.</strong> This page is a visual concept, not connected to Supabase. No live records, account connections or analytics are changed here. The final dashboard will keep your existing features and data, with the new top navigation and simplified Midnight Minimal styling.</div>
+</main>
+</body>
+</html>
