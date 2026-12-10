@@ -786,17 +786,20 @@ function connect(){
      new URLSearchParams(window.location.search).get('recovery')==='1' ||
      new URLSearchParams(window.location.search).get('type')==='recovery' ||
      new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery';
+   const queryParams=new URLSearchParams(window.location.search);
+   const hashParams=new URLSearchParams(window.location.hash.slice(1));
+   const recoveryError=queryParams.get('error_description')||hashParams.get('error_description')||queryParams.get('error')||hashParams.get('error')||'';
    chqClient.auth.onAuthStateChange((event,session)=>{
      user=session?.user||null;
-     if(event==='PASSWORD_RECOVERY' || (recoveryRequested && session)){show('recovery');return}
-     if(user)loadData();else{setConnectionStatus('offline','NEXUS OFFLINE');show('auth');}
+     if(event==='PASSWORD_RECOVERY' && session){show('recovery');return}
+     if(recoveryRequested && session){show('recovery');return}
+     if(user){loadData();return}
+     setConnectionStatus('offline','NEXUS OFFLINE');show('auth');
+     if(recoveryRequested){
+       const detail=recoveryError?recoveryError.replace(/\\+/g,' '):'The recovery session was not established. Request a new reset email and open it in the same browser where you requested it.';
+       msg('authMsg','Recovery link could not be verified: '+detail,'error');
+     }
    });
-   chqClient.auth.getUser().then(({data,error})=>{
-     if(error && error.name!=='AuthSessionMissingError'){msg('setupMsg','Supabase connection error: '+error.message,'error');show('setup');setConnectionStatus('offline','NEXUS OFFLINE');return}
-     user=data?.user||null;
-     if(recoveryRequested){if(user)show('recovery');else{show('auth');msg('authMsg','Recovery link was not accepted. Request a fresh password reset email.','error')}}
-     else if(user)loadData();else{setConnectionStatus('offline','NEXUS OFFLINE');show('auth');}
-   }).catch(e=>{msg('setupMsg','Connection error: '+(e.message||String(e)),'error');show('setup');setConnectionStatus('offline','NEXUS OFFLINE')});
  } catch(e) {
    show('setup');msg('setupMsg','Could not start Supabase: '+(e.message||String(e)),'error');setConnectionStatus('offline','NEXUS OFFLINE');
  }
