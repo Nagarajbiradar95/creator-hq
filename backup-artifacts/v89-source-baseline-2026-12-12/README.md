@@ -1,22 +1,34 @@
 # Studio Nexus V89 source recovery baseline
 
-This backup branch preserves the connected `creator-hq` repository snapshot and adds source files recovered from the active Supabase project plus schema reconstruction material.
+The canonical original V89 source archive has now been found in the private ChatGPT Library and verified against the original handoff.
 
-## What's included
+## Canonical V89 source
 
-- The entire Git-tracked repository snapshot from `main` at commit `b9fd9f86321feb8aed1a76c45da418a0debe4f7c` (7 tracked files in the repository at capture time).
-- Current Supabase Edge Function source: `instagram-integration` v25, `youtube-integration` v29, and `nexus-deployment-memory-sync` v5.
-- Live schema snapshot for `public` and `private` schemas, including table columns, constraints, indexes, RLS policies, triggers and routines.
-- Schema restore SQL generated from the live database catalog.
-- Supabase migration history metadata (24 versions), and function inventory / environment variable names.
-- V89 deployed-page provenance and recovery limitations.
+- Library file: `/Studio_Nexus_V89_Source_Backup.zip`
+- Archive size: 153883 bytes
+- Archive SHA-1: `cb0919eb56004e5f668463dfab64148f98680e3`
+- Archive CRC validation: PASS
+- Contains the original 584154-byte `Studio_Nexus_Dashboard_V89_Analytics_Layout_Fix.html` and `HANDOFF_V89.txt`.
+- Source HTML SHA-1: `53f08f29639ddd9e740fcaa9c1c58ecb75b19798`, matching the handoff.
+- All eight inline JavaScript blocks passed `node --check`.
 
-## Important limitations
+## This GitHub branch contains
 
-This is a durable source recovery baseline, but it is **not byte-identical to the original V89 source archive**. The V89 handoff's original source SHA-1 differs from the production HTML copy recovered from the live deployment. The original V89 source ZIP was not found.
+- The 7 tracked files from `creator-hq` at base commit `b9fd9f86321feb8aed1a76c45da418a0debe4f7c`.
+- Current Supabase Edge Function source for Instagram v25, YouTube v29 and the retired memory-sync stub v5.
+- Live schema snapshot for public/private schemas, generated schema restore SQL, and migration version/name metadata for 24 migrations.
+- Vercel deployment context, function inventory, environment variable names, and recovery manifests.
 
-The Git repository's seven tracked files are preserved at the recorded base commit. Supabase migration SQL files were not present in that repository and the Supabase migration listing exposes only version/name metadata, not historical SQL bodies. A live schema snapshot and generated restore SQL are included as a recovery substitute; review the SQL before applying it. The memory-sync function's active version is a retired stub (HTTP 410); the earlier functional version source was unavailable.
+## Private recovery package
 
-No application table data, auth users, OAuth tokens, provider credentials, Vault secrets, Storage object bytes, or live environment-variable values are included. Environment variable **names only** are documented. This is a source/schema backup, not a full data backup or a fully tested clean-room rebuild.
+A combined private Library recovery package is saved at:
+
+`/Studio Nexus/Backups/Studio_Nexus_V89_Recovery_Package_2026-12-12.zip`
+
+It bundles the original V89 source archive, historical 2026-12-09 database CSV export, recovered deployment copy, and a package manifest. The database archive includes personal workspace records, so it is intentionally not committed to this public repository.
+
+## Remaining limitations
+
+This is not yet a fully tested whole-system restore. Original V89 source is recovered, but historical Supabase migration SQL bodies are missing, the earlier working memory-sync Edge Function source was unavailable, the CSV export covers only 12 tables as of 2026-12-09, Storage object bytes are absent, and no clean-room restore/rebuild has been completed.
 
 See `BACKUP_MANIFEST.md` and `recovery/V89_PRODUCTION_SOURCE_REFERENCE.md` before restore.
