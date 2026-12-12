@@ -1,0 +1,3865 @@
+{
+  "project_id": "dxqqbraigyljhdcsorof",
+  "captured_at": "2026-12-12T18:42:00Z",
+  "scope": "schema-only; no table data, OAuth tokens, or secrets",
+  "columns": [
+    {
+      "name": "state_hash",
+      "table": "instagram_oauth_states",
+      "schema": "private",
+      "comment": null,
+      "default": null,
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "instagram_oauth_states",
+      "schema": "private",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "expires_at",
+      "table": "instagram_oauth_states",
+      "schema": "private",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "instagram_oauth_states",
+      "schema": "private",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "connection_id",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "comment": null,
+      "default": null,
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "encrypted_access_token",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "expires_at",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "channels",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "channels",
+      "schema": "public",
+      "comment": null,
+      "default": "auth.uid()",
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "name",
+      "table": "channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "handle",
+      "table": "channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "slug",
+      "table": "channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "channels",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "desc",
+      "table": "channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "instagram_user_id",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "username",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "account_type",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "profile_picture_url",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "biography",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "website",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "followers_count",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "follows_count",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "media_count",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "granted_scopes",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "'{}'::text[]",
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "_text",
+      "data_type": "ARRAY",
+      "generated": "NEVER"
+    },
+    {
+      "name": "account_insights",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "'{}'::jsonb",
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "jsonb",
+      "data_type": "jsonb",
+      "generated": "NEVER"
+    },
+    {
+      "name": "connected_at",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "token_expires_at",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "last_synced_at",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 16,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "instagram_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 17,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "auth.uid()",
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "project_id",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "title",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "content_type",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "'Reel'::text",
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "status",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "'Idea'::text",
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "scheduled_at",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "published_at",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "instagram_url",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "caption",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "hashtags",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "notes",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "views",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "reach",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "likes",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "comments",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 16,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "shares",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 17,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "saves",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 18,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "profile_visits",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 19,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "metrics_updated_at",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 20,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 21,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 22,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "instagram_media_id",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 23,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "media_type",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 24,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "media_url",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 25,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "thumbnail_url",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 26,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "is_api_imported",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "false",
+      "ordinal": 27,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "generated": "NEVER"
+    },
+    {
+      "name": "verification_status",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": "'unverified'::text",
+      "ordinal": 28,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "last_meta_sync_at",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 29,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "sync_error",
+      "table": "instagram_posts",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 30,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": "auth.uid()",
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "weekend_start",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "date",
+      "data_type": "date",
+      "generated": "NEVER"
+    },
+    {
+      "name": "task_date",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "date",
+      "data_type": "date",
+      "generated": "NEVER"
+    },
+    {
+      "name": "template_key",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "task_title",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "category",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": "'Planning'::text",
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "status",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": "'To do'::text",
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "notes",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": "auth.uid()",
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "project_id",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "format",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "platform",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": "'YouTube'::text",
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "scheduled_at",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "status",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": "'Pending'::text",
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "published_url",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "notes",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "published_at",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_video_id",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "last_youtube_sync_at",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "verification_status",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": "'unverified'::text",
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "last_platform_sync_at",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "sync_error",
+      "table": "project_publications",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 16,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "project_id",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_channel_id",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_video_id",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "title",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "video_url",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "privacy_status",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "published_at",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "scheduled_at",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "publication_id",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "upload_status",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "last_synced_at",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "sync_error",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "auth.uid()",
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "channel_id",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "project_code",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "title",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "production_status",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "'Planned'::text",
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "publishing_status",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "'Pending'::text",
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "progress",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "0",
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "numeric",
+      "data_type": "numeric",
+      "generated": "NEVER"
+    },
+    {
+      "name": "notes",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "metadata",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "'{}'::jsonb",
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "jsonb",
+      "data_type": "jsonb",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "projects",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "completed_at",
+      "table": "projects",
+      "schema": "public",
+      "comment": "Timestamp when production_status first transitions to Completed. Existing records remain NULL unless an actual completion timestamp can be verified.",
+      "default": null,
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "project_id",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "source_table",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "source_record_id",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "platform",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "event_type",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "previous_status",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "new_status",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "scheduled_at",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "published_at",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "external_post_id",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "external_url",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "details",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": "'{}'::jsonb",
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "jsonb",
+      "data_type": "jsonb",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "publication_history",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "studio_nexus_handoff",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "memory",
+      "table": "studio_nexus_handoff",
+      "schema": "public",
+      "comment": null,
+      "default": "'{}'::jsonb",
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "jsonb",
+      "data_type": "jsonb",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "studio_nexus_handoff",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "channel_id",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "channel_title",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "description",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "custom_url",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "thumbnail_url",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "published_at",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "subscriber_count",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "view_count",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "video_count",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "last_synced_at",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "studio_channel_id",
+      "table": "youtube_channels",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "google_sub",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "google_email",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "encrypted_refresh_token",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "granted_scopes",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "'{}'::text[]",
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "_text",
+      "data_type": "ARRAY",
+      "generated": "NEVER"
+    },
+    {
+      "name": "connected_at",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "last_synced_at",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "channel_id",
+      "table": "youtube_connections",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": "auth.uid()",
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "registry_code",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_source",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "instagram_title",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_status",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "instagram_status",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "project_id",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "video_duration",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_published_at",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_scheduled_at",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "instagram_published_at",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "manual_update",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": "'None'::text",
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "instagram_source_status",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 16,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "state_hash",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "code_verifier",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "expires_at",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "id",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": "gen_random_uuid()",
+      "ordinal": 1,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "user_id",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 2,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_channel_id",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 3,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "youtube_video_id",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 4,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "video_title",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 5,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "video_url",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 6,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "thumbnail_url",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 7,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "privacy_status",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 8,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "upload_status",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 9,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "scheduled_at",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 10,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "published_at",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 11,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "candidate_projects",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": "'[]'::jsonb",
+      "ordinal": 12,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "jsonb",
+      "data_type": "jsonb",
+      "generated": "NEVER"
+    },
+    {
+      "name": "review_status",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": "'needs_review'::text",
+      "ordinal": 13,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "generated": "NEVER"
+    },
+    {
+      "name": "resolved_project_id",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": null,
+      "ordinal": 14,
+      "identity": "NO",
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "generated": "NEVER"
+    },
+    {
+      "name": "created_at",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 15,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    },
+    {
+      "name": "updated_at",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "comment": null,
+      "default": "now()",
+      "ordinal": 16,
+      "identity": "NO",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "generated": "NEVER"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "instagram_oauth_states_pkey",
+      "type": "p",
+      "table": "instagram_oauth_states",
+      "schema": "private",
+      "definition": "PRIMARY KEY (state_hash)"
+    },
+    {
+      "name": "instagram_oauth_states_user_id_fkey",
+      "type": "f",
+      "table": "instagram_oauth_states",
+      "schema": "private",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "instagram_tokens_connection_id_fkey",
+      "type": "f",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "definition": "FOREIGN KEY (connection_id) REFERENCES instagram_connections(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "instagram_tokens_pkey",
+      "type": "p",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "definition": "PRIMARY KEY (connection_id)"
+    },
+    {
+      "name": "instagram_tokens_user_id_fkey",
+      "type": "f",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "channels_pkey",
+      "type": "p",
+      "table": "channels",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "channels_user_id_fkey",
+      "type": "f",
+      "table": "channels",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "channels_user_id_slug_key",
+      "type": "u",
+      "table": "channels",
+      "schema": "public",
+      "definition": "UNIQUE (user_id, slug)"
+    },
+    {
+      "name": "instagram_connections_pkey",
+      "type": "p",
+      "table": "instagram_connections",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "instagram_connections_user_account_key",
+      "type": "u",
+      "table": "instagram_connections",
+      "schema": "public",
+      "definition": "UNIQUE (user_id, instagram_user_id)"
+    },
+    {
+      "name": "instagram_connections_user_id_fkey",
+      "type": "f",
+      "table": "instagram_connections",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "instagram_posts_comments_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (comments >= 0)"
+    },
+    {
+      "name": "instagram_posts_content_type_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (content_type = ANY (ARRAY['Reel'::text, 'Story'::text, 'Carousel'::text, 'Post'::text]))"
+    },
+    {
+      "name": "instagram_posts_likes_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (likes >= 0)"
+    },
+    {
+      "name": "instagram_posts_pkey",
+      "type": "p",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "instagram_posts_profile_visits_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (profile_visits >= 0)"
+    },
+    {
+      "name": "instagram_posts_project_id_fkey",
+      "type": "f",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "instagram_posts_reach_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (reach >= 0)"
+    },
+    {
+      "name": "instagram_posts_saves_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (saves >= 0)"
+    },
+    {
+      "name": "instagram_posts_shares_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (shares >= 0)"
+    },
+    {
+      "name": "instagram_posts_status_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (status = ANY (ARRAY['Idea'::text, 'In Production'::text, 'Ready'::text, 'Scheduled'::text, 'Published'::text]))"
+    },
+    {
+      "name": "instagram_posts_user_id_fkey",
+      "type": "f",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "instagram_posts_verification_status_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (verification_status = ANY (ARRAY['unverified'::text, 'verified'::text, 'manual_confirmed'::text, 'error'::text]))"
+    },
+    {
+      "name": "instagram_posts_views_check",
+      "type": "c",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CHECK (views >= 0)"
+    },
+    {
+      "name": "instagram_tasks_pkey",
+      "type": "p",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "instagram_tasks_status_check",
+      "type": "c",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "definition": "CHECK (status = ANY (ARRAY['To do'::text, 'In progress'::text, 'Done'::text]))"
+    },
+    {
+      "name": "instagram_tasks_user_id_fkey",
+      "type": "f",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_publications_pkey",
+      "type": "p",
+      "table": "project_publications",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_publications_project_id_fkey",
+      "type": "f",
+      "table": "project_publications",
+      "schema": "public",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_publications_user_id_fkey",
+      "type": "f",
+      "table": "project_publications",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_publications_verification_status_check",
+      "type": "c",
+      "table": "project_publications",
+      "schema": "public",
+      "definition": "CHECK (verification_status = ANY (ARRAY['unverified'::text, 'verified'::text, 'manual_confirmed'::text, 'error'::text]))"
+    },
+    {
+      "name": "project_youtube_videos_pkey",
+      "type": "p",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_youtube_videos_project_id_fkey",
+      "type": "f",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_youtube_videos_publication_id_fkey",
+      "type": "f",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "FOREIGN KEY (publication_id) REFERENCES project_publications(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "project_youtube_videos_user_id_fkey",
+      "type": "f",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_youtube_videos_user_id_youtube_video_id_key",
+      "type": "u",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "UNIQUE (user_id, youtube_video_id)"
+    },
+    {
+      "name": "projects_channel_id_fkey",
+      "type": "f",
+      "table": "projects",
+      "schema": "public",
+      "definition": "FOREIGN KEY (channel_id) REFERENCES channels(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "projects_channel_id_project_code_key",
+      "type": "u",
+      "table": "projects",
+      "schema": "public",
+      "definition": "UNIQUE (channel_id, project_code)"
+    },
+    {
+      "name": "projects_pkey",
+      "type": "p",
+      "table": "projects",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "projects_progress_check",
+      "type": "c",
+      "table": "projects",
+      "schema": "public",
+      "definition": "CHECK (progress >= 0::numeric AND progress <= 100::numeric)"
+    },
+    {
+      "name": "projects_user_id_fkey",
+      "type": "f",
+      "table": "projects",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "publication_history_event_type_check",
+      "type": "c",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "CHECK (event_type = ANY (ARRAY['schedule_created'::text, 'schedule_updated'::text, 'rescheduled'::text, 'manual_publish_confirmation'::text, 'platform_verified'::text, 'verification_error'::text, 'status_changed'::text]))"
+    },
+    {
+      "name": "publication_history_pkey",
+      "type": "p",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "publication_history_platform_check",
+      "type": "c",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "CHECK (platform = ANY (ARRAY['YouTube'::text, 'Instagram'::text]))"
+    },
+    {
+      "name": "publication_history_project_id_fkey",
+      "type": "f",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "publication_history_source_table_check",
+      "type": "c",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "CHECK (source_table = ANY (ARRAY['project_publications'::text, 'instagram_posts'::text]))"
+    },
+    {
+      "name": "publication_history_user_id_fkey",
+      "type": "f",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "studio_nexus_handoff_pkey",
+      "type": "p",
+      "table": "studio_nexus_handoff",
+      "schema": "public",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "name": "studio_nexus_handoff_user_id_fkey",
+      "type": "f",
+      "table": "studio_nexus_handoff",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "youtube_channels_pkey",
+      "type": "p",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "youtube_channels_studio_channel_id_fkey",
+      "type": "f",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "FOREIGN KEY (studio_channel_id) REFERENCES channels(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "youtube_channels_user_id_channel_id_key",
+      "type": "u",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "UNIQUE (user_id, channel_id)"
+    },
+    {
+      "name": "youtube_channels_user_id_fkey",
+      "type": "f",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "youtube_connections_pkey",
+      "type": "p",
+      "table": "youtube_connections",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "youtube_connections_user_id_fkey",
+      "type": "f",
+      "table": "youtube_connections",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "youtube_instagram_registry_instagram_status_check",
+      "type": "c",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "CHECK (instagram_status = ANY (ARRAY['Published'::text, 'Ready'::text, 'Not confirmed'::text, 'Rejected'::text]))"
+    },
+    {
+      "name": "youtube_instagram_registry_manual_update_check",
+      "type": "c",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "CHECK (manual_update = ANY (ARRAY['None'::text, 'Rejected'::text]))"
+    },
+    {
+      "name": "youtube_instagram_registry_pkey",
+      "type": "p",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "youtube_instagram_registry_project_id_fkey",
+      "type": "f",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "youtube_instagram_registry_user_code_unique",
+      "type": "u",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "UNIQUE (user_id, registry_code)"
+    },
+    {
+      "name": "youtube_instagram_registry_user_id_fkey",
+      "type": "f",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "youtube_instagram_registry_youtube_status_check",
+      "type": "c",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "CHECK (youtube_status = ANY (ARRAY['Published'::text, 'Scheduled'::text, 'Planned'::text]))"
+    },
+    {
+      "name": "youtube_oauth_states_pkey",
+      "type": "p",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "definition": "PRIMARY KEY (state_hash)"
+    },
+    {
+      "name": "youtube_oauth_states_user_id_fkey",
+      "type": "f",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "youtube_video_review_queue_pkey",
+      "type": "p",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "youtube_video_review_queue_resolved_project_id_fkey",
+      "type": "f",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "definition": "FOREIGN KEY (resolved_project_id) REFERENCES projects(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "youtube_video_review_queue_review_status_check",
+      "type": "c",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "definition": "CHECK (review_status = ANY (ARRAY['needs_review'::text, 'linked'::text, 'dismissed'::text]))"
+    },
+    {
+      "name": "youtube_video_review_queue_user_id_youtube_video_id_key",
+      "type": "u",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "definition": "UNIQUE (user_id, youtube_video_id)"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "instagram_oauth_states_pkey",
+      "table": "instagram_oauth_states",
+      "schema": "private",
+      "definition": "CREATE UNIQUE INDEX instagram_oauth_states_pkey ON private.instagram_oauth_states USING btree (state_hash)"
+    },
+    {
+      "name": "instagram_tokens_pkey",
+      "table": "instagram_tokens",
+      "schema": "private",
+      "definition": "CREATE UNIQUE INDEX instagram_tokens_pkey ON private.instagram_tokens USING btree (connection_id)"
+    },
+    {
+      "name": "channels_pkey",
+      "table": "channels",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX channels_pkey ON public.channels USING btree (id)"
+    },
+    {
+      "name": "channels_user_id_slug_key",
+      "table": "channels",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX channels_user_id_slug_key ON public.channels USING btree (user_id, slug)"
+    },
+    {
+      "name": "instagram_connections_pkey",
+      "table": "instagram_connections",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX instagram_connections_pkey ON public.instagram_connections USING btree (id)"
+    },
+    {
+      "name": "instagram_connections_user_account_key",
+      "table": "instagram_connections",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX instagram_connections_user_account_key ON public.instagram_connections USING btree (user_id, instagram_user_id)"
+    },
+    {
+      "name": "instagram_posts_pkey",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX instagram_posts_pkey ON public.instagram_posts USING btree (id)"
+    },
+    {
+      "name": "instagram_posts_project_id_idx",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CREATE INDEX instagram_posts_project_id_idx ON public.instagram_posts USING btree (project_id)"
+    },
+    {
+      "name": "instagram_posts_user_media_key",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX instagram_posts_user_media_key ON public.instagram_posts USING btree (user_id, instagram_media_id)"
+    },
+    {
+      "name": "instagram_posts_user_schedule_idx",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CREATE INDEX instagram_posts_user_schedule_idx ON public.instagram_posts USING btree (user_id, scheduled_at)"
+    },
+    {
+      "name": "instagram_posts_user_status_idx",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CREATE INDEX instagram_posts_user_status_idx ON public.instagram_posts USING btree (user_id, status)"
+    },
+    {
+      "name": "instagram_tasks_pkey",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX instagram_tasks_pkey ON public.instagram_tasks USING btree (id)"
+    },
+    {
+      "name": "instagram_tasks_weekend_idx",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "definition": "CREATE INDEX instagram_tasks_weekend_idx ON public.instagram_tasks USING btree (user_id, weekend_start, task_date)"
+    },
+    {
+      "name": "instagram_tasks_weekend_template_uidx",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX instagram_tasks_weekend_template_uidx ON public.instagram_tasks USING btree (user_id, weekend_start, template_key) WHERE (template_key IS NOT NULL)"
+    },
+    {
+      "name": "instagram_tasks_weekend_template_unique",
+      "table": "instagram_tasks",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX instagram_tasks_weekend_template_unique ON public.instagram_tasks USING btree (user_id, weekend_start, template_key)"
+    },
+    {
+      "name": "idx_publications_project",
+      "table": "project_publications",
+      "schema": "public",
+      "definition": "CREATE INDEX idx_publications_project ON public.project_publications USING btree (project_id)"
+    },
+    {
+      "name": "idx_publications_schedule",
+      "table": "project_publications",
+      "schema": "public",
+      "definition": "CREATE INDEX idx_publications_schedule ON public.project_publications USING btree (scheduled_at)"
+    },
+    {
+      "name": "project_publications_pkey",
+      "table": "project_publications",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX project_publications_pkey ON public.project_publications USING btree (id)"
+    },
+    {
+      "name": "project_youtube_videos_channel_idx",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "CREATE INDEX project_youtube_videos_channel_idx ON public.project_youtube_videos USING btree (user_id, youtube_channel_id)"
+    },
+    {
+      "name": "project_youtube_videos_pkey",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX project_youtube_videos_pkey ON public.project_youtube_videos USING btree (id)"
+    },
+    {
+      "name": "project_youtube_videos_project_idx",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "CREATE INDEX project_youtube_videos_project_idx ON public.project_youtube_videos USING btree (user_id, project_id)"
+    },
+    {
+      "name": "project_youtube_videos_publication_idx",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "CREATE INDEX project_youtube_videos_publication_idx ON public.project_youtube_videos USING btree (user_id, publication_id) WHERE (publication_id IS NOT NULL)"
+    },
+    {
+      "name": "project_youtube_videos_publication_uidx",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX project_youtube_videos_publication_uidx ON public.project_youtube_videos USING btree (user_id, publication_id) WHERE (publication_id IS NOT NULL)"
+    },
+    {
+      "name": "project_youtube_videos_user_id_youtube_video_id_key",
+      "table": "project_youtube_videos",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX project_youtube_videos_user_id_youtube_video_id_key ON public.project_youtube_videos USING btree (user_id, youtube_video_id)"
+    },
+    {
+      "name": "idx_projects_channel",
+      "table": "projects",
+      "schema": "public",
+      "definition": "CREATE INDEX idx_projects_channel ON public.projects USING btree (channel_id)"
+    },
+    {
+      "name": "projects_channel_id_project_code_key",
+      "table": "projects",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX projects_channel_id_project_code_key ON public.projects USING btree (channel_id, project_code)"
+    },
+    {
+      "name": "projects_pkey",
+      "table": "projects",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX projects_pkey ON public.projects USING btree (id)"
+    },
+    {
+      "name": "projects_user_completed_at_idx",
+      "table": "projects",
+      "schema": "public",
+      "definition": "CREATE INDEX projects_user_completed_at_idx ON public.projects USING btree (user_id, completed_at) WHERE (completed_at IS NOT NULL)"
+    },
+    {
+      "name": "publication_history_pkey",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX publication_history_pkey ON public.publication_history USING btree (id)"
+    },
+    {
+      "name": "publication_history_record_idx",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "CREATE INDEX publication_history_record_idx ON public.publication_history USING btree (source_table, source_record_id)"
+    },
+    {
+      "name": "publication_history_user_created_idx",
+      "table": "publication_history",
+      "schema": "public",
+      "definition": "CREATE INDEX publication_history_user_created_idx ON public.publication_history USING btree (user_id, created_at DESC)"
+    },
+    {
+      "name": "studio_nexus_handoff_pkey",
+      "table": "studio_nexus_handoff",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX studio_nexus_handoff_pkey ON public.studio_nexus_handoff USING btree (user_id)"
+    },
+    {
+      "name": "youtube_channels_pkey",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_channels_pkey ON public.youtube_channels USING btree (id)"
+    },
+    {
+      "name": "youtube_channels_studio_channel_idx",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "CREATE INDEX youtube_channels_studio_channel_idx ON public.youtube_channels USING btree (studio_channel_id)"
+    },
+    {
+      "name": "youtube_channels_user_id_channel_id_key",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_channels_user_id_channel_id_key ON public.youtube_channels USING btree (user_id, channel_id)"
+    },
+    {
+      "name": "youtube_channels_user_id_idx",
+      "table": "youtube_channels",
+      "schema": "public",
+      "definition": "CREATE INDEX youtube_channels_user_id_idx ON public.youtube_channels USING btree (user_id)"
+    },
+    {
+      "name": "youtube_connections_pkey",
+      "table": "youtube_connections",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_connections_pkey ON public.youtube_connections USING btree (id)"
+    },
+    {
+      "name": "youtube_connections_user_channel_uidx",
+      "table": "youtube_connections",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_connections_user_channel_uidx ON public.youtube_connections USING btree (user_id, channel_id)"
+    },
+    {
+      "name": "youtube_connections_user_id_idx",
+      "table": "youtube_connections",
+      "schema": "public",
+      "definition": "CREATE INDEX youtube_connections_user_id_idx ON public.youtube_connections USING btree (user_id)"
+    },
+    {
+      "name": "youtube_instagram_registry_pkey",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_instagram_registry_pkey ON public.youtube_instagram_registry USING btree (id)"
+    },
+    {
+      "name": "youtube_instagram_registry_project_idx",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "CREATE INDEX youtube_instagram_registry_project_idx ON public.youtube_instagram_registry USING btree (user_id, project_id)"
+    },
+    {
+      "name": "youtube_instagram_registry_user_code_unique",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_instagram_registry_user_code_unique ON public.youtube_instagram_registry USING btree (user_id, registry_code)"
+    },
+    {
+      "name": "youtube_oauth_states_expiry_idx",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "definition": "CREATE INDEX youtube_oauth_states_expiry_idx ON public.youtube_oauth_states USING btree (expires_at)"
+    },
+    {
+      "name": "youtube_oauth_states_pkey",
+      "table": "youtube_oauth_states",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_oauth_states_pkey ON public.youtube_oauth_states USING btree (state_hash)"
+    },
+    {
+      "name": "youtube_video_review_queue_pkey",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_video_review_queue_pkey ON public.youtube_video_review_queue USING btree (id)"
+    },
+    {
+      "name": "youtube_video_review_queue_user_id_youtube_video_id_key",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "definition": "CREATE UNIQUE INDEX youtube_video_review_queue_user_id_youtube_video_id_key ON public.youtube_video_review_queue USING btree (user_id, youtube_video_id)"
+    },
+    {
+      "name": "youtube_video_review_queue_user_status_idx",
+      "table": "youtube_video_review_queue",
+      "schema": "public",
+      "definition": "CREATE INDEX youtube_video_review_queue_user_status_idx ON public.youtube_video_review_queue USING btree (user_id, review_status, updated_at DESC)"
+    }
+  ],
+  "policies": [
+    {
+      "name": "Users manage their own channels",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "channels",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "ALL",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "instagram_connections_owner_select",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "instagram_connections",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "SELECT",
+      "with_check": null
+    },
+    {
+      "name": "Users can delete their own Instagram posts",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "instagram_posts",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "DELETE",
+      "with_check": null
+    },
+    {
+      "name": "Users can insert their own Instagram posts",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "instagram_posts",
+      "using": null,
+      "schema": "public",
+      "command": "INSERT",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "Users can update their own Instagram posts",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "instagram_posts",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "UPDATE",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "Users can view their own Instagram posts",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "instagram_posts",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "SELECT",
+      "with_check": null
+    },
+    {
+      "name": "instagram_tasks_owner_all",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "instagram_tasks",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "ALL",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "Users manage their own publications",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "project_publications",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "ALL",
+      "with_check": "((( SELECT auth.uid() AS uid) = user_id) AND (EXISTS ( SELECT 1\n   FROM projects p\n  WHERE ((p.id = project_publications.project_id) AND (p.user_id = ( SELECT auth.uid() AS uid))))))"
+    },
+    {
+      "name": "Users can search their own linked YouTube videos",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "project_youtube_videos",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "SELECT",
+      "with_check": null
+    },
+    {
+      "name": "Users manage their own projects",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "projects",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "ALL",
+      "with_check": "((( SELECT auth.uid() AS uid) = user_id) AND (EXISTS ( SELECT 1\n   FROM channels c\n  WHERE ((c.id = projects.channel_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))))"
+    },
+    {
+      "name": "Users can add their own publication history",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "publication_history",
+      "using": null,
+      "schema": "public",
+      "command": "INSERT",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "Users can view their own publication history",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "publication_history",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "SELECT",
+      "with_check": null
+    },
+    {
+      "name": "Users manage their own Studio Nexus handoff",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "studio_nexus_handoff",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "ALL",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "Users can view their own YouTube channels",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "youtube_channels",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "SELECT",
+      "with_check": null
+    },
+    {
+      "name": "Users can add to their platform registry",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "youtube_instagram_registry",
+      "using": null,
+      "schema": "public",
+      "command": "INSERT",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "Users can delete from their platform registry",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "youtube_instagram_registry",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "DELETE",
+      "with_check": null
+    },
+    {
+      "name": "Users can update their platform registry",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "youtube_instagram_registry",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "UPDATE",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    },
+    {
+      "name": "Users can view their platform registry",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "youtube_instagram_registry",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "SELECT",
+      "with_check": null
+    },
+    {
+      "name": "Users can read own YouTube video review queue",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "youtube_video_review_queue",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "SELECT",
+      "with_check": null
+    },
+    {
+      "name": "Users can update own YouTube video review queue",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "youtube_video_review_queue",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "schema": "public",
+      "command": "UPDATE",
+      "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "trg_sync_instagram_published_date_to_registry",
+      "table": "instagram_posts",
+      "schema": "public",
+      "definition": "CREATE TRIGGER trg_sync_instagram_published_date_to_registry AFTER INSERT OR UPDATE OF status, published_at, instagram_media_id, is_api_imported, verification_status, project_id ON instagram_posts FOR EACH ROW EXECUTE FUNCTION sync_instagram_published_date_to_registry()"
+    },
+    {
+      "name": "projects_capture_completion_timestamp",
+      "table": "projects",
+      "schema": "public",
+      "definition": "CREATE TRIGGER projects_capture_completion_timestamp BEFORE INSERT OR UPDATE OF production_status ON projects FOR EACH ROW EXECUTE FUNCTION capture_project_completion_timestamp()"
+    },
+    {
+      "name": "trg_apply_youtube_instagram_manual_update",
+      "table": "youtube_instagram_registry",
+      "schema": "public",
+      "definition": "CREATE TRIGGER trg_apply_youtube_instagram_manual_update BEFORE INSERT OR UPDATE ON youtube_instagram_registry FOR EACH ROW EXECUTE FUNCTION apply_youtube_instagram_manual_update()"
+    }
+  ],
+  "routines": [
+    {
+      "kind": "f",
+      "name": "apply_youtube_instagram_manual_update",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.apply_youtube_instagram_manual_update()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'public'\nAS $function$\nbegin\n  if new.manual_update = 'Rejected' then\n    new.instagram_status := 'Rejected';\n  else\n    if tg_op = 'INSERT' then\n      new.instagram_source_status := coalesce(new.instagram_source_status, new.instagram_status, 'Not confirmed');\n    elsif new.instagram_status is distinct from old.instagram_status\n       and new.instagram_source_status is not distinct from old.instagram_source_status then\n      new.instagram_source_status := new.instagram_status;\n    end if;\n    new.instagram_status := coalesce(new.instagram_source_status, new.instagram_status, 'Not confirmed');\n  end if;\n  return new;\nend;\n$function$\n",
+      "identity_arguments": ""
+    },
+    {
+      "kind": "f",
+      "name": "capture_project_completion_timestamp",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.capture_project_completion_timestamp()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'public'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    if new.production_status is distinct from 'Completed' then\n      new.completed_at := null;\n    end if;\n    -- An insert already marked Completed is not assigned a date:\n    -- its real completion time may predate registration.\n  else\n    if new.production_status = 'Completed'\n       and old.production_status is distinct from 'Completed' then\n      new.completed_at := statement_timestamp();\n    elsif new.production_status is distinct from 'Completed' then\n      new.completed_at := null;\n    else\n      -- Preserve a previously recorded timestamp while the status stays Completed.\n      new.completed_at := old.completed_at;\n    end if;\n  end if;\n  return new;\nend;\n$function$\n",
+      "identity_arguments": ""
+    },
+    {
+      "kind": "f",
+      "name": "instagram_delete_oauth_state",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.instagram_delete_oauth_state(p_state_hash text)\n RETURNS void\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  delete from private.instagram_oauth_states where state_hash = p_state_hash;\n$function$\n",
+      "identity_arguments": "p_state_hash text"
+    },
+    {
+      "kind": "f",
+      "name": "instagram_get_oauth_state",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.instagram_get_oauth_state(p_state_hash text)\n RETURNS TABLE(user_id uuid, expires_at timestamp with time zone)\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select s.user_id, s.expires_at\n  from private.instagram_oauth_states s\n  where s.state_hash = p_state_hash\n  limit 1;\n$function$\n",
+      "identity_arguments": "p_state_hash text"
+    },
+    {
+      "kind": "f",
+      "name": "instagram_get_token",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.instagram_get_token(p_connection_id uuid, p_user_id uuid)\n RETURNS TABLE(encrypted_access_token text, expires_at timestamp with time zone)\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select t.encrypted_access_token, t.expires_at\n  from private.instagram_tokens t\n  where t.connection_id = p_connection_id and t.user_id = p_user_id\n  limit 1;\n$function$\n",
+      "identity_arguments": "p_connection_id uuid, p_user_id uuid"
+    },
+    {
+      "kind": "f",
+      "name": "instagram_store_oauth_state",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.instagram_store_oauth_state(p_state_hash text, p_user_id uuid, p_expires_at timestamp with time zone)\n RETURNS void\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  insert into private.instagram_oauth_states(state_hash, user_id, expires_at)\n  values (p_state_hash, p_user_id, p_expires_at);\n$function$\n",
+      "identity_arguments": "p_state_hash text, p_user_id uuid, p_expires_at timestamp with time zone"
+    },
+    {
+      "kind": "f",
+      "name": "instagram_store_token",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.instagram_store_token(p_connection_id uuid, p_user_id uuid, p_encrypted_access_token text, p_expires_at timestamp with time zone)\n RETURNS void\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  insert into private.instagram_tokens(connection_id, user_id, encrypted_access_token, expires_at, updated_at)\n  values (p_connection_id, p_user_id, p_encrypted_access_token, p_expires_at, now())\n  on conflict (connection_id) do update\n    set user_id = excluded.user_id,\n        encrypted_access_token = excluded.encrypted_access_token,\n        expires_at = excluded.expires_at,\n        updated_at = now();\n$function$\n",
+      "identity_arguments": "p_connection_id uuid, p_user_id uuid, p_encrypted_access_token text, p_expires_at timestamp with time zone"
+    },
+    {
+      "kind": "f",
+      "name": "instagram_update_token",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.instagram_update_token(p_connection_id uuid, p_user_id uuid, p_encrypted_access_token text, p_expires_at timestamp with time zone)\n RETURNS void\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  update private.instagram_tokens\n  set encrypted_access_token = p_encrypted_access_token,\n      expires_at = p_expires_at,\n      updated_at = now()\n  where connection_id = p_connection_id and user_id = p_user_id;\n$function$\n",
+      "identity_arguments": "p_connection_id uuid, p_user_id uuid, p_encrypted_access_token text, p_expires_at timestamp with time zone"
+    },
+    {
+      "kind": "f",
+      "name": "rls_auto_enable",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.rls_auto_enable()\n RETURNS event_trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE\n  cmd record;\n  tbl name;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        SELECT c.relname INTO tbl FROM pg_catalog.pg_class c WHERE c.oid = cmd.objid;\n        EXECUTE format('alter table if exists %I.%I enable row level security', cmd.schema_name, tbl);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n$function$\n",
+      "identity_arguments": ""
+    },
+    {
+      "kind": "f",
+      "name": "sync_instagram_published_date_to_registry",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.sync_instagram_published_date_to_registry()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'public'\nAS $function$\nbegin\n  if new.status = 'Published'\n     and new.published_at is not null\n     and new.instagram_media_id is not null\n     and new.is_api_imported = true\n     and new.verification_status = 'verified' then\n\n    update public.youtube_instagram_registry r\n    set instagram_published_at = new.published_at,\n        instagram_source_status = 'Published',\n        instagram_status = case when r.manual_update = 'Rejected' then 'Rejected' else 'Published' end,\n        updated_at = now()\n    where r.user_id = new.user_id\n      and (\n        r.project_id = new.project_id\n        or exists (\n          select 1\n          from public.projects ir_project\n          where ir_project.user_id = r.user_id\n            and ir_project.channel_id = '7fff6981-3dfa-40ed-b93c-e00093fb2fe4'::uuid\n            and ir_project.project_code = r.registry_code\n            and ir_project.id = new.project_id\n        )\n      );\n  end if;\n  return new;\nend;\n$function$\n",
+      "identity_arguments": ""
+    },
+    {
+      "kind": "f",
+      "name": "verify_youtube_sync_cron_secret",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.verify_youtube_sync_cron_secret(p_secret text)\n RETURNS boolean\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'vault'\nAS $function$\n  select exists (\n    select 1\n    from vault.decrypted_secrets\n    where name = 'youtube_sync_cron_secret'\n      and decrypted_secret = p_secret\n  );\n$function$\n",
+      "identity_arguments": "p_secret text"
+    }
+  ],
+  "rls": [
+    {
+      "table": "instagram_oauth_states",
+      "forced": false,
+      "schema": "private",
+      "enabled": true
+    },
+    {
+      "table": "instagram_tokens",
+      "forced": false,
+      "schema": "private",
+      "enabled": true
+    },
+    {
+      "table": "channels",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "instagram_connections",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "instagram_posts",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "instagram_tasks",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "project_publications",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "project_youtube_videos",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "projects",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "publication_history",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "studio_nexus_handoff",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "youtube_channels",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "youtube_connections",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "youtube_instagram_registry",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "youtube_oauth_states",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    },
+    {
+      "table": "youtube_video_review_queue",
+      "forced": false,
+      "schema": "public",
+      "enabled": true
+    }
+  ],
+  "tables": [
+    {
+      "name": "instagram_oauth_states",
+      "schema": "private"
+    },
+    {
+      "name": "instagram_tokens",
+      "schema": "private"
+    },
+    {
+      "name": "channels",
+      "schema": "public"
+    },
+    {
+      "name": "instagram_connections",
+      "schema": "public"
+    },
+    {
+      "name": "instagram_posts",
+      "schema": "public"
+    },
+    {
+      "name": "instagram_tasks",
+      "schema": "public"
+    },
+    {
+      "name": "project_publications",
+      "schema": "public"
+    },
+    {
+      "name": "project_youtube_videos",
+      "schema": "public"
+    },
+    {
+      "name": "projects",
+      "schema": "public"
+    },
+    {
+      "name": "publication_history",
+      "schema": "public"
+    },
+    {
+      "name": "studio_nexus_handoff",
+      "schema": "public"
+    },
+    {
+      "name": "youtube_channels",
+      "schema": "public"
+    },
+    {
+      "name": "youtube_connections",
+      "schema": "public"
+    },
+    {
+      "name": "youtube_instagram_registry",
+      "schema": "public"
+    },
+    {
+      "name": "youtube_oauth_states",
+      "schema": "public"
+    },
+    {
+      "name": "youtube_video_review_queue",
+      "schema": "public"
+    }
+  ],
+  "edge_functions": [
+    {
+      "name": "instagram-integration",
+      "version": 25,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "sha256": "f7e4ec075325e301b0f1f2cd882a350e2b3768bbbd00049fcfb8ff861cdee47a"
+    },
+    {
+      "name": "nexus-deployment-memory-sync",
+      "version": 5,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "sha256": "e2b351455e76cb2a385e6acc9e081db56cf1a0fedc065d4a549860af84c9f06f"
+    },
+    {
+      "name": "youtube-integration",
+      "version": 29,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "sha256": "37c0a7cfd69264d9111f4d000fcef892594918a0e28d71474f2dec94fdb2e4ba"
+    }
+  ],
+  "migration_count": 24
+}
