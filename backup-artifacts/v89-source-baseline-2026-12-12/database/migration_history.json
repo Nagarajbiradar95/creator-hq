@@ -1,0 +1,103 @@
+{
+  "project_id": "dxqqbraigyljhdcsorof",
+  "captured_at": "2026-12-12T18:42:00Z",
+  "note": "Metadata only; migration SQL source files were not accessible from current repository or available Supabase migration listing.",
+  "migrations": [
+    {
+      "version": "20261204094424",
+      "name": "add_private_youtube_integration_tables"
+    },
+    {
+      "version": "20261204094628",
+      "name": "map_youtube_channels_to_studio_channels"
+    },
+    {
+      "version": "20261204112144",
+      "name": "support_multiple_youtube_channel_connections"
+    },
+    {
+      "version": "20261204133107",
+      "name": "add_project_youtube_video_links"
+    },
+    {
+      "version": "20261205142635",
+      "name": "add_instagram_command_centre"
+    },
+    {
+      "version": "20261207033551",
+      "name": "enable_youtube_publish_status_automation"
+    },
+    {
+      "version": "20261207033941",
+      "name": "grant_cron_scheduler_permissions"
+    },
+    {
+      "version": "20261207034016",
+      "name": "store_youtube_cron_secret_in_vault"
+    },
+    {
+      "version": "20261207034155",
+      "name": "grant_youtube_backend_table_access"
+    },
+    {
+      "version": "20261207034730",
+      "name": "add_instagram_weekend_tasks"
+    },
+    {
+      "version": "20261207034833",
+      "name": "make_weekend_template_upserts_idempotent"
+    },
+    {
+      "version": "20261207075856",
+      "name": "instagram_private_token_rpc"
+    },
+    {
+      "version": "20261207110839",
+      "name": "instagram_posts_conflict_index"
+    },
+    {
+      "version": "20261207111105",
+      "name": "grant_instagram_posts_service_role"
+    },
+    {
+      "version": "20261208072029",
+      "name": "create_private_studio_assets_bucket"
+    },
+    {
+      "version": "20261208120239",
+      "name": "create_youtube_instagram_registry"
+    },
+    {
+      "version": "20261208120953",
+      "name": "allow_published_instagram_registry_status"
+    },
+    {
+      "version": "20261208124424",
+      "name": "publishing_management_verification_history"
+    },
+    {
+      "version": "20261208125201",
+      "name": "publication_history_least_privilege_grants"
+    },
+    {
+      "version": "20261208165502",
+      "name": "create_youtube_video_review_queue"
+    },
+    {
+      "version": "20261209100758",
+      "name": "tighten_public_table_and_event_function_privileges"
+    },
+    {
+      "version": "20261209100839",
+      "name": "tighten_postgres_default_public_table_privileges"
+    },
+    {
+      "version": "20261209103226",
+      "name": "optimize_owner_rls_policies"
+    },
+    {
+      "version": "20261210121144",
+      "name": "allow_owners_to_read_youtube_channels"
+    }
+  ]
+}
